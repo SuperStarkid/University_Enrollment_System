@@ -26,6 +26,27 @@ import {
   ChevronRight
 } from 'lucide-react';
 
+function CourseArtwork({ source, code }) {
+  const [status, setStatus] = useState('loading');
+
+  return (
+    <div className="portal-course-artwork" aria-hidden="true">
+      {status !== 'ready' && <span>{code}</span>}
+      {source && status !== 'failed' && (
+        <img
+          src={source}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className={status === 'ready' ? 'is-ready' : undefined}
+          onLoad={() => setStatus('ready')}
+          onError={() => setStatus('failed')}
+        />
+      )}
+    </div>
+  );
+}
+
 export default function StudentDashboard() {
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('catalog'); // 'catalog' | 'my-courses' | 'college-tracker' | 'performance' | 'calendar' | 'profile'
@@ -252,19 +273,19 @@ export default function StudentDashboard() {
               </div>
               
               {/* Search & Filter Bar */}
-              <div className="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
-                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(12rem,1.4fr)_minmax(0,1fr)_auto_auto]">
+              <div className="portal-filter-bar">
+                <div className="portal-filter-grid">
                   
                   {/* Search input */}
-                  <div className="relative flex-1">
-                    <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                  <div className="portal-filter-search">
+                    <Search size={17} aria-hidden="true" />
                     <input
                       type="text"
                       aria-label="Search courses"
                       placeholder="Search by code, title, or keyword"
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="w-full pl-10 pr-4 py-2.5 text-xs bg-slate-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="portal-filter-control"
                     />
                   </div>
 
@@ -273,7 +294,7 @@ export default function StudentDashboard() {
                     aria-label="Filter by category"
                     value={selectedDomain}
                     onChange={(e) => setSelectedDomain(e.target.value)}
-                    className="text-xs font-bold bg-slate-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 rounded-2xl px-3 py-2.5 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="portal-filter-control"
                   >
                     <option value="">All Categories</option>
                     {domains.map((d) => (
@@ -286,7 +307,7 @@ export default function StudentDashboard() {
                     aria-label="Filter by difficulty"
                     value={selectedDifficulty}
                     onChange={(e) => setSelectedDifficulty(e.target.value)}
-                    className="text-xs font-bold bg-slate-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 rounded-2xl px-3 py-2.5 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="portal-filter-control"
                   >
                     <option value="">All Difficulties</option>
                     <option value="BEGINNER">Beginner</option>
@@ -298,13 +319,9 @@ export default function StudentDashboard() {
                   <button
                     aria-pressed={recommendedOnly}
                     onClick={() => setRecommendedOnly(!recommendedOnly)}
-                    className={`px-4 py-2.5 rounded-2xl text-xs font-bold flex items-center justify-center transition-colors ${
-                      recommendedOnly
-                        ? 'bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 border border-amber-300 dark:border-amber-700'
-                        : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
-                    }`}
+                    className="portal-filter-control portal-filter-toggle"
                   >
-                    <Sparkles className="w-3.5 h-3.5 mr-1 text-amber-500" />
+                    {recommendedOnly ? <CheckCircle size={16} aria-hidden="true" /> : <Sparkles size={16} aria-hidden="true" />}
                     Recommended
                   </button>
 
@@ -329,14 +346,9 @@ export default function StudentDashboard() {
                       >
                         <div>
                           {/* Image banner */}
-                          <div className="h-36 bg-slate-900 relative overflow-hidden">
-                            <img
-                              src={c.thumbnail_url || 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500'}
-                              alt=""
-                              loading="lazy"
-                              className="w-full h-full object-cover opacity-80"
-                            />
-                            <div className="absolute top-3 left-3 flex space-x-1.5">
+                          <div className="portal-course-banner">
+                            <CourseArtwork key={c.thumbnail_url ?? ''} source={c.thumbnail_url} code={c.course_code} />
+                            <div className="portal-banner-badges">
                               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-900/80 text-white backdrop-blur-sm">
                                 {c.course_code}
                               </span>
@@ -346,25 +358,24 @@ export default function StudentDashboard() {
                               }`}>
                                 {c.difficulty_level}
                               </span>
+                              {c.is_interest_match && (
+                                <span className="portal-course-recommended">
+                                  <Sparkles size={11} aria-hidden="true" /> Recommended
+                                </span>
+                              )}
                             </div>
-
-                            {c.is_interest_match && (
-                              <div className="absolute top-3 right-3 bg-amber-500 text-white px-2 py-0.5 rounded-full text-[10px] font-black flex items-center shadow-md">
-                                <Sparkles className="w-3 h-3 mr-1" /> Recommended
-                              </div>
-                            )}
                           </div>
 
                           <div className="p-5 space-y-3">
-                            <h2 className="portal-course-title text-lg font-semibold leading-snug">
+                            <h2 className="portal-course-title">
                               {c.title}
                             </h2>
 
-                            <p className="text-xs text-slate-500 line-clamp-2">
+                            <p className="portal-course-description line-clamp-2">
                               {c.description}
                             </p>
 
-                            <div className="text-xs text-slate-600 dark:text-slate-400 space-y-1 pt-1">
+                            <div className="portal-course-meta space-y-1 pt-1">
                               <p>Instructor: <strong className="text-slate-800 dark:text-slate-200">{c.educator_name}</strong></p>
                               <p>Category: <span>{c.domain_name}</span> • <span>{c.duration_hours} hrs</span></p>
                             </div>
@@ -379,14 +390,14 @@ export default function StudentDashboard() {
                                   {c.prerequisites.map((p) => (
                                     <span
                                       key={p.prerequisiteCourseId}
-                                      className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800"
+                                      className="portal-prerequisite-badge"
                                     >
                                       Requires {p.courseCode} (≥ {p.minScorePercentage}%)
                                     </span>
                                   ))}
                                 </div>
                               ) : (
-                                <span className="text-[11px] text-emerald-600 font-semibold">
+                                <span className="portal-open-access text-[11px] font-semibold">
                                   None (Direct Open Access)
                                 </span>
                               )}
@@ -406,7 +417,7 @@ export default function StudentDashboard() {
                           {isEnrolled ? (
                             <button
                               onClick={() => openLearningHub(c.course_id)}
-                              className="py-2 px-4 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm transition-colors flex items-center"
+                              className="portal-learn-button py-2 px-4 text-xs font-bold rounded-xl shadow-sm transition-colors flex items-center"
                             >
                               <PlayCircle className="w-3.5 h-3.5 mr-1" /> Learn
                             </button>
