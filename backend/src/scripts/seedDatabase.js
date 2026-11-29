@@ -3,7 +3,7 @@ const path = require('path');
 const mysql = require('mysql2/promise');
 const databaseOptions = require('../config/databaseOptions');
 
-async function seedDatabase({ schemaOnly = false } = {}) {
+async function seedDatabase({ schemaOnly = false, dataOnly = false } = {}) {
   console.log('🔄 Starting Database Schema & Seed Migration...');
 
   let connection;
@@ -16,6 +16,26 @@ async function seedDatabase({ schemaOnly = false } = {}) {
     console.log('🔌 Connected to MySQL server.');
 
     const database = mysql.escapeId(process.env.DB_NAME || 'university_enrollment_db', true);
+    if (dataOnly) {
+      const seedSql = fs.readFileSync(path.join(__dirname, '../../../database/seed.sql'), 'utf8')
+        .replace(/^USE `university_enrollment_db`;\r?\n/m, '');
+      await connection.query(`USE ${database}`);
+      await connection.beginTransaction();
+      try {
+        const [[{ existing }]] = await connection.query('SELECT EXISTS (SELECT 1 FROM users) AS existing');
+        if (existing) {
+          throw new Error('Demo SQL uses fixed IDs. Import requires an empty users table.');
+        }
+        await connection.query(seedSql);
+        await connection.commit();
+      } catch (error) {
+        await connection.rollback();
+        throw error;
+      }
+      console.log('Demo data imported without recreating the schema.');
+      return;
+    }
+
     await connection.query(`CREATE DATABASE IF NOT EXISTS ${database} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
     await connection.query(`USE ${database}`);
 
@@ -82,7 +102,10 @@ async function seedDatabase({ schemaOnly = false } = {}) {
 }
 
 if (require.main === module) {
-  seedDatabase({ schemaOnly: process.argv.includes('--schema-only') });
+  seedDatabase({
+    schemaOnly: process.argv.includes('--schema-only'),
+    dataOnly: process.argv.includes('--data-only'),
+  });
 }
 
 module.exports = seedDatabase;
