@@ -4,6 +4,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import LoginPage from './components/LoginPage';
 import StudentDashboard from './components/StudentDashboard';
+import './student-portal.css';
 import EducatorDashboard from './components/EducatorDashboard';
 
 const EnrollmentLanding = lazy(() => import('./components/EnrollmentLanding'));
@@ -32,7 +33,7 @@ function MainContent() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 flex flex-col transition-colors">
+    <div className={`min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 flex flex-col transition-colors ${user.role === 'STUDENT' ? 'student-portal' : ''}`}>
       <Navbar />
 
       <main className="flex-1 pb-12">

@@ -131,19 +131,20 @@ export default function StudentDashboard() {
       <div className="flex flex-col lg:flex-row gap-6">
         
         {/* Sidebar Navigation */}
-        <aside className="lg:w-64 flex-shrink-0">
-          <div className="bg-white dark:bg-slate-800 rounded-3xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm sticky top-20 space-y-1.5">
+        <aside className="lg:w-60 flex-shrink-0">
+          <div className="portal-navigation rounded-2xl p-3 lg:sticky top-20 grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-1">
             
-            <div className="px-3 py-2 text-xs font-bold text-slate-400 uppercase tracking-wider">
-              Student Navigation
+            <div className="col-span-full px-3 py-2 text-xs font-semibold uppercase tracking-wider">
+              Student portal
             </div>
 
             <button
+              aria-current={activeTab === 'catalog' ? 'page' : undefined}
               onClick={() => setActiveTab('catalog')}
               className={`w-full text-left px-3.5 py-2.5 rounded-2xl text-xs font-bold flex items-center justify-between transition-all ${
                 activeTab === 'catalog'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-100 dark:shadow-none'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                  ? 'portal-nav-active'
+                  : 'portal-nav-link'
               }`}
             >
               <div className="flex items-center space-x-2.5">
@@ -153,11 +154,12 @@ export default function StudentDashboard() {
             </button>
 
             <button
+              aria-current={activeTab === 'my-courses' ? 'page' : undefined}
               onClick={() => setActiveTab('my-courses')}
               className={`w-full text-left px-3.5 py-2.5 rounded-2xl text-xs font-bold flex items-center justify-between transition-all ${
                 activeTab === 'my-courses'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-100 dark:shadow-none'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                  ? 'portal-nav-active'
+                  : 'portal-nav-link'
               }`}
             >
               <div className="flex items-center space-x-2.5">
@@ -172,11 +174,12 @@ export default function StudentDashboard() {
             </button>
 
             <button
+              aria-current={activeTab === 'college-tracker' ? 'page' : undefined}
               onClick={() => setActiveTab('college-tracker')}
               className={`w-full text-left px-3.5 py-2.5 rounded-2xl text-xs font-bold flex items-center justify-between transition-all ${
                 activeTab === 'college-tracker'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-100 dark:shadow-none'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                  ? 'portal-nav-active'
+                  : 'portal-nav-link'
               }`}
             >
               <div className="flex items-center space-x-2.5">
@@ -186,11 +189,12 @@ export default function StudentDashboard() {
             </button>
 
             <button
+              aria-current={activeTab === 'performance' ? 'page' : undefined}
               onClick={() => setActiveTab('performance')}
               className={`w-full text-left px-3.5 py-2.5 rounded-2xl text-xs font-bold flex items-center justify-between transition-all ${
                 activeTab === 'performance'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-100 dark:shadow-none'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                  ? 'portal-nav-active'
+                  : 'portal-nav-link'
               }`}
             >
               <div className="flex items-center space-x-2.5">
@@ -200,11 +204,12 @@ export default function StudentDashboard() {
             </button>
 
             <button
+              aria-current={activeTab === 'calendar' ? 'page' : undefined}
               onClick={() => setActiveTab('calendar')}
               className={`w-full text-left px-3.5 py-2.5 rounded-2xl text-xs font-bold flex items-center justify-between transition-all ${
                 activeTab === 'calendar'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-100 dark:shadow-none'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                  ? 'portal-nav-active'
+                  : 'portal-nav-link'
               }`}
             >
               <div className="flex items-center space-x-2.5">
@@ -214,11 +219,12 @@ export default function StudentDashboard() {
             </button>
 
             <button
+              aria-current={activeTab === 'profile' ? 'page' : undefined}
               onClick={() => setActiveTab('profile')}
               className={`w-full text-left px-3.5 py-2.5 rounded-2xl text-xs font-bold flex items-center justify-between transition-all ${
                 activeTab === 'profile'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-100 dark:shadow-none'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                  ? 'portal-nav-active'
+                  : 'portal-nav-link'
               }`}
             >
               <div className="flex items-center space-x-2.5">
@@ -231,22 +237,27 @@ export default function StudentDashboard() {
         </aside>
 
         {/* Main Content Area */}
-        <main className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0">
           
           {/* TAB 1: COURSE CATALOG */}
           {activeTab === 'catalog' && (
-            <div className="space-y-6">
+            <section className="space-y-5" aria-labelledby="catalog-heading">
+              <div className="portal-catalog-heading rounded-2xl px-5 py-5 sm:px-7 sm:py-6">
+                <h1 id="catalog-heading" className="text-3xl sm:text-4xl">Course catalog</h1>
+                <p className="mt-2 text-sm">Find courses and check what you need before enrolling.</p>
+              </div>
               
               {/* Search & Filter Bar */}
               <div className="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
-                <div className="flex flex-col sm:flex-row gap-3">
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(12rem,1.4fr)_minmax(0,1fr)_auto_auto]">
                   
                   {/* Search input */}
                   <div className="relative flex-1">
                     <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                     <input
                       type="text"
-                      placeholder="Search courses by code, title, or keywords..."
+                      aria-label="Search courses"
+                      placeholder="Search by code, title, or keyword"
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                       className="w-full pl-10 pr-4 py-2.5 text-xs bg-slate-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -255,6 +266,7 @@ export default function StudentDashboard() {
 
                   {/* Domain Category Filter */}
                   <select
+                    aria-label="Filter by category"
                     value={selectedDomain}
                     onChange={(e) => setSelectedDomain(e.target.value)}
                     className="text-xs font-bold bg-slate-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 rounded-2xl px-3 py-2.5 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -267,6 +279,7 @@ export default function StudentDashboard() {
 
                   {/* Difficulty Filter */}
                   <select
+                    aria-label="Filter by difficulty"
                     value={selectedDifficulty}
                     onChange={(e) => setSelectedDifficulty(e.target.value)}
                     className="text-xs font-bold bg-slate-50 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 rounded-2xl px-3 py-2.5 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -279,6 +292,7 @@ export default function StudentDashboard() {
 
                   {/* Interest Match Toggle */}
                   <button
+                    aria-pressed={recommendedOnly}
                     onClick={() => setRecommendedOnly(!recommendedOnly)}
                     className={`px-4 py-2.5 rounded-2xl text-xs font-bold flex items-center justify-center transition-colors ${
                       recommendedOnly
@@ -305,16 +319,17 @@ export default function StudentDashboard() {
                   {courses.map((c) => {
                     const isEnrolled = !!c.my_enrollment_status;
                     return (
-                      <div
+                      <article
                         key={c.course_id}
-                        className="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+                        className="portal-course-card bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
                       >
                         <div>
                           {/* Image banner */}
                           <div className="h-36 bg-slate-900 relative overflow-hidden">
                             <img
                               src={c.thumbnail_url || 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500'}
-                              alt={c.title}
+                              alt=""
+                              loading="lazy"
                               className="w-full h-full object-cover opacity-80"
                             />
                             <div className="absolute top-3 left-3 flex space-x-1.5">
@@ -337,9 +352,9 @@ export default function StudentDashboard() {
                           </div>
 
                           <div className="p-5 space-y-3">
-                            <h3 className="text-base font-bold text-slate-900 dark:text-white line-clamp-2 leading-snug">
+                            <h2 className="portal-course-title text-lg font-semibold leading-snug">
                               {c.title}
-                            </h3>
+                            </h2>
 
                             <p className="text-xs text-slate-500 line-clamp-2">
                               {c.description}
@@ -400,13 +415,13 @@ export default function StudentDashboard() {
                             </button>
                           )}
                         </div>
-                      </div>
+                      </article>
                     );
                   })}
                 </div>
               )}
 
-            </div>
+            </section>
           )}
 
           {/* TAB 2: MY ENROLLED COURSES & LEARNING HUB */}
@@ -515,7 +530,7 @@ export default function StudentDashboard() {
           {/* TAB 6: PROFILE & SETTINGS */}
           {activeTab === 'profile' && <StudentProfile />}
 
-        </main>
+        </div>
       </div>
 
       {/* Prerequisite Verification Modal */}

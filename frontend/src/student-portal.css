@@ -1,0 +1,128 @@
+/* The student portal shares the landing page's warm paper and maroon palette. */
+.student-portal {
+  --portal-paper: #f3ede4;
+  --portal-surface: #fffaf3;
+  --portal-field: #f6eee4;
+  --portal-line: #ddc9bb;
+  --portal-ink: #2a1715;
+  --portal-muted: #6e544d;
+  --portal-accent: #7a2a2e;
+  --portal-accent-hover: #632024;
+  --portal-accent-text: #73272d;
+  --portal-tint: #f4e1df;
+  --portal-tint-hover: #eed3d0;
+  --portal-accent-contrast: #fff7ed;
+  background: var(--portal-paper);
+  color: var(--portal-ink);
+}
+
+.dark .student-portal {
+  --portal-paper: #241918;
+  --portal-surface: #332320;
+  --portal-field: #402c28;
+  --portal-line: #65463e;
+  --portal-ink: #fff0e3;
+  --portal-muted: #dfbfb2;
+  --portal-accent: #aa4851;
+  --portal-accent-hover: #973942;
+  --portal-accent-text: #ffc4c5;
+  --portal-tint: #562e32;
+  --portal-tint-hover: #693941;
+}
+
+.student-portal :is(.bg-white, .dark\:bg-slate-800, .dark\:bg-slate-900) {
+  background-color: var(--portal-surface);
+}
+
+.student-portal :is(.bg-slate-50, .bg-slate-100, .dark\:bg-slate-700, .dark\:bg-slate-700\/60) {
+  background-color: var(--portal-field);
+}
+
+.student-portal :is(.border-slate-100, .border-slate-200, .dark\:border-slate-600, .dark\:border-slate-700, .dark\:border-slate-800) {
+  border-color: var(--portal-line);
+}
+
+.student-portal :is(.text-slate-700, .text-slate-800, .text-slate-900, .dark\:text-slate-200, .dark\:text-white) {
+  color: var(--portal-ink);
+}
+
+.student-portal :is(.text-slate-400, .text-slate-500, .text-slate-600, .dark\:text-slate-300, .dark\:text-slate-400) {
+  color: var(--portal-muted);
+}
+
+.student-portal :is(.bg-indigo-500, .bg-indigo-600, .bg-indigo-700),
+.student-portal .hover\:bg-indigo-600:hover {
+  background-color: var(--portal-accent);
+  color: var(--portal-accent-contrast);
+}
+
+.student-portal .hover\:bg-indigo-700:hover {
+  background-color: var(--portal-accent-hover);
+}
+
+.student-portal :is(.bg-indigo-50, .bg-indigo-100, .dark\:bg-indigo-950\/60) {
+  background-color: var(--portal-tint);
+}
+
+.student-portal .hover\:bg-indigo-100:hover {
+  background-color: var(--portal-tint-hover);
+}
+
+.student-portal :is(.text-indigo-500, .text-indigo-600, .text-indigo-700, .dark\:text-indigo-300, .dark\:text-indigo-400) {
+  color: var(--portal-accent-text);
+}
+
+.student-portal :focus-visible {
+  outline: 2px solid var(--portal-accent-text);
+  outline-offset: 2px;
+  --tw-ring-color: var(--portal-accent-text);
+}
+
+.student-portal .placeholder-slate-400::placeholder {
+  color: var(--portal-muted);
+}
+
+.student-portal .portal-header {
+  border-top: 3px solid var(--portal-accent);
+}
+
+.portal-navigation,
+.portal-catalog-heading {
+  background: linear-gradient(135deg, #64252b, #351b1b 80%);
+  color: #f9ece1;
+}
+
+.portal-navigation button:focus-visible {
+  outline-color: #f9ece1;
+}
+
+.portal-nav-link:hover {
+  background: #ffffff16;
+}
+
+.portal-nav-active {
+  background: #f4e5d8;
+  color: #542027;
+}
+
+.portal-navigation .portal-nav-active > span {
+  background: #7a2a2e;
+  color: #fff7ed;
+}
+
+.portal-catalog-heading h1,
+.portal-course-title {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.portal-catalog-heading p {
+  color: #f5ded2;
+}
+
+.portal-course-card {
+  box-shadow: 0 4px 12px #52211d12;
+}
+
+.portal-course-title {
+  color: var(--portal-ink);
+}

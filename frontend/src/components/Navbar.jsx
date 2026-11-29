@@ -8,20 +8,20 @@ export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 shadow-sm transition-colors">
+    <header className="portal-header bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 shadow-sm transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center gap-2 h-16">
           
           {/* Logo & Project Title */}
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-100 dark:shadow-none">
+            <div className="w-10 h-10 shrink-0 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-100 dark:shadow-none">
               <GraduationCap className="w-6 h-6" />
             </div>
             <div>
               <div className="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">
-                UniEnroll <span className="text-indigo-600 dark:text-indigo-400 font-normal">| Engine</span>
+                {user?.role === 'STUDENT' ? 'Campus.' : <>UniEnroll <span className="text-indigo-600 dark:text-indigo-400 font-normal">| Engine</span></>}
               </div>
-              <div className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+              <div className="hidden sm:block text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                 University Course Enrollment & Prerequisite Engine
               </div>
             </div>
