@@ -3,9 +3,9 @@ import { useAuth } from '../context/AuthContext';
 import api from '../api/client';
 import { GraduationCap, Lock, Mail, ArrowRight, Shield, User, Sparkles, UserPlus, Building2 } from 'lucide-react';
 
-export default function LoginPage() {
+export default function LoginPage({ initialRegisterMode = false }) {
   const { login } = useAuth();
-  const [isRegisterMode, setIsRegisterMode] = useState(false);
+  const [isRegisterMode, setIsRegisterMode] = useState(initialRegisterMode);
   
   // Login states
   const [email, setEmail] = useState('');

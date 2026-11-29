@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import LoginPage from './components/LoginPage';
 import StudentDashboard from './components/StudentDashboard';
 import EducatorDashboard from './components/EducatorDashboard';
+
+const EnrollmentLanding = lazy(() => import('./components/EnrollmentLanding'));
 
 function MainContent() {
   const { user, loading } = useAuth();
@@ -23,7 +25,10 @@ function MainContent() {
   }
 
   if (!user) {
-    return <LoginPage />;
+    if (window.location.pathname === '/') {
+      return <Suspense fallback={null}><EnrollmentLanding /></Suspense>;
+    }
+    return <LoginPage initialRegisterMode={new URLSearchParams(window.location.search).get('mode') === 'register'} />;
   }
 
   return (
