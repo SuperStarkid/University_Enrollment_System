@@ -1,11 +1,14 @@
 /* The student portal uses the illustration template's Morning palette. */
 .student-portal {
-  --portal-font-display: "Bodoni Moda", Didot, Georgia, serif;
+  --portal-font-display: "Bodoni Moda", serif;
+  --portal-type-title: 600 1.0625rem/1.4 var(--portal-font-ui);
+  --portal-type-body: 400 .8125rem/1.55 var(--portal-font-ui);
+  --portal-type-control: 500 .8125rem/1.2 var(--portal-font-ui);
   --portal-font-ui: "Inter", ui-sans-serif, system-ui, sans-serif;
   --portal-surface: #f2f5fa;
   --portal-surface-raised: #fcfdff;
   --portal-field: #edf1fa;
-  --portal-line: #ced7e7;
+  --portal-border: #ced7e7;
   --portal-text-primary: #1e2a45;
   --portal-text-muted: #53627b;
   --portal-accent: #2359b8;
@@ -27,7 +30,7 @@
   --portal-surface: #151b2c;
   --portal-surface-raised: #212b41;
   --portal-field: #26354f;
-  --portal-line: #445570;
+  --portal-border: #445570;
   --portal-text-primary: #f0f4ff;
   --portal-text-muted: #c2cde3;
   --portal-accent: #3266bc;
@@ -50,7 +53,7 @@
 }
 
 .student-portal :is(.border-slate-100, .border-slate-200, .dark\:border-slate-600, .dark\:border-slate-700, .dark\:border-slate-800) {
-  border-color: var(--portal-line);
+  border-color: var(--portal-border);
 }
 
 .student-portal :is(.text-slate-700, .text-slate-800, .text-slate-900, .dark\:text-slate-200, .dark\:text-white) {
@@ -99,7 +102,7 @@
 
 .portal-navigation {
   background: var(--portal-surface-raised);
-  border: 1px solid var(--portal-line);
+  border: 1px solid var(--portal-border);
   color: var(--portal-text-primary);
 }
 
@@ -126,7 +129,7 @@
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   min-height: 220px;
   overflow: hidden;
-  border: 1px solid var(--portal-line);
+  border: 1px solid var(--portal-border);
   border-radius: 16px;
   background: linear-gradient(110deg, var(--portal-surface-raised), var(--portal-field));
 }
@@ -157,7 +160,6 @@
 .portal-painted-cover {
   width: 100%;
   height: 100%;
-  max-height: 310px;
   object-fit: cover;
 }
 
@@ -168,13 +170,13 @@
 
 .portal-course-title {
   color: var(--portal-text-primary);
-  font: 600 1.0625rem/1.4 var(--portal-font-ui);
+  font: var(--portal-type-title);
 }
 
 .portal-course-description,
 .portal-course-meta {
   color: var(--portal-text-muted);
-  font: 400 .8125rem/1.55 var(--portal-font-ui);
+  font: var(--portal-type-body);
 }
 
 .portal-course-banner {
@@ -189,11 +191,13 @@
   inset: 0;
   display: grid;
   place-items: center;
-  background: linear-gradient(140deg, var(--portal-field), var(--portal-line));
-  color: var(--portal-text-muted);
-  font-size: 1.35rem;
-  font-weight: 650;
-  letter-spacing: .14em;
+  background: linear-gradient(145deg, hsl(var(--course-hue) 48% 94%), hsl(var(--course-hue) 61% 84%));
+  color: hsl(var(--course-hue) 55% 23%);
+}
+
+.dark .portal-course-artwork {
+  background: linear-gradient(145deg, hsl(var(--course-hue) 31% 20%), hsl(var(--course-hue) 36% 31%));
+  color: hsl(var(--course-hue) 75% 91%);
 }
 
 .portal-course-artwork img {
@@ -202,7 +206,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(.8) contrast(.96);
   opacity: 0;
 }
 
@@ -210,22 +213,43 @@
   opacity: 1;
 }
 
-.portal-course-artwork:has(.is-ready)::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #162b5066, #24446916 65%);
-  content: "";
+.portal-course-artwork:has(.is-ready) .portal-course-identity {
+  background: #172641;
+  color: #fff;
+}
+
+.portal-course-identity {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  border-radius: 12px;
+  padding: .4rem .65rem;
+  font-size: clamp(1.2rem, 3vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: .06em;
 }
 
 .portal-banner-badges {
   position: absolute;
-  top: .75rem;
-  inset-inline: .75rem;
+  bottom: .625rem;
+  inset-inline: .625rem;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: .375rem;
 }
+
+.portal-difficulty {
+  padding: .125rem .5rem;
+  border-radius: 999px;
+  background: #294a79;
+  color: #fff;
+  font-size: .6875rem;
+  font-weight: 700;
+}
+
+.portal-difficulty[data-level="BEGINNER"] { background: #205b49; }
+.portal-difficulty[data-level="ADVANCED"] { background: #594073; }
 
 .portal-course-recommended,
 .portal-prerequisite-badge {
@@ -259,7 +283,7 @@
 
 .portal-filter-bar {
   padding: .875rem;
-  border: 1px solid var(--portal-line);
+  border: 1px solid var(--portal-border);
   border-radius: 14px;
   background: var(--portal-surface-raised);
 }
@@ -288,11 +312,11 @@
   min-width: 0;
   height: 44px;
   padding-inline: .875rem;
-  border: 1px solid var(--portal-line);
+  border: 1px solid var(--portal-border);
   border-radius: 9px;
   background: var(--portal-field);
   color: var(--portal-text-primary);
-  font: 500 .8125rem/1.2 var(--portal-font-ui);
+  font: var(--portal-type-control);
 }
 
 .dark .portal-filter-control {
@@ -320,8 +344,8 @@
 
 .portal-filter-toggle[aria-pressed="true"] {
   border-color: var(--portal-accent-text);
-  background: var(--portal-tint);
-  color: var(--portal-accent-text);
+  background: var(--portal-accent);
+  color: var(--portal-accent-contrast);
   font-weight: 700;
 }
 
@@ -350,4 +374,56 @@
     height: 165px;
     object-position: center 48%;
   }
+}
+
+.portal-catalog-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .portal-catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1280px) {
+  .portal-catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.portal-navigation button > div { min-width: 0; }
+.portal-navigation button svg,
+.portal-navigation button > span { flex-shrink: 0; }
+
+.portal-course-meta strong { overflow-wrap: anywhere; }
+.portal-course-card { transition: border-color .18s, box-shadow .18s; }
+.portal-course-card:hover {
+  border-color: var(--portal-accent-text);
+  box-shadow: 0 8px 20px #142b5520;
+}
+
+.portal-skeleton-card {
+  border: 1px solid var(--portal-border);
+  background: var(--portal-surface-raised);
+  overflow: hidden;
+}
+
+.portal-skeleton-card .portal-course-banner,
+.portal-skeleton-lines span {
+  background: var(--portal-field);
+}
+
+.portal-skeleton-lines {
+  display: grid;
+  gap: .75rem;
+  padding: 1.25rem;
+}
+
+.portal-skeleton-lines span { height: .75rem; border-radius: 999px; }
+.portal-skeleton-lines span:first-child { height: 1.1rem; width: 78%; }
+.portal-skeleton-lines span:last-child { width: 60%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-course-card,
+  .portal-course-card button,
+  .portal-navigation button { transition: none; }
 }

@@ -9,7 +9,11 @@ import StudentPerformanceDashboard from './StudentPerformanceDashboard';
 import CalendarStudyPlanner from './CalendarStudyPlanner';
 import StudentProfile from './StudentProfile';
 import { 
-  BookOpen, 
+  BookOpen,
+  Code2,
+  Database,
+  Cpu,
+  Globe,
   PlayCircle, 
   Building2, 
   Activity, 
@@ -26,15 +30,45 @@ import {
   ChevronRight
 } from 'lucide-react';
 
-function CourseArtwork({ source, code }) {
+const categoryArtwork = {
+  SWE: { icon: Code2, hue: 220 },
+  DBMS: { icon: Database, hue: 270 },
+  AI_DS: { icon: Cpu, hue: 320 },
+  WEB_CLOUD: { icon: Globe, hue: 174 },
+  NET_SEC: { icon: ShieldCheck, hue: 37 },
+};
+
+// The bundled demo courses use stock photos. Course-specific images remain optional.
+const stockPhotoPaths = new Set([
+  '/photo-1517694712202-14dd9538aa97',
+  '/photo-1555066931-4365d14bab8c',
+  '/photo-1544383835-bda2bc66a55d',
+  '/photo-1451187580459-43490279c0fa',
+  '/photo-1620712943543-bcc4688e7485',
+  '/photo-1581291518857-4e27b48ff24e',
+]);
+
+function courseImage(source) {
+  if (!source) return null;
+  try {
+    const url = new URL(source, window.location.origin);
+    if (url.hostname === 'images.unsplash.com' && stockPhotoPaths.has(url.pathname)) return null;
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function CourseArtwork({ source, code, category }) {
   const [status, setStatus] = useState('loading');
+  const { icon: Icon, hue } = categoryArtwork[category] ?? { icon: BookOpen, hue: 210 };
+  const image = courseImage(source);
 
   return (
-    <div className="portal-course-artwork" aria-hidden="true">
-      {status !== 'ready' && <span>{code}</span>}
-      {source && status !== 'failed' && (
+    <div className="portal-course-artwork" style={{ '--course-hue': hue }}>
+      {image && status !== 'failed' && (
         <img
-          src={source}
+          src={image}
           alt=""
           loading="lazy"
           decoding="async"
@@ -43,6 +77,10 @@ function CourseArtwork({ source, code }) {
           onError={() => setStatus('failed')}
         />
       )}
+      <div className="portal-course-identity">
+        <Icon size={30} strokeWidth={1.65} aria-hidden="true" />
+        <span>{code}</span>
+      </div>
     </div>
   );
 }
@@ -54,7 +92,7 @@ export default function StudentDashboard() {
   // Catalog State
   const [courses, setCourses] = useState([]);
   const [domains, setDomains] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedDomain, setSelectedDomain] = useState('');
   const [selectedDifficulty, setSelectedDifficulty] = useState('');
@@ -154,7 +192,7 @@ export default function StudentDashboard() {
         
         {/* Sidebar Navigation */}
         <aside className="lg:w-60 flex-shrink-0">
-          <div className="portal-navigation rounded-2xl p-3 lg:sticky top-20 grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-1">
+          <nav aria-label="Student portal" className="portal-navigation rounded-2xl p-3 lg:sticky top-20 grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-1">
             
             <div className="col-span-full px-3 py-2 text-xs font-semibold uppercase tracking-wider">
               Student portal
@@ -255,7 +293,7 @@ export default function StudentDashboard() {
               </div>
             </button>
 
-          </div>
+          </nav>
         </aside>
 
         {/* Main Content Area */}
@@ -330,32 +368,36 @@ export default function StudentDashboard() {
 
               {/* Course Cards Grid */}
               {loading ? (
-                <div className="p-12 text-center text-xs text-slate-400">Loading catalog courses...</div>
+                <div role="status">
+                  <span className="sr-only">Loading catalog courses...</span>
+                  <div className="portal-catalog-grid" aria-hidden="true">
+                    {Array.from({ length: 6 }, (_, index) => (
+                      <div key={index} className="portal-course-card portal-skeleton-card">
+                        <div className="portal-course-banner" />
+                        <div className="portal-skeleton-lines"><span /><span /><span /></div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               ) : courses.length === 0 ? (
                 <div className="bg-white dark:bg-slate-800 rounded-3xl p-12 text-center border border-slate-200 dark:border-slate-700">
                   <p className="text-sm font-bold text-slate-600 dark:text-slate-400">No courses match your search criteria.</p>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <div className="portal-catalog-grid">
                   {courses.map((c) => {
                     const isEnrolled = !!c.my_enrollment_status;
                     return (
                       <article
                         key={c.course_id}
-                        className="portal-course-card bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+                        className="portal-course-card bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col justify-between"
                       >
                         <div>
                           {/* Image banner */}
                           <div className="portal-course-banner">
-                            <CourseArtwork key={c.thumbnail_url ?? ''} source={c.thumbnail_url} code={c.course_code} />
+                            <CourseArtwork key={c.thumbnail_url ?? ''} source={c.thumbnail_url} code={c.course_code} category={c.domain_code} />
                             <div className="portal-banner-badges">
-                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-900/80 text-white backdrop-blur-sm">
-                                {c.course_code}
-                              </span>
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                c.difficulty_level === 'BEGINNER' ? 'bg-emerald-500 text-white' :
-                                c.difficulty_level === 'INTERMEDIATE' ? 'bg-blue-500 text-white' : 'bg-purple-600 text-white'
-                              }`}>
+                              <span className="portal-difficulty" data-level={c.difficulty_level}>
                                 {c.difficulty_level}
                               </span>
                               {c.is_interest_match && (
