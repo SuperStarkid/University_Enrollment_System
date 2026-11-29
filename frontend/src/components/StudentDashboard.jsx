@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api/client';
+import paintedCover from '../assets/iris-course-cover.svg';
 import { useAuth } from '../context/AuthContext';
 import PrerequisiteModal from './PrerequisiteModal';
 import CourseLearningHub from './CourseLearningHub';
@@ -242,9 +243,12 @@ export default function StudentDashboard() {
           {/* TAB 1: COURSE CATALOG */}
           {activeTab === 'catalog' && (
             <section className="space-y-5" aria-labelledby="catalog-heading">
-              <div className="portal-catalog-heading rounded-2xl px-5 py-5 sm:px-7 sm:py-6">
-                <h1 id="catalog-heading" className="text-3xl sm:text-4xl">Course catalog</h1>
-                <p className="mt-2 text-sm">Find courses and check what you need before enrolling.</p>
+              <div className="portal-catalog-heading">
+                <div className="portal-catalog-intro">
+                  <h1 id="catalog-heading">Course catalog</h1>
+                  <p>Explore courses and see which prerequisites you need before enrolling.</p>
+                </div>
+                <img src={paintedCover} alt="" width="800" height="500" className="portal-painted-cover" />
               </div>
               
               {/* Search & Filter Bar */}
