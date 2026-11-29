@@ -1,0 +1,116 @@
+:root {
+  --campus-ease: cubic-bezier(.22, .68, .26, 1);
+  --campus-motion-fast: 160ms;
+  --campus-motion-enter: 240ms;
+}
+
+.campus-ui button,
+.campus-ui input,
+.campus-ui select,
+.campus-ui a {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: var(--campus-motion-fast);
+  transition-timing-function: var(--campus-ease);
+}
+
+.campus-auth-header,
+.campus-auth-layout {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.campus-auth-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+}
+
+.campus-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  font-weight: 700;
+}
+
+.campus-auth-theme {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--portal-border);
+  border-radius: 50%;
+  background: var(--portal-surface-raised);
+  color: var(--portal-accent-text);
+}
+
+.campus-auth-theme:hover { background: var(--portal-tint); }
+
+.campus-auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 4rem);
+  align-items: center;
+  padding-block: clamp(1.5rem, 5vw, 4rem);
+}
+
+.campus-auth-cover,
+.campus-auth-card,
+.campus-faculty-cover {
+  overflow: hidden;
+  border: 1px solid var(--portal-border);
+  border-radius: 16px;
+  background: var(--portal-surface-raised);
+}
+
+.campus-auth-cover img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.campus-auth-cover > div,
+.campus-auth-card { padding: clamp(1.25rem, 3.3vw, 2.5rem); }
+
+.campus-auth-cover h1,
+.campus-faculty-cover h1 {
+  font-family: var(--portal-font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--portal-accent-text);
+}
+
+.campus-auth-cover h1 { font-size: clamp(2.15rem, 4.5vw, 3.6rem); line-height: 1.05; }
+.campus-auth-cover p { margin-top: .75rem; color: var(--portal-text-muted); }
+.campus-faculty-cover { background: linear-gradient(110deg, var(--portal-surface-raised), var(--portal-field)); }
+.campus-faculty-cover h1 { font-size: clamp(2.3rem, 5vw, 3.75rem); line-height: 1.06; }
+.campus-faculty-details { color: var(--portal-text-muted); }
+.campus-segments { background: var(--portal-field); }
+.campus-segments button[aria-pressed="true"],
+.campus-faculty-nav button[aria-pressed="true"] { background: var(--portal-accent); color: var(--portal-accent-contrast); }
+.campus-faculty-nav { border-top: 1px solid var(--portal-border); }
+.campus-faculty-nav button[aria-pressed="false"] { color: var(--portal-text-primary); background: var(--portal-surface-raised); }
+.campus-faculty-nav button[aria-pressed="false"]:hover { background: var(--portal-tint); }
+
+@media (max-width: 767px) {
+  .campus-auth-layout { grid-template-columns: 1fr; }
+  .campus-auth-cover img { aspect-ratio: 3 / 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .campus-panel-enter,
+  .campus-auth-layout,
+  .campus-educator > :not(.campus-faculty-cover):not(.fixed),
+  .campus-ui .fixed.inset-0 > :first-child {
+    animation: campus-enter var(--campus-motion-enter) var(--campus-ease) both;
+  }
+  @keyframes campus-enter {
+    from { opacity: 0; translate: 0 6px; }
+    to { opacity: 1; translate: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --campus-motion-fast: 0ms; --campus-motion-enter: 0ms; }
+  .campus-ui *, .campus-ui *::before, .campus-ui *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}

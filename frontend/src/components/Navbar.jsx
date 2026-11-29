@@ -13,7 +13,7 @@ export default function Navbar() {
         <div className="flex justify-between items-center gap-2 h-16">
           
           {/* Logo & Project Title */}
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <img src="/campus-mark.svg" width="40" height="40" alt="" className="shrink-0" />
             <div>
               <div className="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">
@@ -27,7 +27,7 @@ export default function Navbar() {
 
           {/* User profile & actions */}
           {user && (
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               <div className="hidden md:flex flex-col text-right">
                 <span className="text-xs font-bold text-slate-900 dark:text-white">{user.fullName}</span>
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -35,7 +35,7 @@ export default function Navbar() {
                 </span>
               </div>
 
-              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${
+              <span className={`inline-flex items-center px-1.5 sm:px-2.5 py-0.5 rounded-full text-xs font-bold ${
                 user.role === 'EDUCATOR' 
                   ? 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300' 
                   : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'

@@ -1,5 +1,5 @@
 /* The student portal uses the illustration template's Morning palette. */
-.student-portal {
+.campus-ui {
   --portal-font-display: "Bodoni Moda", serif;
   --portal-type-title: 600 1.0625rem/1.4 var(--portal-font-ui);
   --portal-type-body: 400 .8125rem/1.55 var(--portal-font-ui);
@@ -26,7 +26,7 @@
   color: var(--portal-text-primary);
 }
 
-.dark .student-portal {
+.dark .campus-ui {
   --portal-surface: #151b2c;
   --portal-surface-raised: #212b41;
   --portal-field: #26354f;
@@ -44,59 +44,59 @@
   --portal-warning-tint: #45361e;
 }
 
-.student-portal :is(.bg-white, .dark\:bg-slate-800, .dark\:bg-slate-900) {
+.campus-ui :is(.bg-white, .dark\:bg-slate-800, .dark\:bg-slate-900) {
   background-color: var(--portal-surface-raised);
 }
 
-.student-portal :is(.bg-slate-50, .bg-slate-100, .dark\:bg-slate-700, .dark\:bg-slate-700\/60) {
+.campus-ui :is(.bg-slate-50, .bg-slate-100, .dark\:bg-slate-700, .dark\:bg-slate-700\/60) {
   background-color: var(--portal-field);
 }
 
-.student-portal :is(.border-slate-100, .border-slate-200, .dark\:border-slate-600, .dark\:border-slate-700, .dark\:border-slate-800) {
+.campus-ui :is(.border-slate-100, .border-slate-200, .dark\:border-slate-600, .dark\:border-slate-700, .dark\:border-slate-800) {
   border-color: var(--portal-border);
 }
 
-.student-portal :is(.text-slate-700, .text-slate-800, .text-slate-900, .dark\:text-slate-200, .dark\:text-white) {
+.campus-ui :is(.text-slate-700, .text-slate-800, .text-slate-900, .dark\:text-slate-200, .dark\:text-white) {
   color: var(--portal-text-primary);
 }
 
-.student-portal :is(.text-slate-400, .text-slate-500, .text-slate-600, .dark\:text-slate-300, .dark\:text-slate-400) {
+.campus-ui :is(.text-slate-400, .text-slate-500, .text-slate-600, .dark\:text-slate-300, .dark\:text-slate-400) {
   color: var(--portal-text-muted);
 }
 
-.student-portal :is(.bg-indigo-500, .bg-indigo-600, .bg-indigo-700),
-.student-portal .hover\:bg-indigo-600:hover {
+.campus-ui :is(.bg-indigo-500, .bg-indigo-600, .bg-indigo-700),
+.campus-ui .hover\:bg-indigo-600:hover {
   background-color: var(--portal-accent);
   color: var(--portal-accent-contrast);
 }
 
-.student-portal .hover\:bg-indigo-700:hover {
+.campus-ui .hover\:bg-indigo-700:hover {
   background-color: var(--portal-accent-hover);
 }
 
-.student-portal :is(.bg-indigo-50, .bg-indigo-100, .dark\:bg-indigo-950\/60) {
+.campus-ui :is(.bg-indigo-50, .bg-indigo-100, .dark\:bg-indigo-950\/60) {
   background-color: var(--portal-tint);
 }
 
-.student-portal .hover\:bg-indigo-100:hover {
+.campus-ui .hover\:bg-indigo-100:hover {
   background-color: var(--portal-tint-hover);
 }
 
-.student-portal :is(.text-indigo-500, .text-indigo-600, .text-indigo-700, .dark\:text-indigo-300, .dark\:text-indigo-400) {
+.campus-ui :is(.text-indigo-500, .text-indigo-600, .text-indigo-700, .dark\:text-indigo-300, .dark\:text-indigo-400) {
   color: var(--portal-accent-text);
 }
 
-.student-portal :focus-visible {
+.campus-ui :focus-visible {
   outline: 2px solid var(--portal-accent-text);
   outline-offset: 2px;
   --tw-ring-color: var(--portal-accent-text);
 }
 
-.student-portal .placeholder-slate-400::placeholder {
+.campus-ui .placeholder-slate-400::placeholder {
   color: var(--portal-text-muted);
 }
 
-.student-portal .portal-header {
+.campus-ui .portal-header {
   border-top: 3px solid var(--portal-accent);
 }
 
@@ -361,7 +361,7 @@
   }
 }
 
-.student-portal .portal-course-card button {
+.campus-ui .portal-course-card button {
   border-radius: 999px;
 }
 

@@ -739,6 +739,7 @@ const MOTIFS: IrisMotif[] = ["iris", "leaves", "petals", "vine", "moon"]
 /* -------------------------------------------------------------------- css */
 
 const IFO_CSS = `
+
 .ifo-root .ifo-theme-toggle{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid var(--ifo-line);border-radius:50%;color:var(--ifo-ink)}
 .ifo-root .ifo-theme-toggle:hover{background:var(--ifo-wash)}
 .ifo-root .ifo-theme-toggle:focus-visible{outline:2px solid var(--ifo-ink);outline-offset:3px}
@@ -992,6 +993,7 @@ const IFO_CSS = `
 .ifo-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 @media (prefers-reduced-motion:reduce){.ifo-gp,.ifo-rise,.ifo-open,.ifo-grow,.ifo-sway,.ifo-float,.ifo-tw,.ifo-fall,.ifo-burst,.ifo-drop,.ifo-card,.ifo-ms,.ifo-dlg,.ifo-sheet,.ifo-menu,.ifo-avail i{animation:none!important}.ifo-rv,.ifo-ly,.ifo-g,.ifo-std,.ifo-head,.ifo-vgrow,.ifo-bud,.ifo-svcpanel,.ifo-svct,.ifo-art>svg,.ifo-art .ifo-img{transition:none!important}.ifo-pre{opacity:1;transform:none}.ifo-leafhit:hover .ifo-sway,.ifo-card:hover .ifo-sway{animation:none!important}}
+.ifo-root .ifo-hero-account,.ifo-root .ifo-pill,.ifo-root .ifo-social,.ifo-root .ifo-btn{transition:background-color var(--campus-motion-fast) var(--campus-ease),color var(--campus-motion-fast) var(--campus-ease),transform var(--campus-motion-fast) var(--campus-ease)}
 `
 
 /* -------------------------------------------------------- art primitives */

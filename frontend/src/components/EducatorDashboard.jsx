@@ -230,23 +230,24 @@ export default function EducatorDashboard() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div className="campus-educator max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+      <div className="campus-faculty-cover p-6 sm:p-8">
         <div className="flex items-center space-x-2 text-indigo-400 font-bold text-xs uppercase tracking-wider mb-2">
-          <BookOpen className="w-4 h-4" /> Faculty Academic Administration
+          <BookOpen className="w-4 h-4" /> Faculty portal
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-          Educator Curriculum & Analytics Portal
+          Educator dashboard
         </h1>
-        <p className="text-sm text-slate-300 mt-1">
-          Faculty Author: <span className="text-white font-semibold">{user.fullName}</span> • Employee ID: <span className="text-white font-semibold">{user.profile?.employeeId}</span> • Department: <span className="text-white font-semibold">{user.profile?.department}</span>
+        <p className="campus-faculty-details text-sm mt-2">
+          Faculty Author: <span className="font-semibold">{user.fullName}</span> • Employee ID: <span className="font-semibold">{user.profile?.employeeId}</span> • Department: <span className="font-semibold">{user.profile?.department}</span>
         </p>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap gap-2 mt-6 pt-4 border-t border-slate-800 text-xs font-bold">
+        <div className="campus-faculty-nav flex flex-wrap gap-2 mt-6 pt-4 text-xs font-bold" role="group" aria-label="Educator views">
           <button
+            aria-pressed={activeTab === 'dashboard'}
             onClick={() => setActiveTab('dashboard')}
             className={`px-4 py-2 rounded-xl transition-all flex items-center ${
               activeTab === 'dashboard' ? 'bg-white text-slate-900 shadow-md' : 'text-slate-300 hover:bg-slate-800'
@@ -256,6 +257,7 @@ export default function EducatorDashboard() {
           </button>
 
           <button
+            aria-pressed={activeTab === 'my-courses'}
             onClick={() => setActiveTab('my-courses')}
             className={`px-4 py-2 rounded-xl transition-all flex items-center ${
               activeTab === 'my-courses' ? 'bg-white text-slate-900 shadow-md' : 'text-slate-300 hover:bg-slate-800'
@@ -265,6 +267,7 @@ export default function EducatorDashboard() {
           </button>
 
           <button
+            aria-pressed={activeTab === 'create-course'}
             onClick={() => setActiveTab('create-course')}
             className={`px-4 py-2 rounded-xl transition-all flex items-center ${
               activeTab === 'create-course' ? 'bg-white text-slate-900 shadow-md' : 'text-slate-300 hover:bg-slate-800'
@@ -274,6 +277,7 @@ export default function EducatorDashboard() {
           </button>
 
           <button
+            aria-pressed={activeTab === 'analytics'}
             onClick={() => setActiveTab('analytics')}
             className={`px-4 py-2 rounded-xl transition-all flex items-center ${
               activeTab === 'analytics' ? 'bg-white text-slate-900 shadow-md' : 'text-slate-300 hover:bg-slate-800'
@@ -283,6 +287,7 @@ export default function EducatorDashboard() {
           </button>
 
           <button
+            aria-pressed={activeTab === 'attendance'}
             onClick={() => setActiveTab('attendance')}
             className={`px-4 py-2 rounded-xl transition-all flex items-center ${
               activeTab === 'attendance' ? 'bg-white text-slate-900 shadow-md' : 'text-slate-300 hover:bg-slate-800'
@@ -292,6 +297,7 @@ export default function EducatorDashboard() {
           </button>
 
           <button
+            aria-pressed={activeTab === 'query-lab'}
             onClick={() => setActiveTab('query-lab')}
             className={`px-4 py-2 rounded-xl transition-all flex items-center ${
               activeTab === 'query-lab' ? 'bg-indigo-600 text-white shadow-md' : 'text-indigo-300 bg-indigo-950/60 hover:bg-indigo-900'

@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import LoginPage from './components/LoginPage';
 import StudentDashboard from './components/StudentDashboard';
 import './student-portal.css';
+import './campus-ui.css';
 import EducatorDashboard from './components/EducatorDashboard';
 
 const EnrollmentLanding = lazy(() => import('./components/EnrollmentLanding'));
@@ -14,7 +15,7 @@ function MainContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex items-center justify-center">
+      <div className="campus-ui campus-loading min-h-screen flex items-center justify-center">
         <div className="text-center space-y-3">
           <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -33,7 +34,7 @@ function MainContent() {
   }
 
   return (
-    <div className={`min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 flex flex-col transition-colors ${user.role === 'STUDENT' ? 'student-portal' : ''}`}>
+    <div className="campus-ui min-h-screen flex flex-col">
       <Navbar />
 
       <main className="flex-1 pb-12">

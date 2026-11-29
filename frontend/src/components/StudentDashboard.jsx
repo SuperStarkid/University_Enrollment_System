@@ -301,7 +301,7 @@ export default function StudentDashboard() {
           
           {/* TAB 1: COURSE CATALOG */}
           {activeTab === 'catalog' && (
-            <section className="space-y-5" aria-labelledby="catalog-heading">
+            <section className="campus-panel-enter space-y-5" aria-labelledby="catalog-heading">
               <div className="portal-catalog-heading">
                 <div className="portal-catalog-intro">
                   <h1 id="catalog-heading">Course catalog</h1>
@@ -576,16 +576,16 @@ export default function StudentDashboard() {
           )}
 
           {/* TAB 3: COLLEGE ACADEMIC TRACKER */}
-          {activeTab === 'college-tracker' && <CollegeAcademicTracker />}
+          {activeTab === 'college-tracker' && <div className="campus-panel-enter"><CollegeAcademicTracker /></div>}
 
           {/* TAB 4: PERFORMANCE & STREAK DASHBOARD */}
-          {activeTab === 'performance' && <StudentPerformanceDashboard />}
+          {activeTab === 'performance' && <div className="campus-panel-enter"><StudentPerformanceDashboard /></div>}
 
           {/* TAB 5: CALENDAR STUDY PLANNER */}
-          {activeTab === 'calendar' && <CalendarStudyPlanner />}
+          {activeTab === 'calendar' && <div className="campus-panel-enter"><CalendarStudyPlanner /></div>}
 
           {/* TAB 6: PROFILE & SETTINGS */}
-          {activeTab === 'profile' && <StudentProfile />}
+          {activeTab === 'profile' && <div className="campus-panel-enter"><StudentProfile /></div>}
 
         </div>
       </div>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/client';
 import ThemeToggle from './ThemeToggle';
+import irisCover from '../assets/iris-course-cover.svg';
 import { Lock, Mail, ArrowRight, Shield, User, Sparkles, UserPlus, Building2 } from 'lucide-react';
 
 export default function LoginPage({ initialRegisterMode = false }) {
@@ -75,24 +76,29 @@ export default function LoginPage({ initialRegisterMode = false }) {
   };
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <ThemeToggle className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/30 text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <img src="/campus-mark.svg" width="56" height="56" alt="" className="mx-auto mb-4" />
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          University Course Enrollment
-        </h1>
-        <p className="mt-1 text-sm text-indigo-300 font-medium">
-          Automated Prerequisite Engine & Academic LMS
-        </p>
-      </div>
-
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4">
-        <div className="bg-white dark:bg-slate-800 py-8 px-6 sm:px-10 shadow-2xl rounded-3xl border border-slate-100 dark:border-slate-700 space-y-6">
+    <div className="campus-ui campus-auth min-h-screen">
+      <header className="campus-auth-header">
+        <a href="/" className="campus-auth-brand">
+          <img src="/campus-mark.svg" width="34" height="34" alt="" />
+          Campus.
+        </a>
+        <ThemeToggle className="campus-auth-theme" />
+      </header>
+      <main className="campus-auth-layout">
+        <div className="campus-auth-cover">
+          <img src={irisCover} width="800" height="500" alt="" />
+          <div>
+            <h1>University Course Enrollment</h1>
+            <p>Check prerequisites, enroll in courses, and plan your semester.</p>
+          </div>
+        </div>
+        <div className="campus-auth-content">
+        <div className="campus-auth-card space-y-6">
           
           {/* Mode Switcher */}
-          <div className="flex bg-slate-100 dark:bg-slate-700 p-1 rounded-2xl text-xs font-bold">
+          <div className="campus-segments flex p-1 rounded-xl text-xs font-bold" role="group" aria-label="Account access">
             <button
+              aria-pressed={!isRegisterMode}
               onClick={() => { setIsRegisterMode(false); setError(null); }}
               className={`flex-1 py-2 rounded-xl transition-all ${
                 !isRegisterMode ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'
@@ -101,6 +107,7 @@ export default function LoginPage({ initialRegisterMode = false }) {
               Sign In
             </button>
             <button
+              aria-pressed={isRegisterMode}
               onClick={() => { setIsRegisterMode(true); setError(null); }}
               className={`flex-1 py-2 rounded-xl transition-all ${
                 isRegisterMode ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'
@@ -111,14 +118,14 @@ export default function LoginPage({ initialRegisterMode = false }) {
           </div>
 
           {error && (
-            <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs rounded-xl font-medium">
+            <div role="alert" className="p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs rounded-xl font-medium">
               {error}
             </div>
           )}
 
           {!isRegisterMode ? (
             // LOGIN FORM
-            <form onSubmit={handleLoginSubmit} className="space-y-4">
+            <form onSubmit={handleLoginSubmit} className="campus-panel-enter space-y-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                   Institutional Email
@@ -301,8 +308,9 @@ export default function LoginPage({ initialRegisterMode = false }) {
             </div>
           )}
 
+          </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
