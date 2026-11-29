@@ -3,6 +3,34 @@ const path = require('path');
 const mysql = require('mysql2/promise');
 const databaseOptions = require('../config/databaseOptions');
 
+function remapDemoIds(sql, offset) {
+  // The final-exam trigger generates the demo certificate when it inserts the attempt.
+  const inserts = sql.replace(/^REPLACE INTO `certificates`[^;]*;\r?\n/m, '');
+  let columns = [];
+  let field = 0;
+  let inRow = false;
+  const tokens = /^INSERT INTO `\w+` \(([^\n]+)\) VALUES|--[^\n]*|'(?:''|\\.|[^'\\])*'|[(),;]|-?\b\d+(?:\.\d+)?\b/gm;
+  return inserts.replace(tokens, (token, columnList) => {
+    if (columnList) {
+      columns = columnList.split(',').map(column => column.trim().slice(1, -1));
+    } else if (!columns.length) {
+      return token;
+    } else if (token === '(') {
+      field = 0;
+      inRow = true;
+    } else if (token === ')') {
+      inRow = false;
+    } else if (token === ';') {
+      columns = [];
+    } else if (inRow && token === ',') {
+      field += 1;
+    } else if (inRow && columns[field]?.endsWith('_id') && /^\d+$/.test(token)) {
+      return String(Number(token) + offset);
+    }
+    return token;
+  });
+}
+
 async function seedDatabase({ schemaOnly = false, dataOnly = false } = {}) {
   console.log('🔄 Starting Database Schema & Seed Migration...');
 
@@ -22,11 +50,12 @@ async function seedDatabase({ schemaOnly = false, dataOnly = false } = {}) {
       await connection.query(`USE ${database}`);
       await connection.beginTransaction();
       try {
-        const [[{ existing }]] = await connection.query('SELECT EXISTS (SELECT 1 FROM users) AS existing');
-        if (existing) {
-          throw new Error('Demo SQL uses fixed IDs. Import requires an empty users table.');
-        }
-        await connection.query(seedSql);
+        const [[{ nextId }]] = await connection.query(
+          `SELECT COALESCE(MAX(AUTO_INCREMENT), 0) AS nextId
+           FROM information_schema.TABLES
+           WHERE TABLE_SCHEMA = DATABASE()`
+        );
+        await connection.query(remapDemoIds(seedSql, Number(nextId)));
         await connection.commit();
       } catch (error) {
         await connection.rollback();
