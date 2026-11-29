@@ -1,28 +1,30 @@
 const fs = require('fs');
 const path = require('path');
 const mysql = require('mysql2/promise');
-const dotenv = require('dotenv');
+const databaseOptions = require('../config/databaseOptions');
 
-dotenv.config({ path: path.join(__dirname, '../../.env') });
-
-async function seedDatabase() {
+async function seedDatabase({ schemaOnly = false } = {}) {
   console.log('🔄 Starting Database Schema & Seed Migration...');
 
   let connection;
   try {
     connection = await mysql.createConnection({
-      host: process.env.DB_HOST || 'localhost',
-      port: parseInt(process.env.DB_PORT, 10) || 3306,
-      user: process.env.DB_USER || 'root',
-      password: process.env.DB_PASSWORD || '',
+      ...databaseOptions,
       multipleStatements: true,
     });
 
     console.log('🔌 Connected to MySQL server.');
 
-    // 1. Ensure database exists
-    await connection.query(`CREATE DATABASE IF NOT EXISTS \`university_enrollment_db\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`);
-    await connection.query(`USE \`university_enrollment_db\`;`);
+    const database = mysql.escapeId(process.env.DB_NAME || 'university_enrollment_db', true);
+    await connection.query(`CREATE DATABASE IF NOT EXISTS ${database} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
+    await connection.query(`USE ${database}`);
+
+    if (schemaOnly) {
+      const [tables] = await connection.query('SHOW FULL TABLES');
+      if (tables.length > 0) {
+        throw new Error('Schema-only initialization requires an empty database.');
+      }
+    }
 
     const schemaPath = path.join(__dirname, '../../../database/schema.sql');
     const seedPath = path.join(__dirname, '../../../database/seed.sql');
@@ -31,8 +33,12 @@ async function seedDatabase() {
       throw new Error('schema.sql or seed.sql not found in database/ directory');
     }
 
-    let schemaSql = fs.readFileSync(schemaPath, 'utf8');
-    const seedSql = fs.readFileSync(seedPath, 'utf8');
+    // Keep the SQL files runnable from the MySQL CLI while targeting DB_NAME here.
+    const schemaSql = fs.readFileSync(schemaPath, 'utf8')
+      .replace(/^CREATE DATABASE IF NOT EXISTS `university_enrollment_db`[^;]*;\r?\n/m, '')
+      .replace(/^USE `university_enrollment_db`;\r?\n/m, '');
+    const seedSql = fs.readFileSync(seedPath, 'utf8')
+      .replace(/^USE `university_enrollment_db`;\r?\n/m, '');
 
     // Clean up DELIMITER tokens for mysql2 driver execution
     console.log('📜 Applying database/schema.sql...');
@@ -45,6 +51,8 @@ async function seedDatabase() {
 
     await connection.query(cleanSql);
     console.log('✅ Tables, foreign keys, views, triggers & stored procedure created successfully.');
+
+    if (schemaOnly) return;
 
     console.log('🌱 Applying database/seed.sql...');
     await connection.query(seedSql);
@@ -65,7 +73,7 @@ async function seedDatabase() {
   } catch (error) {
     console.error('❌ Database migration failed:', error.message);
     console.error('👉 Make sure MySQL is running and verify credentials in backend/.env');
-    process.exit(1);
+    process.exitCode = 1;
   } finally {
     if (connection) {
       await connection.end();
@@ -74,7 +82,7 @@ async function seedDatabase() {
 }
 
 if (require.main === module) {
-  seedDatabase();
+  seedDatabase({ schemaOnly: process.argv.includes('--schema-only') });
 }
 
 module.exports = seedDatabase;

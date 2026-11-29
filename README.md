@@ -65,7 +65,16 @@ A production-grade, full-stack DBMS application built with **MySQL 8.0**, **Expr
 
 ## 🚀 Setup & Execution Guide
 
-### 1. Database Configuration
+### 1. Install Dependencies and Configure MySQL
+
+Run from the repository root:
+
+```bash
+npm ci --prefix backend
+npm ci --prefix frontend
+cp backend/.env.example backend/.env
+```
+
 Ensure MySQL 8.0 is running locally. Update your credentials in `backend/.env`:
 ```env
 PORT=5000
@@ -82,7 +91,7 @@ From the root directory, run:
 ```bash
 npm run seed
 ```
-This executes `database/schema.sql` (creating tables, views, stored procedures, and triggers) and `database/seed.sql` (populating realistic test data).
+This recreates the application tables in the database selected by `DB_NAME` and populates them with demo data. Run it against a new or disposable database.
 
 ### 3. Start the Servers
 Terminal 1 (Backend REST API):
@@ -96,6 +105,26 @@ Terminal 2 (Frontend Client):
 npm run dev:frontend
 ```
 *(Runs on http://localhost:3000 with proxy to backend)*
+
+### 4. Run the Production Build
+
+```bash
+npm run build:frontend
+npm start
+```
+
+Open http://localhost:5000. Express serves the built frontend and API on the same origin. For separate hosting, set `VITE_API_URL` to the public backend origin before building (for example, `https://api.example.com`) and configure the frontend host to serve `index.html` for `/login`. Use a unique `JWT_SECRET` and real database credentials for deployment.
+
+
+### 5. Deploy on Vercel
+
+Import the repository root as a Vercel project. The `vercel.json` configuration uses Vercel Services (beta) to build Vite and Express together. The frontend calls `/api` on the same domain, so leave `VITE_API_URL` unset.
+
+Connect a hosted MySQL 8 database that supports the schema's views, procedures, and triggers. Set `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and a unique `JWT_SECRET` in the Vercel production environment. For a provider that requires TLS, set `DB_SSL=true` and supply the PEM CA certificate via `DB_SSL_CA` if the provider uses a private CA.
+
+Initialize a fresh database before routing production traffic. The development seed command drops and recreates the application tables and installs demo accounts with a published password. Use it only for a disposable demo database. For a database intended for real users, run `npm run seed --prefix backend -- --schema-only` against an empty database.
+
+After deploying, confirm `/api/health` returns HTTP 200. It checks that the API can query the initialized database.
 
 ---
 

@@ -1,14 +1,26 @@
 const { pool } = require('../config/db');
 
+async function findEnrollment(db, studentId, courseId, lock = false) {
+  const [rows] = await db.execute(
+    `SELECT enrollment_id FROM enrollments
+     WHERE student_id = ? AND course_id = ? AND status <> 'DROPPED'${lock ? ' FOR UPDATE' : ''}`,
+    [studentId, courseId]
+  );
+  return rows[0];
+}
+
 // Get assessment details and questions for taking test
 async function getAssessmentById(req, res) {
   try {
-    const assessmentId = parseInt(req.params.id, 10);
+    const assessmentId = Number(req.params.id);
+    if (!Number.isSafeInteger(assessmentId) || assessmentId < 1) {
+      return res.status(400).json({ success: false, message: 'Invalid assessment ID.' });
+    }
     const userId = req.user.id;
     const isEducator = req.user.role === 'EDUCATOR';
 
     const [assessments] = await pool.execute(
-      `SELECT a.*, c.course_code, c.title AS course_title
+      `SELECT a.*, c.course_code, c.title AS course_title, c.educator_id
        FROM assessments a
        JOIN courses c ON a.course_id = c.course_id
        WHERE a.assessment_id = ?`,
@@ -20,6 +32,15 @@ async function getAssessmentById(req, res) {
     }
 
     const assessment = assessments[0];
+
+    const canView = isEducator
+      ? assessment.educator_id === userId
+      : req.user.role === 'STUDENT' && assessment.is_active &&
+        await findEnrollment(pool, userId, assessment.course_id);
+    if (!canView) {
+      return res.status(403).json({ success: false, message: 'You do not have access to this assessment.' });
+    }
+    delete assessment.educator_id;
 
     // Fetch questions
     const [questions] = await pool.execute(
@@ -78,12 +99,18 @@ async function getAssessmentById(req, res) {
 
 // Submit assessment answers & grade attempt (MCQ Engine)
 async function submitAttempt(req, res) {
-  const connection = await pool.getConnection();
+  let connection;
 
   try {
     const studentId = req.user.id;
-    const assessmentId = parseInt(req.params.id, 10);
+    const assessmentId = Number(req.params.id);
     const { answers = {} } = req.body; // Map of { questionId: selectedOptionId }
+
+    if (!Number.isSafeInteger(assessmentId) || assessmentId < 1 ||
+        !answers || typeof answers !== 'object' || Array.isArray(answers)) {
+      return res.status(400).json({ success: false, message: 'Invalid assessment ID or answers.' });
+    }
+    connection = await pool.getConnection();
 
     // 1. Fetch assessment metadata
     const [assessments] = await connection.execute(
@@ -100,26 +127,55 @@ async function submitAttempt(req, res) {
 
     const assessment = assessments[0];
 
-    // 2. Fetch all questions and correct answers for this assessment
-    const [correctAnswers] = await connection.execute(
-      `SELECT q.question_id, q.marks, q.explanation, qo.option_id AS correct_option_id
+    await connection.beginTransaction();
+    if (!assessment.is_active || !await findEnrollment(connection, studentId, assessment.course_id, true)) {
+      await connection.rollback();
+      return res.status(403).json({ success: false, message: 'An active course enrollment is required.' });
+    }
+
+    // Fetch every question and its valid options for grading.
+    const [rows] = await connection.execute(
+      `SELECT q.question_id, q.marks, q.explanation, qo.option_id, qo.is_correct
        FROM questions q
-       JOIN question_options qo ON q.question_id = qo.question_id
-       WHERE q.assessment_id = ? AND qo.is_correct = TRUE`,
+       LEFT JOIN question_options qo ON q.question_id = qo.question_id
+       WHERE q.assessment_id = ?`,
       [assessmentId]
     );
+    const questions = new Map();
+    for (const row of rows) {
+      if (!questions.has(row.question_id)) {
+        questions.set(row.question_id, { ...row, options: new Set(), correct: [] });
+      }
+      const question = questions.get(row.question_id);
+      if (row.option_id !== null) question.options.add(row.option_id);
+      if (row.is_correct) question.correct.push(row.option_id);
+    }
+
+    if (!questions.size || [...questions.values()].some(q => q.correct.length !== 1 || q.options.size < 2)) {
+      await connection.rollback();
+      return res.status(409).json({ success: false, message: 'This assessment has incomplete questions.' });
+    }
+
+    for (const [questionId, optionId] of Object.entries(answers)) {
+      const question = questions.get(Number(questionId));
+      if (!question || String(question.question_id) !== questionId ||
+          !['number', 'string'].includes(typeof optionId) || !question.options.has(Number(optionId))) {
+        await connection.rollback();
+        return res.status(400).json({ success: false, message: 'An answer does not match an option for its question.' });
+      }
+    }
 
     let scoreObtained = 0;
     let totalMarks = 0;
     const questionReview = [];
     const answerRecords = [];
 
-    for (const q of correctAnswers) {
+    for (const q of questions.values()) {
       const qMarks = Number(q.marks) || 10;
       totalMarks += qMarks;
 
       const userSelected = answers[q.question_id] ? parseInt(answers[q.question_id], 10) : null;
-      const isCorrect = userSelected !== null && userSelected === q.correct_option_id;
+      const isCorrect = userSelected !== null && userSelected === q.correct[0];
 
       if (isCorrect) {
         scoreObtained += qMarks;
@@ -128,7 +184,7 @@ async function submitAttempt(req, res) {
       questionReview.push({
         questionId: q.question_id,
         selectedOptionId: userSelected,
-        correctOptionId: q.correct_option_id,
+        correctOptionId: q.correct[0],
         isCorrect,
         explanation: q.explanation,
       });
@@ -145,8 +201,6 @@ async function submitAttempt(req, res) {
       : 0.00;
 
     const isPassed = percentage >= Number(assessment.pass_marks);
-
-    await connection.beginTransaction();
 
     // Insert into assessment_attempts
     const [attemptResult] = await connection.execute(
@@ -176,13 +230,13 @@ async function submitAttempt(req, res) {
       ]
     );
 
-    await connection.commit();
-
-    // Check if certificate was generated by trigger
-    const [certRows] = await pool.execute(
+    // Read the certificate generated by the trigger before committing the attempt.
+    const [certRows] = await connection.execute(
       `SELECT * FROM certificates WHERE student_id = ? AND course_id = ?`,
       [studentId, assessment.course_id]
     );
+
+    await connection.commit();
 
     return res.json({
       success: true,
@@ -200,17 +254,17 @@ async function submitAttempt(req, res) {
       },
     });
   } catch (error) {
-    await connection.rollback();
+    if (connection) await connection.rollback();
     console.error('Assessment submission error:', error);
     return res.status(500).json({ success: false, message: error.message });
   } finally {
-    connection.release();
+    connection?.release();
   }
 }
 
 // Create new assessment with questions and options (Educator only)
 async function createAssessment(req, res) {
-  const connection = await pool.getConnection();
+  let connection;
 
   try {
     const {
@@ -223,13 +277,42 @@ async function createAssessment(req, res) {
       questions = [],
     } = req.body;
 
-    if (!course_id || !title || !questions.length) {
+    if (!course_id || typeof title !== 'string' || !title.trim() || !Array.isArray(questions) || !questions.length) {
       return res.status(400).json({
         success: false,
         message: 'Course ID, title, and at least one question are required.',
       });
     }
 
+    const [courses] = await pool.execute(
+      'SELECT course_id FROM courses WHERE course_id = ? AND educator_id = ?',
+      [course_id, req.user.id]
+    );
+    if (!courses.length) {
+      return res.status(403).json({ success: false, message: 'You can only add assessments to your own courses.' });
+    }
+
+    if (questions.some(q => typeof q?.question_text !== 'string' || !q.question_text.trim() ||
+      !Array.isArray(q.options) || q.options.length < 2 ||
+      q.options.some(option => typeof option?.option_text !== 'string' || !option.option_text.trim()) ||
+      q.options.filter(option => option.is_correct).length !== 1)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Each question requires at least two options and exactly one correct answer.',
+      });
+    }
+
+    if (module_id) {
+      const [modules] = await pool.execute(
+        'SELECT module_id FROM course_modules WHERE module_id = ? AND course_id = ?',
+        [module_id, course_id]
+      );
+      if (!modules.length) {
+        return res.status(400).json({ success: false, message: 'The selected module does not belong to this course.' });
+      }
+    }
+
+    connection = await pool.getConnection();
     await connection.beginTransaction();
 
     let calculatedTotalMarks = 0;
@@ -281,10 +364,10 @@ async function createAssessment(req, res) {
       assessmentId,
     });
   } catch (error) {
-    await connection.rollback();
+    if (connection) await connection.rollback();
     return res.status(500).json({ success: false, message: error.message });
   } finally {
-    connection.release();
+    connection?.release();
   }
 }
 

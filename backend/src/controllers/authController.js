@@ -4,7 +4,7 @@ const { pool } = require('../config/db');
 
 // Register new student or educator
 async function register(req, res) {
-  const connection = await pool.getConnection();
+  let connection;
 
   try {
     const {
@@ -41,6 +41,7 @@ async function register(req, res) {
       });
     }
 
+    connection = await pool.getConnection();
     await connection.beginTransaction();
 
     // Check if email already exists
@@ -122,11 +123,11 @@ async function register(req, res) {
       },
     });
   } catch (error) {
-    await connection.rollback();
+    if (connection) await connection.rollback();
     console.error('Registration error:', error);
     return res.status(500).json({ success: false, message: error.message });
   } finally {
-    connection.release();
+    connection?.release();
   }
 }
 

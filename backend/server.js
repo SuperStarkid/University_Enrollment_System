@@ -1,9 +1,7 @@
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
-const dotenv = require('dotenv');
-const { testConnection } = require('./src/config/db');
-
-dotenv.config();
+const { pool, testConnection } = require('./src/config/db');
 
 const authRoutes = require('./src/routes/authRoutes');
 const courseRoutes = require('./src/routes/courseRoutes');
@@ -15,6 +13,11 @@ const educatorRoutes = require('./src/routes/educatorRoutes');
 const analyticsLabRoutes = require('./src/routes/analyticsLabRoutes');
 const certificateRoutes = require('./src/routes/certificateRoutes');
 const domainRoutes = require('./src/routes/domainRoutes');
+
+if (process.env.VERCEL && (!process.env.JWT_SECRET ||
+  process.env.JWT_SECRET === 'super_secret_university_enrollment_jwt_key_2026')) {
+  throw new Error('Set a unique JWT_SECRET in the Vercel project environment.');
+}
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -36,11 +39,30 @@ app.use('/api/certificates', certificateRoutes);
 app.use('/api/domains', domainRoutes);
 
 // System Health Check
-app.get('/api/health', (req, res) => {
-  res.json({
+app.get('/api/health', async (req, res) => {
+  try {
+    await pool.query('SELECT 1 FROM users LIMIT 1');
+  } catch (error) {
+    console.error('Database health check failed:', error.code || error.message);
+    return res.status(503).json({ status: 'unavailable' });
+  }
+
+  return res.json({
     status: 'online',
     timestamp: new Date().toISOString(),
     service: 'University Course Enrollment & Prerequisite Engine API',
+  });
+});
+
+app.use('/api', (req, res) => {
+  res.status(404).json({ success: false, message: 'API route not found.' });
+});
+
+const frontendDir = path.resolve(__dirname, '../frontend/dist');
+app.use(express.static(frontendDir));
+app.get('/login', (req, res, next) => {
+  res.sendFile(path.join(frontendDir, 'index.html'), (error) => {
+    if (error) next(error);
   });
 });
 
@@ -54,9 +76,11 @@ app.use((err, req, res, next) => {
 });
 
 // Start Express Server
-app.listen(PORT, async () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
-  await testConnection();
-});
+if (require.main === module && !process.env.VERCEL) {
+  app.listen(PORT, async () => {
+    console.log(`🚀 Server running on http://localhost:${PORT}`);
+    await testConnection();
+  });
+}
 
 module.exports = app;

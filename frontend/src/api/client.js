@@ -1,10 +1,7 @@
 import axios from 'axios';
 
-const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL 
-    ? `${import.meta.env.VITE_API_URL}/api` 
-    : '/api',
-});
+const apiOrigin = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '') || '';
+const api = axios.create({ baseURL: `${apiOrigin}/api` });
 
 // Request interceptor to attach JWT token
 api.interceptors.request.use((config) => {
@@ -19,7 +16,7 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response && error.response.status === 401) {
+    if (error.response?.status === 401 && error.config?.url !== '/auth/login') {
       localStorage.removeItem('ue_token');
       localStorage.removeItem('ue_user');
       if (window.location.pathname !== '/login') {

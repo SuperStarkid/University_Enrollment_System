@@ -89,11 +89,15 @@ async function getMyEnrolledCourses(req, res) {
 
 // Mark lesson completed and update course progress
 async function markLessonComplete(req, res) {
-  const connection = await pool.getConnection();
+  let connection;
 
   try {
     const studentId = req.user.id;
-    const lessonId = parseInt(req.params.lessonId, 10);
+    const lessonId = Number(req.params.lessonId);
+    if (!Number.isSafeInteger(lessonId) || lessonId < 1) {
+      return res.status(400).json({ success: false, message: 'Invalid lesson ID.' });
+    }
+    connection = await pool.getConnection();
 
     // Get course id of this lesson
     const [lessonRows] = await connection.execute(
@@ -111,6 +115,15 @@ async function markLessonComplete(req, res) {
     const { course_id, lesson_title } = lessonRows[0];
 
     await connection.beginTransaction();
+
+    const [[enrollment]] = await connection.execute(
+      `SELECT status FROM enrollments WHERE student_id = ? AND course_id = ? FOR UPDATE`,
+      [studentId, course_id]
+    );
+    if (!enrollment || enrollment.status === 'DROPPED') {
+      await connection.rollback();
+      return res.status(403).json({ success: false, message: 'An active course enrollment is required.' });
+    }
 
     // Insert progress record
     await connection.execute(
@@ -134,20 +147,22 @@ async function markLessonComplete(req, res) {
        FROM lesson_progress lp 
        JOIN lessons l ON lp.lesson_id = l.lesson_id 
        JOIN course_modules m ON l.module_id = m.module_id 
-       WHERE lp.student_id = ? AND m.course_id = ?`,
+       WHERE lp.student_id = ? AND m.course_id = ? AND lp.is_completed = TRUE`,
       [studentId, course_id]
     );
 
-    const progressPercentage = total_lessons > 0 
+    const lessonProgress = total_lessons > 0
       ? Math.min(100.0, Number(((completed_lessons / total_lessons) * 100).toFixed(1))) 
       : 0.0;
+
+    const progressPercentage = enrollment.status === 'COMPLETED' ? 100 : lessonProgress;
 
     await connection.execute(
       `UPDATE enrollments 
        SET progress_percentage = ?,
-           status = CASE WHEN ? = 100.0 AND status <> 'COMPLETED' THEN 'IN_PROGRESS' ELSE status END
+           status = CASE WHEN status = 'ENROLLED' THEN 'IN_PROGRESS' ELSE status END
        WHERE student_id = ? AND course_id = ?`,
-      [progressPercentage, progressPercentage, studentId, course_id]
+      [progressPercentage, studentId, course_id]
     );
 
     // Log activity
@@ -167,10 +182,10 @@ async function markLessonComplete(req, res) {
       totalLessons: total_lessons,
     });
   } catch (error) {
-    await connection.rollback();
+    if (connection) await connection.rollback();
     return res.status(500).json({ success: false, message: error.message });
   } finally {
-    connection.release();
+    connection?.release();
   }
 }
 
