@@ -1,3 +1,4 @@
+import ThemeToggle from './ThemeToggle';
 import IrisFolioTemplate, { type IrisProject } from './IrisFolioTemplate';
 
 const features: IrisProject[] = [
@@ -35,6 +36,8 @@ export default function EnrollmentLanding() {
     <IrisFolioTemplate
       name="Campus."
       mark="Sign in"
+      navAction={<ThemeToggle className="ifo-theme-toggle" />}
+      theme="auto"
       nav={[
         { label: 'Portal features', href: '#works' },
         { label: 'About', href: '#about' },

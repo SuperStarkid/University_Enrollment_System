@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/client';
+import ThemeToggle from './ThemeToggle';
 import { Lock, Mail, ArrowRight, Shield, User, Sparkles, UserPlus, Building2 } from 'lucide-react';
 
 export default function LoginPage({ initialRegisterMode = false }) {
@@ -74,7 +75,8 @@ export default function LoginPage({ initialRegisterMode = false }) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="relative min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+      <ThemeToggle className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/30 text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <img src="/campus-mark.svg" width="56" height="56" alt="" className="mx-auto mb-4" />
         <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">

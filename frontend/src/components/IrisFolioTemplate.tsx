@@ -88,6 +88,7 @@ export type IrisFolioTemplateProps = {
   /** The pill in the corner, e.g. "©IRIS". */
   mark?: string
   nav?: IrisLink[]
+  navAction?: React.ReactNode
   hero?: IrisHero
   worksCopy?: IrisSectionCopy
   projects?: IrisProject[]
@@ -738,6 +739,10 @@ const MOTIFS: IrisMotif[] = ["iris", "leaves", "petals", "vine", "moon"]
 /* -------------------------------------------------------------------- css */
 
 const IFO_CSS = `
+.ifo-root .ifo-theme-toggle{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid var(--ifo-line);border-radius:50%;color:var(--ifo-ink)}
+.ifo-root .ifo-theme-toggle:hover{background:var(--ifo-wash)}
+.ifo-root .ifo-theme-toggle:focus-visible{outline:2px solid var(--ifo-ink);outline-offset:3px}
+@media(max-width:640px){.ifo-root .ifo-navin{gap:8px}}
 .ifo-root .ifo-who{display:inline-flex;align-items:center;gap:8px}
 .ifo-hero-account{display:inline-flex;align-items:center;gap:7px;justify-self:start;font:italic 400 clamp(15px,1.7vw,21px)/1.2 var(--ifo-serif);color:var(--ifo-ink)}
 .ifo-hero-account:hover{text-decoration:underline;text-underline-offset:.25em}
@@ -1579,6 +1584,7 @@ export default function IrisFolioTemplate({
   name = "Lin Ruoxi",
   mark = "©RUOXI",
   nav = DEFAULT_NAV,
+  navAction,
   hero = {},
   worksCopy = {},
   projects = DEFAULT_PROJECTS,
@@ -1838,6 +1844,7 @@ export default function IrisFolioTemplate({
             <button className="ifo-burger" aria-expanded={menu} aria-controls={uid + "-menu"} onClick={() => setMenu((m) => !m)}>
               {menu ? <Close /> : <Star s={12} />} Menu
             </button>
+            {navAction}
             <a href="/login" className="ifo-pill" aria-label="Sign in to Campus">
               {mark}
             </a>
