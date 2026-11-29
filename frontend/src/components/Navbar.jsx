@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import { GraduationCap, LogOut, Sun, Moon, Shield, Award } from 'lucide-react';
+import { LogOut, Sun, Moon } from 'lucide-react';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -14,12 +14,10 @@ export default function Navbar() {
           
           {/* Logo & Project Title */}
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 shrink-0 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-100 dark:shadow-none">
-              <GraduationCap className="w-6 h-6" />
-            </div>
+            <img src="/campus-mark.svg" width="40" height="40" alt="" className="shrink-0" />
             <div>
               <div className="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">
-                {user?.role === 'STUDENT' ? 'Campus.' : <>UniEnroll <span className="text-indigo-600 dark:text-indigo-400 font-normal">| Engine</span></>}
+                Campus.
               </div>
               <div className="hidden sm:block text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                 University Course Enrollment & Prerequisite Engine

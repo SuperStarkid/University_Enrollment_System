@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/client';
-import { GraduationCap, Lock, Mail, ArrowRight, Shield, User, Sparkles, UserPlus, Building2 } from 'lucide-react';
+import { Lock, Mail, ArrowRight, Shield, User, Sparkles, UserPlus, Building2 } from 'lucide-react';
 
 export default function LoginPage({ initialRegisterMode = false }) {
   const { login } = useAuth();
@@ -76,9 +76,7 @@ export default function LoginPage({ initialRegisterMode = false }) {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <div className="mx-auto w-14 h-14 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-xl shadow-indigo-500/20 mb-4">
-          <GraduationCap className="w-8 h-8" />
-        </div>
+        <img src="/campus-mark.svg" width="56" height="56" alt="" className="mx-auto mb-4" />
         <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
           University Course Enrollment
         </h1>

@@ -1,6 +1,6 @@
 // Adapted from the supplied Maroon landing-page template.
 import * as React from "react"
-import { BookOpen, GraduationCap, ListChecks } from "lucide-react"
+import { BookOpen, ListChecks } from "lucide-react"
 
 export type MflLink = { label: string; href?: string }
 
@@ -1489,7 +1489,7 @@ export default function EnrollmentLanding() {
   return (
     <EnrollmentTemplate
       brand="Campus."
-      logo={<span className="mfl-logo-mark"><GraduationCap size={15} aria-hidden="true" /></span>}
+      logo={<img src="/campus-mark.svg" width="24" height="24" alt="" />}
       nav={[{ label: "About the portal", href: "#about" }, { label: "Features", href: "#features" }, login]}
       login={login}
       signup={register}
