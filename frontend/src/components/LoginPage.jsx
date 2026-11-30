@@ -166,10 +166,10 @@ export default function LoginPage({ initialRegisterMode = false }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md transition-all disabled:opacity-50"
+                className="campus-auth-submit w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md transition-all disabled:opacity-50"
               >
                 {loading ? 'Authenticating...' : 'Sign In to Portal'}
-                <ArrowRight className="w-4 h-4 ml-1.5" />
+                <ArrowRight className="campus-cta-arrow w-4 h-4 ml-1.5" aria-hidden="true" />
               </button>
             </form>
           ) : (
@@ -252,9 +252,10 @@ export default function LoginPage({ initialRegisterMode = false }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md transition-all"
+                className="campus-auth-submit w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md transition-all"
               >
                 {loading ? 'Creating Profile...' : 'Complete Registration'}
+                <ArrowRight className="campus-cta-arrow w-4 h-4 ml-1.5" aria-hidden="true" />
               </button>
             </form>
           )}

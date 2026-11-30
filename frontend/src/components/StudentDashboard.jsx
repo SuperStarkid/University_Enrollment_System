@@ -31,6 +31,7 @@ import {
   Clock, 
   Award,
   CheckCircle,
+  ArrowRight,
   LayoutGrid,
   ListTree,
   Lock,
@@ -415,6 +416,7 @@ export default function StudentDashboard() {
                           <button type="button" className="portal-course-primary" disabled={enrolling !== null}
                             onClick={() => handleEnrollCourse(c.course_id)}>
                             <Plus size={15} aria-hidden="true" /> {enrolling === c.course_id ? 'Enrolling…' : 'Enroll Course'}
+                            <ArrowRight className="campus-cta-arrow" size={14} aria-hidden="true" />
                           </button>
                         )}
                         {status === 'locked' && (
@@ -463,7 +465,7 @@ export default function StudentDashboard() {
                   type="button" onClick={exploreEligible}
                   className="campus-primary-button mx-auto mt-4"
                 >
-                  Explore Eligible Courses
+                  Explore Eligible Courses <ArrowRight className="campus-cta-arrow" size={14} aria-hidden="true" />
                 </button>
               </div>
             ) : (
@@ -520,9 +522,10 @@ export default function StudentDashboard() {
 
                       <button
                         onClick={() => openLearningHub(enr.course_id)}
-                        className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition-colors flex items-center"
+                        className="campus-primary-button"
                       >
-                        <PlayCircle className="w-4 h-4 mr-1.5" /> Resume Learning
+                        <PlayCircle size={16} aria-hidden="true" /> Resume Learning
+                        <ArrowRight className="campus-cta-arrow" size={14} aria-hidden="true" />
                       </button>
                     </div>
                   </div>

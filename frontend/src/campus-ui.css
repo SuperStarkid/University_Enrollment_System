@@ -151,21 +151,8 @@
 .campus-landing-hero h1 { margin-top: .75rem; font-size: clamp(2.65rem, 6.2vw, 5rem); font-weight: 650; letter-spacing: -.065em; line-height: 1.02; }
 .campus-landing-hero h1 + p { margin-top: 1rem; max-width: 42ch; color: var(--portal-text-muted); font-size: 1.0625rem; line-height: 1.65; }
 .campus-landing-actions { margin-top: 1.5rem; }
-.campus-landing-preview {
-  border: 1px solid var(--portal-border);
-  border-radius: .75rem;
-  background: var(--portal-surface-raised);
-  box-shadow: var(--portal-card-shadow);
-}
-.campus-landing-preview figcaption { display: flex; align-items: center; gap: .5rem; padding: 1rem; border-bottom: 1px solid var(--portal-border); font-size: .875rem; font-weight: 600; }
-.campus-landing-preview ol { padding: .625rem 1rem; }
-.campus-landing-preview li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-block: .625rem; font-size: .8125rem; }
-.campus-landing-preview li + li { border-top: 1px solid var(--portal-divider); }
-.campus-landing-preview li strong { flex: 1 1 9rem; font-weight: 600; }
-.campus-landing-preview > p { padding: .875rem 1rem; border-top: 1px solid var(--portal-divider); color: var(--portal-text-muted); font-size: .875rem; }
 .campus-landing-features { padding-block: 2.75rem; }
 .campus-landing-features h2 { margin-bottom: 1rem; font-size: 1.375rem; font-weight: 600; letter-spacing: -.03em; }
-.campus-landing-features > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .875rem; }
 .campus-landing-features h3 { margin-block: .625rem .25rem; }
 
 @media (max-width: 48rem) {
@@ -174,4 +161,50 @@
 
 @media (max-width: 26rem) {
   .campus-landing-nav > a:first-child { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .campus-ui :is(.campus-primary-button, .portal-course-primary, .campus-auth-submit) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .campus-ui :is(.campus-primary-button, .portal-course-primary, .campus-auth-submit)::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    background: linear-gradient(108deg, transparent 30%, rgb(255 255 255 / .17) 49%, transparent 67%);
+    transform: translateX(-110%);
+  }
+
+  .campus-ui :is(.campus-primary-button, .portal-course-primary, .campus-auth-submit):not(:disabled):is(:hover, :focus-visible)::after {
+    transform: translateX(110%);
+    transition: transform .65s var(--campus-ease);
+  }
+
+  .campus-cta-arrow {
+    flex-shrink: 0;
+    transition: transform .22s var(--campus-ease);
+  }
+
+  .campus-ui :is(a, button):not(:disabled):is(:hover, :focus-visible) > .campus-cta-arrow {
+    transform: translateX(4px);
+  }
+
+  .portal-nav-link:active, .portal-view-switch button:active, .portal-filter-toggle:active {
+    scale: .985;
+  }
+}
+
+.portal-course-card:not(.portal-skeleton-card),
+.campus-bento-card {
+  transition: border-color .3s, box-shadow .3s;
+}
+
+.portal-course-card:not(.portal-skeleton-card):is(:hover, :focus-within),
+.campus-bento-card:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--portal-accent) 40%, var(--portal-border));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--portal-accent) 8%, transparent);
 }
