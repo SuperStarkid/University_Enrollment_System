@@ -5,6 +5,7 @@ import './student-portal.css';
 import './campus-ui.css';
 import './campus-continuity.css';
 import './campus-blueprint.css';
+import './campus-dark.css';
 
 const EnrollmentLanding = lazy(() => import('./components/EnrollmentLanding'));
 const LoginPage = lazy(() => import('./components/LoginPage'));

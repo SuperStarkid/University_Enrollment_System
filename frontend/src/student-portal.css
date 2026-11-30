@@ -31,40 +31,18 @@
   color: var(--portal-text-primary);
 }
 
-.dark .campus-ui {
-  --portal-surface: #0d172b;
-  --portal-surface-raised: #152540;
-  --portal-sidebar-surface: #152540;
-  --portal-field: #203452;
-  --portal-border: #3a5176;
-  --portal-divider: #293f61;
-  --portal-border-hover: #6b83aa;
-  --portal-text-primary: #edf3ff;
-  --portal-text-muted: #bbcbea;
-  --portal-accent: #465ac3;
-  --portal-accent-hover: #4b60cb;
-  --portal-accent-text: #b0c1ff;
-  --portal-tint: #253b62;
-  --portal-tint-hover: #304a78;
-  --portal-success: #a7e4cc;
-  --portal-success-tint: #18392f;
-  --portal-warning: #ffe0a0;
-  --portal-warning-tint: #3a2e1e;
-  --portal-advanced: #e0c5fa;
-  --portal-advanced-tint: #352742;
-  --portal-chart-secondary: #a1a1aa;
-  --portal-card-shadow: 0 1px 2px rgb(0 0 0 / .12);
-  --portal-card-hover-shadow: 0 5px 14px rgb(0 0 0 / .25);
-  color-scheme: dark;
-}
-
-.campus-ui :is(.bg-white, .dark\:bg-slate-800, .dark\:bg-slate-900) {
+.campus-ui .campus-surface-card {
   background-color: var(--portal-surface-raised);
 }
 
-.campus-ui :is(.bg-slate-50, .bg-slate-100, .dark\:bg-slate-700, .dark\:bg-slate-700\/60) {
+.campus-ui .campus-surface-field {
   background-color: var(--portal-field);
 }
+
+.campus-ui .campus-progress-track { background-color: var(--portal-field); }
+.campus-ui .campus-surface-hover:hover { background-color: var(--portal-field); }
+.campus-ui .campus-surface-raised-hover:hover { background-color: var(--portal-surface-raised); }
+.campus-ui .campus-surface-focus:focus { background-color: var(--portal-surface-raised); }
 
 .campus-ui :is(.border-slate-100, .border-slate-200, .dark\:border-slate-600, .dark\:border-slate-700, .dark\:border-slate-800) {
   border-color: var(--portal-border);
@@ -546,7 +524,7 @@
 .portal-module-heading h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: -.035em; }
 .portal-module-heading p { margin-top: .375rem; font-size: .875rem; color: var(--portal-text-muted); }
 
-.portal-workspace :is(.bg-white, .dark\:bg-slate-800, .dark\:bg-slate-900).border:not(.border-dashed, .fixed) {
+.portal-workspace .campus-surface-card.border:not(.border-dashed, .fixed) {
   border-radius: .75rem;
   box-shadow: var(--portal-card-shadow);
 }

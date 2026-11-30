@@ -1,0 +1,292 @@
+:root {
+  --campus-dark-canvas: #080c14;
+  --campus-dark-section: #0d1322;
+  --campus-dark-card: #131b2e;
+  --campus-dark-nested: #1a243b;
+  --campus-dark-section-line: rgb(255 255 255 / .07);
+  --campus-dark-card-line: rgb(255 255 255 / .09);
+  --campus-dark-nested-line: rgb(255 255 255 / .1);
+  --campus-dark-input-line: rgb(255 255 255 / .12);
+  --campus-dark-highlight: inset 0 1px 0 rgb(255 255 255 / .06);
+  --campus-dark-ink: #f8fafc;
+  --campus-dark-body: #94a3b8;
+  --campus-dark-muted: #64748b;
+  --campus-dark-accent: #818cf8;
+  --campus-dark-track: rgb(255 255 255 / .08);
+  --campus-dark-active-path: #6366f1;
+  --campus-dark-locked-path: rgb(255 255 255 / .18);
+}
+
+html.dark {
+  color-scheme: dark;
+  background: var(--campus-dark-canvas);
+}
+.dark body {
+  color: var(--campus-dark-ink);
+  background: var(--campus-dark-canvas);
+}
+
+.dark .campus-ui {
+  --blueprint-on-navy: var(--campus-dark-ink);
+  --blueprint-muted-on-navy: var(--campus-dark-body);
+  --blueprint-line-on-navy: var(--campus-dark-section-line);
+  --blueprint-feature-band: var(--campus-dark-section);
+  --blueprint-preview-tint: var(--campus-dark-section);
+  --blueprint-heading-tint: var(--campus-dark-card);
+  --blueprint-heading-line: var(--campus-dark-card-line);
+  --blueprint-auth-panel: var(--campus-dark-canvas);
+  --blueprint-sidebar: var(--campus-dark-section);
+  --portal-surface: var(--campus-dark-canvas);
+  --portal-surface-raised: var(--campus-dark-card);
+  --portal-sidebar-surface: var(--campus-dark-section);
+  --portal-field: var(--campus-dark-nested);
+  --portal-border: var(--campus-dark-card-line);
+  --portal-border-hover: var(--campus-dark-input-line);
+  --portal-divider: var(--campus-dark-section-line);
+  --portal-text-primary: var(--campus-dark-ink);
+  --portal-text-muted: var(--campus-dark-body);
+  --portal-accent: #4f46e5;
+  --portal-accent-hover: #4338ca;
+  --portal-accent-text: var(--campus-dark-accent);
+  --portal-tint: rgb(99 102 241 / .15);
+  --portal-tint-hover: rgb(99 102 241 / .24);
+  --portal-success: #6ee7b7;
+  --portal-success-tint: rgb(16 185 129 / .15);
+  --portal-warning: #fcd34d;
+  --portal-warning-tint: rgb(245 158 11 / .15);
+  --portal-advanced: #c4b5fd;
+  --portal-advanced-tint: rgb(139 92 246 / .15);
+  --portal-chart-secondary: #6ee7b7;
+  --portal-danger: #fda4af;
+  --portal-danger-tint: rgb(244 63 94 / .15);
+  --portal-card-shadow: var(--campus-dark-highlight);
+  --portal-card-hover-shadow: var(--campus-dark-highlight), 0 8px 25px rgb(8 12 20 / .58);
+  color-scheme: dark;
+}
+
+.dark :is(.campus-ui.student-shell, .campus-ui.campus-auth-split, .campus-ui.campus-loading) {
+  background-image:
+    radial-gradient(ellipse at top, rgb(79 70 229 / .12), transparent 66%),
+    linear-gradient(rgb(255 255 255 / .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / .04) 1px, transparent 1px);
+  background-size: 100% 31rem, 32px 32px, 32px 32px;
+  background-repeat: no-repeat, repeat, repeat;
+}
+
+.dark .campus-ui .blueprint-navy,
+.dark .campus-ui .campus-auth-showcase.blueprint-surface {
+  --blueprint-grid-line: rgb(255 255 255 / .04);
+  background-color: var(--campus-dark-canvas);
+}
+.dark .campus-ui .campus-hero-region {
+  background-image: radial-gradient(ellipse at 65% 0%, rgb(79 70 229 / .12), transparent 68%), var(--blueprint-grid);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+}
+.dark .campus-ui .blueprint-pathways { color: var(--campus-dark-accent); opacity: .21; }
+.dark .campus-ui .blueprint-pathways circle { fill: var(--campus-dark-canvas); }
+.dark .campus-ui .blueprint-glow { opacity: .35; }
+
+.dark .campus-ui :is(.campus-public-nav, .portal-header, .campus-auth-form-column > header) {
+  background: rgb(8 12 20 / .85);
+  border-color: var(--campus-dark-track);
+  backdrop-filter: blur(12px);
+}
+.dark .campus-ui .blueprint-navy .campus-primary-button {
+  background: var(--portal-accent);
+  border-color: var(--portal-accent);
+  color: var(--campus-dark-ink);
+}
+.dark .campus-ui .blueprint-navy .campus-primary-button:hover {
+  background: var(--portal-accent-hover);
+  border-color: var(--portal-accent-hover);
+}
+.dark .campus-ui :is(.blueprint-navy .campus-secondary-button, .blueprint-navy .campus-auth-theme, .campus-landing-eyebrow) {
+  background: var(--campus-dark-nested);
+  border-color: var(--campus-dark-nested-line);
+  color: var(--campus-dark-ink);
+}
+
+.dark .campus-ui .portal-sidebar {
+  --portal-border: var(--campus-dark-section-line);
+  --portal-text-primary: var(--campus-dark-ink);
+  --portal-text-muted: var(--campus-dark-body);
+  --portal-accent-text: var(--campus-dark-accent);
+  --portal-tint: rgb(99 102 241 / .23);
+  --portal-field: var(--campus-dark-nested);
+}
+.dark .campus-ui .portal-sidebar .portal-nav-link:hover { background: var(--campus-dark-nested); }
+.dark .campus-ui .portal-sidebar .semester-load.is-compact { background: var(--campus-dark-card); }
+
+.dark .campus-ui :is(.portal-workspace .blueprint-page-heading, .portal-workspace .learning-empty, .portal-catalog-empty,
+  .portal-skeleton-card, .campus-preview-demo.is-compact, .campus-auth-preview .campus-preview-demo,
+  .campus-dialog-surface, .campus-prerequisite-dialog) {
+  color: var(--portal-text-primary);
+  background: var(--campus-dark-card);
+  border-color: var(--campus-dark-card-line);
+  box-shadow: var(--campus-dark-highlight);
+}
+.dark .campus-ui :is(.campus-panel, .portal-course-card, .campus-surface-card) {
+  border-color: var(--campus-dark-card-line);
+  box-shadow: var(--campus-dark-highlight);
+}
+.dark .campus-ui :is(.portal-course-card:not(.portal-skeleton-card), .campus-bento-card):is(:hover, :focus-within) {
+  border-color: rgb(129 140 248 / .5);
+  box-shadow: var(--portal-card-hover-shadow);
+}
+
+.dark .campus-ui .campus-auth-form-content {
+  padding-inline: clamp(1rem, 3vw, 1.65rem);
+  margin-block: 1.25rem;
+  padding-block: 1.5rem;
+  align-self: center;
+  margin-inline: auto;
+  border: 1px solid var(--campus-dark-card-line);
+  border-radius: .875rem;
+  background: var(--campus-dark-card);
+  box-shadow: var(--campus-dark-highlight);
+}
+
+.dark .campus-ui .campus-hero-region .campus-hero-widget {
+  --portal-surface-raised: var(--campus-dark-card);
+  --portal-surface: var(--campus-dark-nested);
+}
+.dark .campus-ui .campus-playground {
+  background: rgb(19 27 46 / .95);
+  border-color: var(--campus-dark-nested-line);
+  box-shadow: var(--campus-dark-highlight), 0 24px 50px rgb(8 12 20 / .6);
+}
+.dark .campus-ui .playground-node { border-color: var(--campus-dark-track); }
+.dark .campus-ui .playground-node:hover { border-color: rgb(129 140 248 / .5); }
+.dark .campus-ui .playground-track, .dark .campus-ui .campus-beam-track[data-locked="true"] { stroke: var(--campus-dark-locked-path); }
+.dark .campus-ui .playground-track[data-unlocked="true"] { stroke: var(--campus-dark-active-path); opacity: 1; }
+.dark .campus-ui .playground-beam { stroke: var(--campus-dark-accent); }
+
+.dark .campus-ui .campus-feature-region > .campus-public-inner { width: 100%; }
+.dark .campus-ui .campus-feature-region { padding-top: 0; }
+.dark .campus-ui .campus-feature-region .course-ticker {
+  padding-inline: max(1rem, calc((100% - 1140px) / 2));
+  background: var(--campus-dark-canvas);
+  border-color: var(--campus-dark-section-line);
+}
+.dark .campus-ui .campus-feature-region .campus-landing-features { width: min(1140px, calc(100% - 2rem)); margin-inline: auto; }
+.dark .campus-ui .ticker-list li {
+  color: #e2e8f0;
+  background: var(--campus-dark-card);
+  border-color: var(--campus-dark-track);
+}
+.dark .campus-ui :is(.ticker-toggle, .mini-card, .mini-search, .campus-preview-metrics > span, .portal-graph-node, .study-week section) {
+  background: var(--campus-dark-nested);
+  border-color: var(--campus-dark-nested-line);
+}
+.dark .campus-ui .campus-feature-region .feature-graphic {
+  --mini-node-fill: var(--campus-dark-nested);
+  background: var(--campus-dark-section);
+  border-color: var(--campus-dark-section-line);
+}
+
+.dark .campus-ui :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="hidden"]), textarea, select, option, optgroup) {
+  background-color: var(--campus-dark-card);
+  color: #f1f5f9;
+  border-color: var(--campus-dark-input-line);
+  color-scheme: dark;
+}
+.dark .campus-ui :is(input, textarea)::placeholder { color: var(--campus-dark-body); opacity: 1; }
+.dark .campus-ui :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--campus-dark-accent);
+  outline-offset: 2px;
+}
+
+.dark .campus-ui :is(.text-black, .text-gray-900, .text-slate-900, .text-slate-800,
+  .text-slate-700, .dark\:text-white, .dark\:text-slate-200, .dark\:text-slate-100) { color: var(--campus-dark-ink); }
+.dark .campus-ui :is(.text-slate-300, .text-slate-400, .text-slate-500, .text-slate-600,
+  .dark\:text-slate-300, .dark\:text-slate-400, .dark\:text-slate-500, .dark\:text-slate-600) { color: var(--campus-dark-body); }
+.dark .campus-ui :is(.text-indigo-800, .text-indigo-900, .text-blue-600) { color: var(--campus-dark-accent); }
+.dark .campus-ui :is(.text-emerald-500, .text-emerald-600, .text-emerald-700) { color: var(--portal-success); }
+.dark .campus-ui :is(.text-amber-500, .text-amber-600) { color: var(--portal-warning); }
+.dark .campus-ui :is(.text-rose-500, .text-rose-600, .text-rose-700) { color: var(--portal-danger); }
+
+.dark .campus-ui :is(.portal-course-code, .campus-code-pill) {
+  background: var(--campus-dark-section-line);
+  color: #e2e8f0;
+  border: 1px solid var(--campus-dark-nested-line);
+}
+
+.dark .campus-ui :is(.portal-eligibility, .portal-id-pill, .portal-role-label, .portal-difficulty, .portal-course-recommended,
+  .portal-filter-toggle[aria-pressed="true"], .playground-status, .ticker-status, .mini-streak,
+  .bg-indigo-50, .bg-indigo-50\/60, .bg-indigo-50\/70, .bg-indigo-100, .bg-blue-50, .bg-blue-100,
+  .dark\:bg-indigo-950, .dark\:bg-indigo-950\/40, .dark\:bg-indigo-950\/60, .dark\:bg-blue-950) {
+  --status-text: #c7d2fe;
+  --status-bg: var(--portal-tint);
+  --status-line: rgb(99 102 241 / .3);
+}
+.dark .campus-ui :is(.portal-eligibility[data-status="eligible"], .portal-eligibility[data-status="enrolled"],
+  .portal-role-label[data-role="STUDENT"], .portal-difficulty[data-level="BEGINNER"], .playground-node[data-status="completed"] .playground-status,
+  .ticker-status[data-locked="false"], .portal-prerequisite-badge[data-satisfied="true"],
+  .bg-emerald-50, .bg-emerald-50\/40, .bg-emerald-100, .bg-green-50, .dark\:bg-emerald-950,
+  .dark\:bg-emerald-950\/20, .dark\:bg-emerald-950\/40, .dark\:bg-emerald-900\/60, .bg-emerald-950\/80) {
+  --status-text: var(--portal-success);
+  --status-bg: var(--portal-success-tint);
+  --status-line: rgb(16 185 129 / .3);
+}
+.dark .campus-ui :is(.portal-eligibility[data-status="locked"], .playground-node[data-status="locked"] .playground-status,
+  .ticker-status[data-locked="true"], .mini-streak, .portal-prerequisite-badge:not([data-satisfied="true"]),
+  .bg-amber-50, .bg-amber-100, .dark\:bg-amber-950) {
+  --status-text: var(--portal-warning);
+  --status-bg: var(--portal-warning-tint);
+  --status-line: rgb(245 158 11 / .3);
+}
+.dark .campus-ui :is(.bg-rose-50, .bg-rose-50\/40, .bg-rose-100, .dark\:bg-rose-950\/20, .dark\:bg-rose-950\/40, .dark\:bg-rose-900\/60) {
+  --status-text: var(--portal-danger);
+  --status-bg: var(--portal-danger-tint);
+  --status-line: rgb(244 63 94 / .3);
+}
+.dark .campus-ui :is(.portal-difficulty[data-level="ADVANCED"], .bg-purple-100, .dark\:bg-purple-950) {
+  --status-text: var(--portal-advanced);
+  --status-bg: var(--portal-advanced-tint);
+  --status-line: rgb(139 92 246 / .3);
+}
+.dark .campus-ui :is(.portal-eligibility, .portal-id-pill, .portal-role-label, .portal-difficulty,
+  .portal-course-recommended, .portal-prerequisite-badge, .portal-filter-toggle[aria-pressed="true"], .playground-status, .ticker-status, .mini-streak,
+  [class~="bg-indigo-50"], [class~="bg-indigo-50/60"], [class~="bg-indigo-50/70"], .bg-indigo-100, .bg-blue-50, .bg-blue-100,
+  .bg-emerald-50, [class~="bg-emerald-50/40"], .bg-emerald-100, .bg-green-50, .bg-amber-50, .bg-amber-100, .bg-purple-100,
+  .bg-rose-50, [class~="bg-rose-50/40"], .bg-rose-100, [class~="bg-emerald-950/80"]) {
+  color: var(--status-text, var(--campus-dark-ink));
+  background-color: var(--status-bg, var(--campus-dark-nested));
+  border-color: var(--status-line, var(--campus-dark-nested-line));
+  box-shadow: inset 0 0 0 1px var(--status-line, var(--campus-dark-nested-line));
+}
+.dark .campus-ui :is(.playground-status, .ticker-status, .portal-course-recommended) { border-radius: .3rem; padding: .12rem .35rem; }
+
+.dark .campus-ui :is(.campus-credit-bar, .playground-progress, .mini-credit-bar, .campus-progress-track, progress) {
+  background: var(--campus-dark-track);
+}
+.dark .campus-ui progress::-webkit-progress-bar { background: var(--campus-dark-track); }
+.dark .campus-ui :is(.portal-skeleton-lines span, .mini-card-line) {
+  background: color-mix(in srgb, var(--campus-dark-muted) 30%, var(--campus-dark-nested));
+}
+
+@media (min-width: 60rem) {
+  .dark .campus-ui .campus-auth-form-content { margin-block: auto; }
+}
+
+.dark .campus-ui :is(.campus-code-panel, .portal-nav-count, .portal-course-icon, .portal-profile-initial) {
+  background-color: var(--campus-dark-nested);
+  color: var(--campus-dark-body);
+  border-color: var(--campus-dark-nested-line);
+}
+.dark .campus-ui :is(.campus-prerequisite-dialog, .campus-dialog)::backdrop {
+  background: rgb(8 12 20 / .73);
+}
+.dark .campus-ui .fixed:is([class~="bg-slate-900/60"], [class~="bg-slate-900/70"]) {
+  background: rgb(8 12 20 / .73);
+}
+.dark .campus-ui .campus-surface-card:is(.shadow-2xl, .shadow-xl) {
+  box-shadow: var(--campus-dark-highlight), 0 0 0 1px var(--campus-dark-card-line), 0 24px 48px rgb(8 12 20 / .6);
+}
+.dark .campus-ui .campus-auth-preview .campus-preview-path .portal-course-code {
+  background: var(--campus-dark-section-line);
+  color: #e2e8f0;
+}
+.dark .campus-ui :is(.campus-preview-path .campus-beam-track, .campus-beam-track:not([data-locked="true"])) {
+  stroke: var(--campus-dark-active-path);
+}

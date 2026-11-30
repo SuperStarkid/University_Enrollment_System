@@ -160,7 +160,7 @@ function OpenCourseHub({ onClose, courseId, onCourseUpdated, initialTab = 'lesso
 
   return (
     <div role="dialog" aria-modal="true" aria-label="Course learning hub" className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-5xl w-full h-[90vh] shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
+      <div className="campus-surface-card rounded-3xl max-w-5xl w-full h-[90vh] shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
         
         {/* Top Header */}
         <div className="campus-hub-header px-6 py-4 flex items-center justify-between border-b">
@@ -202,7 +202,7 @@ function OpenCourseHub({ onClose, courseId, onCourseUpdated, initialTab = 'lesso
               <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
               <span>Course Syllabus Progress: <strong>{enrollment.progress_percentage}%</strong></span>
             </div>
-            <div className="w-48 bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+            <div className="w-48 campus-progress-track h-2 rounded-full overflow-hidden">
               <div
                 className="bg-indigo-600 h-full rounded-full transition-all duration-300"
                 style={{ width: `${enrollment.progress_percentage}%` }}
@@ -212,7 +212,7 @@ function OpenCourseHub({ onClose, courseId, onCourseUpdated, initialTab = 'lesso
         )}
 
         {/* Main Hub Tabs */}
-        <div className="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 px-6">
+        <div className="flex border-b border-slate-200 dark:border-slate-800 campus-surface-field px-6">
           <button
             onClick={() => { setActiveTab('lessons'); setTakingAssessment(null); }}
             className={`py-3 px-4 text-xs font-bold border-b-2 flex items-center space-x-1.5 transition-colors ${
@@ -275,7 +275,7 @@ function OpenCourseHub({ onClose, courseId, onCourseUpdated, initialTab = 'lesso
                 ) : (
                   modules.map((mod) => (
                     <div key={mod.module_id} className="space-y-1.5">
-                      <div className="text-xs font-bold text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/60 px-3 py-2 rounded-xl">
+                      <div className="text-xs font-bold text-slate-800 dark:text-slate-200 campus-surface-field px-3 py-2 rounded-xl">
                         {mod.title}
                       </div>
                       <div className="pl-2 space-y-1">
@@ -288,7 +288,7 @@ function OpenCourseHub({ onClose, courseId, onCourseUpdated, initialTab = 'lesso
                               className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition-colors ${
                                 isSelected
                                   ? 'bg-indigo-600 text-white font-bold shadow-sm'
-                                  : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                                  : 'campus-surface-hover dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
                               }`}
                             >
                               <div className="flex items-center space-x-2 truncate">
@@ -344,7 +344,7 @@ function OpenCourseHub({ onClose, courseId, onCourseUpdated, initialTab = 'lesso
                     </div>
 
                     {/* Lesson Content Body */}
-                    <div className="prose dark:prose-invert max-w-none text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line bg-slate-50 dark:bg-slate-800/40 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
+                    <div className="prose dark:prose-invert max-w-none text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line campus-surface-field p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
                       {selectedLesson.content_body}
                     </div>
                   </div>
@@ -376,7 +376,7 @@ function OpenCourseHub({ onClose, courseId, onCourseUpdated, initialTab = 'lesso
                     {assessments.map((a) => (
                       <div
                         key={a.assessment_id}
-                        className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between"
+                        className="campus-surface-card p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between"
                       >
                         <div>
                           <div className="flex justify-between items-start">
@@ -458,7 +458,7 @@ function OpenCourseHub({ onClose, courseId, onCourseUpdated, initialTab = 'lesso
                               ? review.isCorrect
                                 ? 'bg-emerald-50/40 border-emerald-200 dark:bg-emerald-950/20 dark:border-emerald-800'
                                 : 'bg-rose-50/40 border-rose-200 dark:bg-rose-950/20 dark:border-rose-800'
-                              : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+                              : 'campus-surface-card border-slate-200 dark:border-slate-700'
                           }`}
                         >
                           <div className="flex justify-between items-start mb-3">
@@ -482,7 +482,7 @@ function OpenCourseHub({ onClose, courseId, onCourseUpdated, initialTab = 'lesso
                           <div className="space-y-2">
                             {q.options?.map((opt) => {
                               const isSelected = assessmentAnswers[q.question_id] === opt.option_id;
-                              let optionClass = 'bg-slate-50 dark:bg-slate-700/50 border-slate-200 dark:border-slate-700';
+                              let optionClass = 'campus-surface-field border-slate-200 dark:border-slate-700';
 
                               if (review) {
                                 if (opt.option_id === review.correctOptionId) {
@@ -511,7 +511,7 @@ function OpenCourseHub({ onClose, courseId, onCourseUpdated, initialTab = 'lesso
 
                           {/* Explanation if reviewed */}
                           {review && review.explanation && (
-                            <div className="mt-3 p-3 bg-white/80 dark:bg-slate-800/80 rounded-xl text-xs text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                            <div className="mt-3 p-3 campus-surface-card rounded-xl text-xs text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
                               <strong>Explanation:</strong> {review.explanation}
                             </div>
                           )}
@@ -546,7 +546,7 @@ function OpenCourseHub({ onClose, courseId, onCourseUpdated, initialTab = 'lesso
                         )}
                         <button
                           onClick={() => setTakingAssessment(null)}
-                          className="px-4 py-2 text-xs font-bold text-slate-700 bg-slate-100 rounded-xl"
+                          className="px-4 py-2 text-xs font-bold text-slate-700 campus-surface-field rounded-xl"
                         >
                           Close Review
                         </button>
@@ -572,7 +572,7 @@ function OpenCourseHub({ onClose, courseId, onCourseUpdated, initialTab = 'lesso
                   {resources.map((res) => (
                     <div
                       key={res.resource_id}
-                      className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-2"
+                      className="campus-surface-card p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-2"
                     >
                       <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
                         {res.resource_type.replace('_', ' ')}
@@ -595,7 +595,7 @@ function OpenCourseHub({ onClose, courseId, onCourseUpdated, initialTab = 'lesso
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-2">
                   Official Course Syllabus
                 </h3>
-                <div className="p-5 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed">
+                <div className="p-5 campus-surface-field rounded-2xl border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed">
                   {course.syllabus_text || course.description}
                 </div>
               </div>
@@ -604,7 +604,7 @@ function OpenCourseHub({ onClose, courseId, onCourseUpdated, initialTab = 'lesso
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-2">
                   Faculty Instructor
                 </h3>
-                <div className="p-5 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs space-y-2">
+                <div className="p-5 campus-surface-field rounded-2xl border border-slate-200 dark:border-slate-700 text-xs space-y-2">
                   <p className="font-bold text-sm text-slate-900 dark:text-white">{course.educator_name}</p>
                   <p className="text-slate-500">{course.educator_designation} • {course.educator_college}</p>
                   <p className="text-slate-600 dark:text-slate-400">{course.educator_bio}</p>

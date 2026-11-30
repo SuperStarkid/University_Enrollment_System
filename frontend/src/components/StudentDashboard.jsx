@@ -487,7 +487,7 @@ export default function StudentDashboard() {
                 {enrolledCourses.map((enr) => (
                   <div
                     key={enr.enrollment_id}
-                    className="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm space-y-4"
+                    className="campus-surface-card rounded-3xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm space-y-4"
                   >
                     <div className="flex justify-between items-start">
                       <span className="portal-course-code">

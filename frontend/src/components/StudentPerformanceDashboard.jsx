@@ -1,3 +1,4 @@
+import { campusChartTooltip } from './ui/chartTheme';
 import React, { useState, useEffect } from 'react';
 import api from '../api/client';
 import { AnimatedCount } from './catalog/SemesterMetrics';
@@ -87,7 +88,7 @@ export default function StudentPerformanceDashboard({ studentId }) {
           <select
             value={selectedCourseFilter}
             onChange={(e) => setSelectedCourseFilter(e.target.value)}
-            className="text-xs font-bold bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="text-xs font-bold campus-surface-field border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           >
             <option value="">All Courses & Subjects</option>
             {enrolledSummary.map((c) => (
@@ -99,7 +100,7 @@ export default function StudentPerformanceDashboard({ studentId }) {
 
       {/* KPI Statistic Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div className="campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Platform Average</span>
             <div className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
@@ -112,7 +113,7 @@ export default function StudentPerformanceDashboard({ studentId }) {
           <span className="text-[11px] text-slate-500">Across final & topic assessments</span>
         </div>
 
-        <div className="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div className="campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Courses Finished</span>
             <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
@@ -125,7 +126,7 @@ export default function StudentPerformanceDashboard({ studentId }) {
           <span className="text-[11px] text-slate-500">Certified completions</span>
         </div>
 
-        <div className="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div className="campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">College Average</span>
             <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950 flex items-center justify-center text-blue-600 dark:text-blue-400">
@@ -138,7 +139,7 @@ export default function StudentPerformanceDashboard({ studentId }) {
           <span className="text-[11px] text-slate-500">{summary.totalCollegeSubjects} semester subjects</span>
         </div>
 
-        <div className="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div className="campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Study Streak</span>
             <div className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950 flex items-center justify-center text-amber-500">
@@ -158,7 +159,7 @@ export default function StudentPerformanceDashboard({ studentId }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
         {/* Chart 1: Platform Course Performance */}
-        <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+        <div className="campus-surface-card p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
           <div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
               Platform Courses Assessment Scores & Progress
@@ -173,7 +174,7 @@ export default function StudentPerformanceDashboard({ studentId }) {
                 <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
                 <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
                 <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
-                <Tooltip contentStyle={{ background: 'var(--portal-surface-raised)', borderColor: 'var(--portal-border)', borderRadius: 8 }} itemStyle={{ color: 'var(--portal-text-primary)' }} />
+                <Tooltip {...campusChartTooltip} />
                 <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
                 <Bar dataKey="score" fill="url(#study-score-fill)" name="Score %" radius={[6, 6, 0, 0]} />
                 <Bar dataKey="progress" fill="var(--portal-success)" name="Syllabus Progress %" radius={[6, 6, 0, 0]} />
@@ -183,7 +184,7 @@ export default function StudentPerformanceDashboard({ studentId }) {
         </div>
 
         {/* Chart 2: College Subjects Marks vs Attendance */}
-        <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+        <div className="campus-surface-card p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
           <div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
               College Subjects: Marks & Attendance Percentage
@@ -201,7 +202,7 @@ export default function StudentPerformanceDashboard({ studentId }) {
                 <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
                 <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
                 <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
-                <Tooltip contentStyle={{ background: 'var(--portal-surface-raised)', borderColor: 'var(--portal-border)', borderRadius: 8 }} itemStyle={{ color: 'var(--portal-text-primary)' }} />
+                <Tooltip {...campusChartTooltip} />
                 <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
                 <Area type="monotone" dataKey="marks" stroke="var(--portal-accent)" fill="url(#study-marks-fill)" fillOpacity={1} name="Marks %" />
                 <Area type="monotone" dataKey="attendance" stroke="var(--portal-success)" fill="url(#study-attendance-fill)" fillOpacity={1} name="Attendance %" />
@@ -216,7 +217,7 @@ export default function StudentPerformanceDashboard({ studentId }) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Left (2 cols): Assessment Attempts History */}
-        <div className="lg:col-span-2 bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+        <div className="lg:col-span-2 campus-surface-card p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
             Recent Assessment History & Submissions
           </h3>
@@ -238,18 +239,18 @@ export default function StudentPerformanceDashboard({ studentId }) {
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {assessmentHistory.map((att) => (
-                    <tr key={att.attempt_id} className="hover:bg-slate-50 dark:hover:bg-slate-750">
+                    <tr key={att.attempt_id} className="campus-surface-hover dark:hover:bg-slate-750">
                       <td className="py-2.5 px-3 text-slate-500">
                         {new Date(att.attempt_date).toLocaleDateString()}
                       </td>
                       <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white">
-                        {att.course_code}
+                        <span className="portal-course-code">{att.course_code}</span>
                       </td>
                       <td className="py-2.5 px-3 text-slate-700 dark:text-slate-300">
                         {att.assessment_title}
                       </td>
                       <td className="py-2.5 px-3">
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded campus-surface-field text-slate-600 dark:text-slate-300">
                           {att.assessment_type.replace('_', ' ')}
                         </span>
                       </td>
@@ -272,7 +273,7 @@ export default function StudentPerformanceDashboard({ studentId }) {
         </div>
 
         {/* Right (1 col): Daily Activity Timeline */}
-        <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+        <div className="campus-surface-card p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
           <div className="flex items-center space-x-2">
             <Clock className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">

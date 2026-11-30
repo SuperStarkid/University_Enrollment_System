@@ -10,10 +10,10 @@ export default function CertificateModal({ isOpen, onClose, certificate }) {
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div className="campus-surface-card rounded-3xl max-w-3xl w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
         
         {/* Top Control Bar */}
-        <div className="p-4 bg-slate-100 dark:bg-slate-800 flex justify-between items-center border-b border-slate-200 dark:border-slate-700">
+        <div className="p-4 campus-surface-field flex justify-between items-center border-b border-slate-200 dark:border-slate-700">
           <div className="flex items-center space-x-2 text-xs font-bold text-indigo-600 dark:text-indigo-400">
             <Award className="w-4 h-4" /> Official Course Completion Certificate
           </div>
@@ -34,7 +34,7 @@ export default function CertificateModal({ isOpen, onClose, certificate }) {
         </div>
 
         {/* Printable Certificate Canvas */}
-        <div className="p-8 sm:p-12 bg-white text-slate-900 print:p-0">
+        <div className="p-8 sm:p-12 campus-surface-card text-slate-900 print:p-0">
           <div className="border-8 border-double border-indigo-900/40 p-8 sm:p-12 rounded-2xl relative text-center space-y-6">
             
             {/* Corner Embellishments */}

@@ -234,7 +234,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
 
       {/* Subjects Grid */}
       {subjects.length === 0 ? (
-        <div className="bg-white dark:bg-slate-800 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center">
+        <div className="campus-surface-card rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center">
           <Building2 className="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto mb-3" />
           <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300">No college subjects added yet</h3>
           <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
@@ -254,13 +254,13 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
             return (
               <div
                 key={sub.college_course_id}
-                className="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm space-y-6"
+                className="campus-surface-card rounded-3xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm space-y-6"
               >
                 {/* Subject Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-700/60 gap-4">
                   <div>
                     <div className="flex items-center space-x-2">
-                      <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                      <span className="portal-course-code">
                         {sub.subject_code}
                       </span>
                       <span className="text-xs text-slate-500">
@@ -302,7 +302,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                     <button
                       onClick={() => handleDeleteSubject(sub.college_course_id, sub.subject_code)}
                       title="Delete Subject"
-                      className="p-2 text-slate-400 hover:text-rose-600 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+                      className="p-2 text-slate-400 hover:text-rose-600 rounded-xl campus-surface-hover dark:hover:bg-slate-700 transition-colors"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -319,7 +319,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                         <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
                           Syllabus Units & Topics ({sub.syllabusProgress}% Completed)
                         </h4>
-                        <div className="w-48 bg-slate-100 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden mt-1">
+                        <div className="w-48 campus-surface-field h-1.5 rounded-full overflow-hidden mt-1">
                           <div
                             className="bg-indigo-600 h-full rounded-full transition-all"
                             style={{ width: `${sub.syllabusProgress}%` }}
@@ -344,8 +344,8 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                             key={top.topic_id}
                             className={`p-2.5 rounded-xl border text-xs flex items-center justify-between transition-colors ${
                               top.is_completed
-                                ? 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700/60 line-through text-slate-400'
-                                : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium'
+                                ? 'campus-surface-field border-slate-200 dark:border-slate-700/60 line-through text-slate-400'
+                                : 'campus-surface-card border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium'
                             }`}
                           >
                             <div className="flex items-center space-x-2 truncate">
@@ -359,7 +359,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                                   <Square className="w-4 h-4" />
                                 )}
                               </button>
-                              <span className="font-bold text-[10px] text-slate-500 bg-slate-100 dark:bg-slate-700 px-1.5 py-0.5 rounded">
+                              <span className="font-bold text-[10px] text-slate-500 campus-surface-field px-1.5 py-0.5 rounded">
                                 {top.unit_number}
                               </span>
                               <span className="truncate">{top.topic_name}</span>
@@ -400,7 +400,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                           return (
                             <div
                               key={exam.college_assessment_id}
-                              className="p-3 bg-slate-50 dark:bg-slate-700/50 rounded-xl border border-slate-200 dark:border-slate-700 text-xs flex items-center justify-between"
+                              className="p-3 campus-surface-field rounded-xl border border-slate-200 dark:border-slate-700 text-xs flex items-center justify-between"
                             >
                               <div>
                                 <span className="font-bold text-slate-900 dark:text-white block">
@@ -444,7 +444,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
       {/* Modal: Add College Subject */}
       {showSubjectModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <form onSubmit={handleAddSubject} className="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+          <form onSubmit={handleAddSubject} className="campus-surface-card rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <h3 className="text-base font-bold text-slate-900 dark:text-white">Add College Subject</h3>
             <div>
               <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">Subject Code</label>
@@ -454,7 +454,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                 placeholder="e.g. CS-301"
                 value={newSubject.subject_code}
                 onChange={(e) => setNewSubject({ ...newSubject, subject_code: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
               />
             </div>
             <div>
@@ -465,7 +465,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                 placeholder="e.g. Computer Networks"
                 value={newSubject.subject_name}
                 onChange={(e) => setNewSubject({ ...newSubject, subject_name: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -478,7 +478,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                   required
                   value={newSubject.semester}
                   onChange={(e) => setNewSubject({ ...newSubject, semester: parseInt(e.target.value, 10) })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
                 />
               </div>
               <div>
@@ -490,7 +490,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                   required
                   value={newSubject.credits}
                   onChange={(e) => setNewSubject({ ...newSubject, credits: parseInt(e.target.value, 10) })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
                 />
               </div>
             </div>
@@ -501,7 +501,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                   type="number"
                   value={newSubject.total_classes}
                   onChange={(e) => setNewSubject({ ...newSubject, total_classes: e.target.value })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
                 />
               </div>
               <div>
@@ -510,7 +510,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                   type="number"
                   value={newSubject.attended_classes}
                   onChange={(e) => setNewSubject({ ...newSubject, attended_classes: e.target.value })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
                 />
               </div>
             </div>
@@ -518,7 +518,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
               <button
                 type="button"
                 onClick={() => setShowSubjectModal(false)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 rounded-xl"
+                className="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 campus-surface-field rounded-xl"
               >
                 Cancel
               </button>
@@ -536,7 +536,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
       {/* Modal: Add Topic */}
       {selectedSubjectForTopic && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <form onSubmit={handleAddTopic} className="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+          <form onSubmit={handleAddTopic} className="campus-surface-card rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <h3 className="text-base font-bold text-slate-900 dark:text-white">
               Add Topic to {selectedSubjectForTopic.subject_code}
             </h3>
@@ -547,7 +547,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                 required
                 value={newTopic.unit_number}
                 onChange={(e) => setNewTopic({ ...newTopic, unit_number: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
             <div>
@@ -558,14 +558,14 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                 placeholder="e.g. Sliding Window Protocol & CRC"
                 value={newTopic.topic_name}
                 onChange={(e) => setNewTopic({ ...newTopic, topic_name: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
             <div className="flex justify-end space-x-2 pt-2">
               <button
                 type="button"
                 onClick={() => setSelectedSubjectForTopic(null)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 rounded-xl"
+                className="px-4 py-2 text-xs font-bold text-slate-600 campus-surface-field rounded-xl"
               >
                 Cancel
               </button>
@@ -583,7 +583,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
       {/* Modal: Add Exam Marks */}
       {selectedSubjectForExam && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <form onSubmit={handleAddExam} className="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+          <form onSubmit={handleAddExam} className="campus-surface-card rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <h3 className="text-base font-bold text-slate-900 dark:text-white">
               Log Assessment Marks for {selectedSubjectForExam.subject_code}
             </h3>
@@ -595,7 +595,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                 placeholder="e.g. Mid-Term 1 Exam"
                 value={newExam.title}
                 onChange={(e) => setNewExam({ ...newExam, title: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -604,7 +604,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                 <select
                   value={newExam.assessment_type}
                   onChange={(e) => setNewExam({ ...newExam, assessment_type: e.target.value })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 >
                   <option value="INTERNAL_EXAM">Internal Exam</option>
                   <option value="ASSIGNMENT">Assignment</option>
@@ -619,7 +619,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                   type="date"
                   value={newExam.exam_date}
                   onChange={(e) => setNewExam({ ...newExam, exam_date: e.target.value })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 />
               </div>
             </div>
@@ -631,7 +631,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                   required
                   value={newExam.max_marks}
                   onChange={(e) => setNewExam({ ...newExam, max_marks: e.target.value })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 />
               </div>
               <div>
@@ -641,7 +641,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                   required
                   value={newExam.obtained_marks}
                   onChange={(e) => setNewExam({ ...newExam, obtained_marks: e.target.value })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 />
               </div>
             </div>
@@ -649,7 +649,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
               <button
                 type="button"
                 onClick={() => setSelectedSubjectForExam(null)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 rounded-xl"
+                className="px-4 py-2 text-xs font-bold text-slate-600 campus-surface-field rounded-xl"
               >
                 Cancel
               </button>
@@ -667,7 +667,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
       {/* Modal: Edit Attendance */}
       {editingAttendanceSub && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <form onSubmit={handleSaveAttendance} className="bg-white dark:bg-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+          <form onSubmit={handleSaveAttendance} className="campus-surface-card rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
             <h3 className="text-base font-bold text-slate-900 dark:text-white">
               Update Attendance for {editingAttendanceSub.subject_code}
             </h3>
@@ -679,7 +679,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                 required
                 value={attendanceForm.total_classes}
                 onChange={(e) => setAttendanceForm({ ...attendanceForm, total_classes: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
             <div>
@@ -690,14 +690,14 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
                 required
                 value={attendanceForm.attended_classes}
                 onChange={(e) => setAttendanceForm({ ...attendanceForm, attended_classes: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
             <div className="flex justify-end space-x-2 pt-2">
               <button
                 type="button"
                 onClick={() => setEditingAttendanceSub(null)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 rounded-xl"
+                className="px-4 py-2 text-xs font-bold text-slate-600 campus-surface-field rounded-xl"
               >
                 Cancel
               </button>

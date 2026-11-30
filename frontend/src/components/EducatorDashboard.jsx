@@ -1,3 +1,4 @@
+import { campusChartTooltip } from './ui/chartTheme';
 import { useReducedMotion } from 'framer-motion';
 import CourseCommand, { useCourseCommand } from './catalog/CourseCommand';
 import Navbar from './Navbar';
@@ -279,31 +280,31 @@ export default function EducatorDashboard() {
         <div className="space-y-6">
           {/* Key Metric Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
-            <div className="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div className="campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
               <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Courses Uploaded</span>
               <span className="text-2xl font-black text-slate-900 dark:text-white mt-1 block">
                 {statsData.stats.totalCourses}
               </span>
             </div>
-            <div className="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div className="campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
               <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Total Students</span>
               <span className="text-2xl font-black text-indigo-600 mt-1 block">
                 {statsData.stats.totalEnrollments}
               </span>
             </div>
-            <div className="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div className="campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
               <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Average Score</span>
               <span className="text-2xl font-black text-slate-900 dark:text-white mt-1 block">
                 {statsData.stats.avgAssessmentScore}%
               </span>
             </div>
-            <div className="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div className="campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
               <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Completion Rate</span>
               <span className="text-2xl font-black text-emerald-600 mt-1 block">
                 {statsData.stats.completionRate}%
               </span>
             </div>
-            <div className="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div className="campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
               <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Avg Attendance</span>
               <span className="text-2xl font-black text-blue-600 mt-1 block">
                 {statsData.stats.avgAttendancePercentage}%
@@ -313,7 +314,7 @@ export default function EducatorDashboard() {
 
           {/* Recharts Visual Trends */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+            <div className="campus-surface-card p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                 Monthly Enrollment Volume Trends
               </h3>
@@ -323,14 +324,14 @@ export default function EducatorDashboard() {
                     <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
                     <XAxis dataKey="month_label" tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
                     <YAxis tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
-                    <Tooltip />
+                    <Tooltip {...campusChartTooltip} />
                     <Line type="monotone" dataKey="count" stroke="var(--portal-accent)" strokeWidth={3} name="Enrollments" />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
             </div>
 
-            <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+            <div className="campus-surface-card p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                 Most Popular Courses & Enrollment Density
               </h3>
@@ -340,7 +341,7 @@ export default function EducatorDashboard() {
                     <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
                     <XAxis dataKey="course_code" tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
                     <YAxis tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
-                    <Tooltip />
+                    <Tooltip {...campusChartTooltip} />
                     <Bar dataKey="enrollments_count" fill="var(--portal-accent)" name="Enrolled Students" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
@@ -372,14 +373,14 @@ export default function EducatorDashboard() {
                 key={c.course_id}
                 id={`faculty-course-${c.course_id}`}
                 tabIndex={-1}
-                className="campus-faculty-course bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3"
+                className="campus-faculty-course campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3"
               >
                 <div className="flex justify-between items-start">
-                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                  <span className="portal-course-code">
                     {c.course_code}
                   </span>
                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                    c.is_published ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-800'
+                    c.is_published ? 'bg-emerald-100 text-emerald-800' : 'campus-surface-field text-slate-800'
                   }`}>
                     {c.is_published ? 'Published' : 'Draft'}
                   </span>
@@ -423,7 +424,7 @@ export default function EducatorDashboard() {
 
       {/* TAB 3: CREATE COURSE WIZARD */}
       {activeTab === 'create-course' && (
-        <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-sm max-w-3xl mx-auto space-y-6">
+        <div className="campus-surface-card rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-sm max-w-3xl mx-auto space-y-6">
           <div className="pb-4 border-b border-slate-200 dark:border-slate-700">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">Create New Course</h2>
             <p className="text-xs text-slate-500">
@@ -441,7 +442,7 @@ export default function EducatorDashboard() {
                   placeholder="e.g. CS205"
                   value={newCourse.course_code}
                   onChange={(e) => setNewCourse({ ...newCourse, course_code: e.target.value })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 />
               </div>
 
@@ -450,7 +451,7 @@ export default function EducatorDashboard() {
                 <select
                   value={newCourse.domain_id}
                   onChange={(e) => setNewCourse({ ...newCourse, domain_id: parseInt(e.target.value, 10) })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 >
                   {domains.map((d) => (
                     <option key={d.domain_id} value={d.domain_id}>{d.name}</option>
@@ -467,7 +468,7 @@ export default function EducatorDashboard() {
                 placeholder="e.g. Distributed Consensus & Raft Protocols"
                 value={newCourse.title}
                 onChange={(e) => setNewCourse({ ...newCourse, title: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
 
@@ -478,7 +479,7 @@ export default function EducatorDashboard() {
                 required
                 value={newCourse.description}
                 onChange={(e) => setNewCourse({ ...newCourse, description: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
 
@@ -488,7 +489,7 @@ export default function EducatorDashboard() {
                 <select
                   value={newCourse.difficulty_level}
                   onChange={(e) => setNewCourse({ ...newCourse, difficulty_level: e.target.value })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 >
                   <option value="BEGINNER">Beginner</option>
                   <option value="INTERMEDIATE">Intermediate</option>
@@ -503,7 +504,7 @@ export default function EducatorDashboard() {
                   min="1"
                   value={newCourse.duration_hours}
                   onChange={(e) => setNewCourse({ ...newCourse, duration_hours: parseInt(e.target.value, 10) })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 />
               </div>
 
@@ -515,7 +516,7 @@ export default function EducatorDashboard() {
                   max="100"
                   value={newCourse.pass_percentage}
                   onChange={(e) => setNewCourse({ ...newCourse, pass_percentage: parseFloat(e.target.value) })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 />
               </div>
             </div>
@@ -529,7 +530,7 @@ export default function EducatorDashboard() {
                   const values = Array.from(e.target.selectedOptions, (option) => option.value);
                   setNewCourse({ ...newCourse, prerequisites: values });
                 }}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5 h-28"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5 h-28"
               >
                 {myCourses.map((mc) => (
                   <option key={mc.course_id} value={mc.course_id}>{mc.course_code} - {mc.title}</option>
@@ -545,7 +546,7 @@ export default function EducatorDashboard() {
                 placeholder="Unit 1: Overview\nUnit 2: Implementation"
                 value={newCourse.syllabus_text}
                 onChange={(e) => setNewCourse({ ...newCourse, syllabus_text: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
 
@@ -553,7 +554,7 @@ export default function EducatorDashboard() {
               <button
                 type="button"
                 onClick={() => setActiveTab('my-courses')}
-                className="px-4 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 rounded-xl"
+                className="px-4 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-300 campus-surface-field rounded-xl"
               >
                 Cancel
               </button>
@@ -571,7 +572,7 @@ export default function EducatorDashboard() {
       {/* TAB 4: STUDENT PERFORMANCE ANALYTICS */}
       {activeTab === 'analytics' && (
         <div className="space-y-4">
-          <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div className="campus-surface-card p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">Student Course Roster & Performance</h2>
               <p className="text-xs text-slate-500">Inspect assessment attempts, curriculum progress %, and session attendance.</p>
@@ -584,7 +585,7 @@ export default function EducatorDashboard() {
                 setSelectedCourseId(cId);
                 loadCourseStudentAnalytics(cId);
               }}
-              className="text-xs font-bold bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-slate-800 dark:text-slate-100"
+              className="text-xs font-bold campus-surface-field border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-slate-800 dark:text-slate-100"
             >
               {myCourses.map((c) => (
                 <option key={c.course_id} value={c.course_id}>{c.course_code} - {c.title}</option>
@@ -592,7 +593,7 @@ export default function EducatorDashboard() {
             </select>
           </div>
 
-          <div className="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
+          <div className="campus-surface-card rounded-3xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
             {courseStudents.length === 0 ? (
               <div className="p-12 text-center text-xs text-slate-400">
                 No students enrolled in this course yet.
@@ -600,7 +601,7 @@ export default function EducatorDashboard() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-700 text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-slate-750">
+                  <thead className="campus-surface-field">
                     <tr className="text-slate-500 font-bold uppercase tracking-wider">
                       <th className="py-3 px-4">Roll Number</th>
                       <th className="py-3 px-4">Student Name</th>
@@ -614,14 +615,14 @@ export default function EducatorDashboard() {
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {courseStudents.map((stu) => (
-                      <tr key={stu.student_id} className="hover:bg-slate-50 dark:hover:bg-slate-750">
+                      <tr key={stu.student_id} className="campus-surface-hover dark:hover:bg-slate-750">
                         <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">{stu.roll_number}</td>
                         <td className="py-3 px-4 font-semibold text-slate-800 dark:text-slate-200">{stu.full_name}</td>
                         <td className="py-3 px-4 text-slate-500">{new Date(stu.enrollment_date).toLocaleDateString()}</td>
                         <td className="py-3 px-4">
                           <div className="flex items-center space-x-2">
                             <span className="font-bold">{stu.progress_percentage}%</span>
-                            <div className="w-16 bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                            <div className="w-16 campus-progress-track h-1.5 rounded-full overflow-hidden">
                               <div className="bg-indigo-600 h-full rounded-full" style={{ width: `${stu.progress_percentage}%` }} />
                             </div>
                           </div>
@@ -649,7 +650,7 @@ export default function EducatorDashboard() {
       {/* TAB 5: ATTENDANCE & SESSIONS */}
       {activeTab === 'attendance' && (
         <div className="space-y-4">
-          <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div className="campus-surface-card p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">Classroom Sessions & Attendance</h2>
               <p className="text-xs text-slate-500">Record and review attendance logs for enrolled course cohorts.</p>
@@ -663,7 +664,7 @@ export default function EducatorDashboard() {
                   setSelectedCourseId(cId);
                   loadCourseSessions(cId);
                 }}
-                className="min-w-0 max-w-full text-xs font-bold bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-slate-800 dark:text-slate-100"
+                className="min-w-0 max-w-full text-xs font-bold campus-surface-field border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-slate-800 dark:text-slate-100"
               >
                 {myCourses.map((c) => (
                   <option key={c.course_id} value={c.course_id}>{c.course_code} - {c.title}</option>
@@ -683,7 +684,7 @@ export default function EducatorDashboard() {
             {courseSessions.map((sess) => (
               <div
                 key={sess.session_id}
-                className="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3"
+                className="campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3"
               >
                 <div className="flex justify-between items-start">
                   <span className="font-bold text-sm text-slate-900 dark:text-white">{sess.session_title}</span>
@@ -708,7 +709,7 @@ export default function EducatorDashboard() {
       {/* Modal: New Course Session */}
       {showSessionModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <form onSubmit={handleCreateSession} className="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+          <form onSubmit={handleCreateSession} className="campus-surface-card rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <h3 className="text-base font-bold text-slate-900 dark:text-white">Create Course Session</h3>
             <div>
               <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">Session Title</label>
@@ -718,7 +719,7 @@ export default function EducatorDashboard() {
                 placeholder="e.g. Lecture 05: Relational Algebra & Joins"
                 value={newSession.session_title}
                 onChange={(e) => setNewSession({ ...newSession, session_title: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
             <div>
@@ -728,7 +729,7 @@ export default function EducatorDashboard() {
                 required
                 value={newSession.session_date}
                 onChange={(e) => setNewSession({ ...newSession, session_date: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -739,7 +740,7 @@ export default function EducatorDashboard() {
                   required
                   value={newSession.start_time}
                   onChange={(e) => setNewSession({ ...newSession, start_time: e.target.value })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 />
               </div>
               <div>
@@ -749,7 +750,7 @@ export default function EducatorDashboard() {
                   required
                   value={newSession.end_time}
                   onChange={(e) => setNewSession({ ...newSession, end_time: e.target.value })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 />
               </div>
             </div>
@@ -760,14 +761,14 @@ export default function EducatorDashboard() {
                 required
                 value={newSession.room_or_link}
                 onChange={(e) => setNewSession({ ...newSession, room_or_link: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
             <div className="flex justify-end space-x-2 pt-2">
               <button
                 type="button"
                 onClick={() => setShowSessionModal(false)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 rounded-xl"
+                className="px-4 py-2 text-xs font-bold text-slate-600 campus-surface-field rounded-xl"
               >
                 Cancel
               </button>
@@ -785,7 +786,7 @@ export default function EducatorDashboard() {
       {/* Modal: New Assessment */}
       {showAssessmentModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <form onSubmit={handleCreateAssessment} className="bg-white dark:bg-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
+          <form onSubmit={handleCreateAssessment} className="campus-surface-card rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
             <h3 className="text-base font-bold text-slate-900 dark:text-white">Create Assessment Test</h3>
             <div>
               <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">Assessment Title</label>
@@ -795,7 +796,7 @@ export default function EducatorDashboard() {
                 placeholder="e.g. Relational Calculus & 3NF Quiz"
                 value={newAssessment.title}
                 onChange={(e) => setNewAssessment({ ...newAssessment, title: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
             <div className="grid grid-cols-3 gap-3">
@@ -804,7 +805,7 @@ export default function EducatorDashboard() {
                 <select
                   value={newAssessment.type}
                   onChange={(e) => setNewAssessment({ ...newAssessment, type: e.target.value })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 >
                   <option value="TOPIC_TEST">Topic Test</option>
                   <option value="DAILY_PRACTICE">Daily Practice</option>
@@ -817,7 +818,7 @@ export default function EducatorDashboard() {
                   type="number"
                   value={newAssessment.duration_minutes}
                   onChange={(e) => setNewAssessment({ ...newAssessment, duration_minutes: parseInt(e.target.value, 10) })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 />
               </div>
               <div>
@@ -826,7 +827,7 @@ export default function EducatorDashboard() {
                   type="number"
                   value={newAssessment.pass_marks}
                   onChange={(e) => setNewAssessment({ ...newAssessment, pass_marks: parseInt(e.target.value, 10) })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 />
               </div>
             </div>
@@ -845,7 +846,7 @@ export default function EducatorDashboard() {
               </div>
 
               {newAssessment.questions.map((q, qIndex) => (
-                <div key={qIndex} className="p-4 bg-slate-50 dark:bg-slate-750 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
+                <div key={qIndex} className="p-4 campus-surface-field rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-xs font-bold text-indigo-600">Question {qIndex + 1}</span>
                   </div>
@@ -859,7 +860,7 @@ export default function EducatorDashboard() {
                       updated[qIndex].question_text = e.target.value;
                       setNewAssessment({ ...newAssessment, questions: updated });
                     }}
-                    className="w-full text-xs border border-slate-300 dark:border-slate-600 rounded-xl p-2 bg-white dark:bg-slate-700"
+                    className="w-full text-xs border border-slate-300 dark:border-slate-600 rounded-xl p-2 campus-surface-card"
                   />
                   <div className="grid grid-cols-2 gap-2">
                     {q.options.map((opt, oIndex) => (
@@ -884,7 +885,7 @@ export default function EducatorDashboard() {
                             updated[qIndex].options[oIndex].option_text = e.target.value;
                             setNewAssessment({ ...newAssessment, questions: updated });
                           }}
-                          className="w-full text-[11px] border border-slate-300 dark:border-slate-600 rounded-lg p-1.5 bg-white dark:bg-slate-700"
+                          className="w-full text-[11px] border border-slate-300 dark:border-slate-600 rounded-lg p-1.5 campus-surface-card"
                         />
                       </div>
                     ))}
@@ -897,7 +898,7 @@ export default function EducatorDashboard() {
               <button
                 type="button"
                 onClick={() => setShowAssessmentModal(false)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 rounded-xl"
+                className="px-4 py-2 text-xs font-bold text-slate-600 campus-surface-field rounded-xl"
               >
                 Cancel
               </button>

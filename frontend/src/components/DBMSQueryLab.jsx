@@ -102,7 +102,7 @@ export default function DBMSQueryLab() {
                   className={`w-full text-left p-3 rounded-2xl border text-xs transition-all ${
                     isSelected
                       ? 'bg-indigo-600 text-white border-indigo-600 shadow-md font-bold'
-                      : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                      : 'campus-surface-card campus-surface-hover text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -119,7 +119,7 @@ export default function DBMSQueryLab() {
         <div className="lg:col-span-3 space-y-4">
           
           {/* Report Metadata & Filter Toolbar */}
-          <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <div className="campus-surface-card rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700 gap-3">
               <div>
                 <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
@@ -139,7 +139,7 @@ export default function DBMSQueryLab() {
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors flex items-center ${
                     showSql
                       ? 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800'
-                      : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-600'
+                      : 'campus-surface-field text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600'
                   }`}
                 >
                   <Code className="w-3.5 h-3.5 mr-1" /> {showSql ? 'Hide SQL Query' : 'Show SQL Query'}
@@ -157,7 +157,7 @@ export default function DBMSQueryLab() {
 
             {/* Filter controls if applicable for Report 4 or 6 */}
             {selectedReportId === 4 && (
-              <div className="flex items-center space-x-3 text-xs bg-slate-50 dark:bg-slate-750 p-3 rounded-2xl">
+              <div className="flex items-center space-x-3 text-xs campus-surface-field p-3 rounded-2xl">
                 <Filter className="w-4 h-4 text-indigo-600" />
                 <span className="font-bold text-slate-700 dark:text-slate-300">Passing Threshold (%):</span>
                 <input
@@ -166,7 +166,7 @@ export default function DBMSQueryLab() {
                   max="100"
                   value={threshold}
                   onChange={(e) => setThreshold(e.target.value)}
-                  className="w-20 px-2 py-1 text-xs border border-slate-300 dark:border-slate-600 rounded-lg dark:bg-slate-700 font-bold"
+                  className="w-20 px-2 py-1 text-xs border border-slate-300 dark:border-slate-600 rounded-lg font-bold"
                 />
                 <button
                   onClick={() => runReport(4)}
@@ -178,7 +178,7 @@ export default function DBMSQueryLab() {
             )}
 
             {selectedReportId === 6 && (
-              <div className="flex items-center space-x-3 text-xs bg-slate-50 dark:bg-slate-750 p-3 rounded-2xl">
+              <div className="flex items-center space-x-3 text-xs campus-surface-field p-3 rounded-2xl">
                 <Filter className="w-4 h-4 text-indigo-600" />
                 <span className="font-bold text-slate-700 dark:text-slate-300">Minimum Attendance Threshold (%):</span>
                 <input
@@ -187,7 +187,7 @@ export default function DBMSQueryLab() {
                   max="100"
                   value={minAttendance}
                   onChange={(e) => setMinAttendance(e.target.value)}
-                  className="w-20 px-2 py-1 text-xs border border-slate-300 dark:border-slate-600 rounded-lg dark:bg-slate-700 font-bold"
+                  className="w-20 px-2 py-1 text-xs border border-slate-300 dark:border-slate-600 rounded-lg font-bold"
                 />
                 <button
                   onClick={() => runReport(6)}
@@ -200,7 +200,7 @@ export default function DBMSQueryLab() {
 
             {/* SQL Query Viewer */}
             {showSql && reportData?.report?.sql && (
-              <div className="bg-slate-900 text-slate-100 rounded-2xl p-4 overflow-x-auto shadow-inner border border-slate-800">
+              <div className="campus-code-panel bg-slate-900 text-slate-100 rounded-2xl p-4 overflow-x-auto shadow-inner border border-slate-800">
                 <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono pb-2 mb-2 border-b border-slate-800">
                   <span className="flex items-center">
                     <Terminal className="w-3.5 h-3.5 mr-1 text-indigo-400" /> MySQL 8.0 Parameterized Query
@@ -224,13 +224,13 @@ export default function DBMSQueryLab() {
               {loading ? (
                 <div className="p-12 text-center text-xs text-slate-400">Executing database query...</div>
               ) : (!reportData?.data || reportData.data.length === 0) ? (
-                <div className="p-8 text-center text-xs text-slate-400 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div className="p-8 text-center text-xs text-slate-400 campus-surface-field rounded-2xl border border-slate-200 dark:border-slate-700">
                   No records match the query filter criteria.
                 </div>
               ) : (
                 <div className="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-2xl">
                   <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-700 text-left text-xs">
-                    <thead className="bg-slate-50 dark:bg-slate-750">
+                    <thead className="campus-surface-field">
                       <tr>
                         {columns.map((col, idx) => (
                           <th key={idx} className="py-3 px-4 font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
@@ -239,9 +239,9 @@ export default function DBMSQueryLab() {
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-800">
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800 campus-surface-card">
                       {reportData.data.map((row, rIdx) => (
-                        <tr key={rIdx} className="hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors">
+                        <tr key={rIdx} className="campus-surface-hover dark:hover:bg-slate-750 transition-colors">
                           {columns.map((col, cIdx) => (
                             <td key={cIdx} className="py-3 px-4 text-slate-700 dark:text-slate-300 font-medium">
                               {row[col] !== null && row[col] !== undefined ? String(row[col]) : <span className="text-slate-400 italic">NULL</span>}

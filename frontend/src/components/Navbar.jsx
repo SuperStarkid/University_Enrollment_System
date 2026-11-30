@@ -6,7 +6,7 @@ export default function Navbar({ contextLabel, term, onSearch, shortcutLabel, po
   const { user, logout } = useAuth();
 
   return (
-    <header className="portal-header bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+    <header className="portal-header campus-surface-card border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
       <div className="portal-header-inner">
         <div className="flex items-center gap-2">
           <div className="portal-header-brand flex items-center gap-2">

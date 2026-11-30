@@ -20,15 +20,6 @@
   --blueprint-sidebar: var(--blueprint-navy);
 }
 
-.dark .campus-ui {
-  --blueprint-feature-band: #202f54;
-  --blueprint-preview-tint: #24395c;
-  --blueprint-heading-tint: #223758;
-  --blueprint-heading-line: #577098;
-  --blueprint-auth-panel: #111f37;
-  --blueprint-sidebar: #0e1930;
-}
-
 .blueprint-navy {
   --blueprint-grid-line: rgb(177 198 245 / .13);
   background-color: var(--blueprint-navy);
@@ -120,7 +111,6 @@
     radial-gradient(ellipse at 43% 46%, rgb(84 104 222 / .7), transparent 69%);
 }
 .campus-hero-region .campus-hero-widget { color: var(--portal-text-primary); --portal-surface-raised: #f7f8fc; --portal-surface: #e8eefc; }
-.dark .campus-hero-region .campus-hero-widget { --portal-surface-raised: #23385c; --portal-surface: #1a2c4b; }
 .campus-hero-region .campus-playground { box-shadow: 0 16px 40px rgb(4 12 28 / .24); }
 
 .campus-feature-region { background: var(--blueprint-feature-band); padding-block: 1rem 0; }

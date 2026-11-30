@@ -80,7 +80,7 @@ export default function StudentProfile() {
         {/* Theme Toggle */}
         <button
           onClick={toggleTheme}
-          className="inline-flex items-center px-4 py-2 text-xs font-bold rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 transition-colors"
+          className="inline-flex items-center px-4 py-2 text-xs font-bold rounded-2xl border border-slate-200 dark:border-slate-700 campus-surface-field text-slate-700 dark:text-slate-200 campus-surface-hover transition-colors"
         >
           {theme === 'light' ? (
             <>
@@ -108,7 +108,7 @@ export default function StudentProfile() {
       )}
 
       {/* Edit Profile Form */}
-      <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+      <div className="campus-surface-card p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
         <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider pb-3 border-b border-slate-100 dark:border-slate-700">
           Edit Academic & Personal Information
         </h3>
@@ -122,7 +122,7 @@ export default function StudentProfile() {
                 required
                 value={formData.full_name}
                 onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
               />
             </div>
             <div>
@@ -131,7 +131,7 @@ export default function StudentProfile() {
                 type="text"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
               />
             </div>
           </div>
@@ -143,7 +143,7 @@ export default function StudentProfile() {
                 type="text"
                 value={formData.college}
                 onChange={(e) => setFormData({ ...formData, college: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
               />
             </div>
             <div>
@@ -152,7 +152,7 @@ export default function StudentProfile() {
                 type="text"
                 value={formData.department}
                 onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
               />
             </div>
           </div>
@@ -166,7 +166,7 @@ export default function StudentProfile() {
                 max="4"
                 value={formData.year}
                 onChange={(e) => setFormData({ ...formData, year: parseInt(e.target.value, 10) })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
             <div>
@@ -177,7 +177,7 @@ export default function StudentProfile() {
                 max="8"
                 value={formData.semester}
                 onChange={(e) => setFormData({ ...formData, semester: parseInt(e.target.value, 10) })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
           </div>
@@ -188,7 +188,7 @@ export default function StudentProfile() {
               rows="3"
               value={formData.bio}
               onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-              className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+              className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
             />
           </div>
 
@@ -206,7 +206,7 @@ export default function StudentProfile() {
       </div>
 
       {/* Website Navigation Guide & Architecture Explainer */}
-      <div className="bg-indigo-50/60 dark:bg-slate-800 p-6 rounded-3xl border border-indigo-100 dark:border-slate-700 text-xs space-y-3">
+      <div className="campus-surface-card p-6 rounded-3xl border border-slate-200 dark:border-slate-700 text-xs space-y-3">
         <div className="flex items-center space-x-2 font-bold text-indigo-900 dark:text-indigo-300">
           <Info className="w-4 h-4" /> <span>University Enrollment Engine — Architecture Explainer</span>
         </div>

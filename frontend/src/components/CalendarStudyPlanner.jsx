@@ -147,10 +147,10 @@ export default function CalendarStudyPlanner({ enrolledCourses = [], draftCourse
 
         <div className="flex items-center space-x-3">
           {/* Month Stepper */}
-          <div className="flex items-center bg-slate-100 dark:bg-slate-700 rounded-xl p-1">
+          <div className="flex items-center campus-surface-field rounded-xl p-1">
             <button
               onClick={handlePrevMonth}
-              className="p-1.5 hover:bg-white dark:hover:bg-slate-600 rounded-lg transition-colors"
+              className="p-1.5 campus-surface-raised-hover dark:hover:bg-slate-600 rounded-lg transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -159,7 +159,7 @@ export default function CalendarStudyPlanner({ enrolledCourses = [], draftCourse
             </span>
             <button
               onClick={handleNextMonth}
-              className="p-1.5 hover:bg-white dark:hover:bg-slate-600 rounded-lg transition-colors"
+              className="p-1.5 campus-surface-raised-hover dark:hover:bg-slate-600 rounded-lg transition-colors"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -184,7 +184,7 @@ export default function CalendarStudyPlanner({ enrolledCourses = [], draftCourse
       )}
 
       {/* Events List View */}
-      <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+      <div className="campus-surface-card rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
         <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
           Scheduled Milestones for {monthYearTitle} ({events.length})
         </h3>
@@ -198,7 +198,7 @@ export default function CalendarStudyPlanner({ enrolledCourses = [], draftCourse
             {events.map((ev, index) => (
               <div
                 key={index}
-                className="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-600 transition-all bg-slate-50/50 dark:bg-slate-800/40 flex flex-col justify-between"
+                className="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-600 transition-all campus-surface-field flex flex-col justify-between"
               >
                 <div>
                   <div className="flex justify-between items-start">
@@ -245,7 +245,7 @@ export default function CalendarStudyPlanner({ enrolledCourses = [], draftCourse
       {/* Modal: Add Manual Event */}
       {showEventModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <form onSubmit={handleCreateEvent} className="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+          <form onSubmit={handleCreateEvent} className="campus-surface-card rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <h3 className="text-base font-bold text-slate-900 dark:text-white">Add Planner Event</h3>
             <div>
               <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">Title</label>
@@ -255,7 +255,7 @@ export default function CalendarStudyPlanner({ enrolledCourses = [], draftCourse
                 placeholder="e.g. Study Graph Algorithms & Dijkstra"
                 value={newEvent.title}
                 onChange={(e) => setNewEvent({ ...newEvent, title: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -264,7 +264,7 @@ export default function CalendarStudyPlanner({ enrolledCourses = [], draftCourse
                 <select
                   value={newEvent.event_type}
                   onChange={(e) => setNewEvent({ ...newEvent, event_type: e.target.value })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 >
                   <option value="PERSONAL">Personal Study</option>
                   <option value="ASSIGNMENT">Assignment Due</option>
@@ -279,7 +279,7 @@ export default function CalendarStudyPlanner({ enrolledCourses = [], draftCourse
                   required
                   value={newEvent.event_date}
                   onChange={(e) => setNewEvent({ ...newEvent, event_date: e.target.value })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 />
               </div>
             </div>
@@ -290,7 +290,7 @@ export default function CalendarStudyPlanner({ enrolledCourses = [], draftCourse
                   type="time"
                   value={newEvent.start_time}
                   onChange={(e) => setNewEvent({ ...newEvent, start_time: e.target.value })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 />
               </div>
               <div>
@@ -299,7 +299,7 @@ export default function CalendarStudyPlanner({ enrolledCourses = [], draftCourse
                   type="time"
                   value={newEvent.end_time}
                   onChange={(e) => setNewEvent({ ...newEvent, end_time: e.target.value })}
-                  className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                  className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
                 />
               </div>
             </div>
@@ -309,14 +309,14 @@ export default function CalendarStudyPlanner({ enrolledCourses = [], draftCourse
                 rows="2"
                 value={newEvent.description}
                 onChange={(e) => setNewEvent({ ...newEvent, description: e.target.value })}
-                className="w-full text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white rounded-xl p-2.5"
+                className="w-full text-xs border border-slate-300 dark:border-slate-600 campus-surface-card text-slate-900 dark:text-white rounded-xl p-2.5"
               />
             </div>
             <div className="flex justify-end space-x-2 pt-2">
               <button
                 type="button"
                 onClick={() => setShowEventModal(false)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 rounded-xl"
+                className="px-4 py-2 text-xs font-bold text-slate-600 campus-surface-field rounded-xl"
               >
                 Cancel
               </button>
