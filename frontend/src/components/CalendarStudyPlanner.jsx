@@ -132,7 +132,7 @@ export default function CalendarStudyPlanner({ enrolledCourses = [], draftCourse
     <div className="space-y-6">
       
       {/* Header & Controls */}
-      <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="blueprint-page-heading p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <div className="flex items-center space-x-2 text-indigo-600 dark:text-indigo-400 font-bold text-xs uppercase tracking-wider mb-1">
             <CalendarIcon className="w-4 h-4" /> Academic Study Planner

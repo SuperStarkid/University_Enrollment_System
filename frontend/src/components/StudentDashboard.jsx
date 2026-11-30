@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { entrance, MotionSegments, ProgressRing } from './ui/motion';
+import { MotionSegments, ProgressRing } from './ui/motion';
 import PrerequisitePreview from './ui/PrerequisitePreview';
 import CourseCommand, { useCourseCommand } from './catalog/CourseCommand';
 import CourseDrawer from './catalog/CourseDrawer';
@@ -64,7 +63,6 @@ const studentNavigation = [
 
 export default function StudentDashboard() {
   const { user } = useAuth();
-  const reduced = useReducedMotion();
   const [plan, updatePlan] = useAcademicPlan(user.id);
   const [collegeSubjects, setCollegeSubjects] = useState(null);
   const [activeTab, setActiveTab] = useState('catalog'); // 'catalog' | 'my-courses' | 'college-tracker' | 'performance' | 'calendar' | 'profile'
@@ -263,12 +261,12 @@ export default function StudentDashboard() {
         onSelect={setActiveTab} countTab="my-courses" count={enrolledCourses.length}
         footer={<SemesterLoad {...load} compact />} />
 
-      <motion.main className="portal-workspace flex-1" variants={entrance} initial={reduced ? false : 'hidden'} animate="visible">
+      <main className="portal-workspace flex-1">
         {/* TAB 1: COURSE CATALOG */}
         {activeTab === 'catalog' && (
           <section className="campus-panel-enter portal-catalog" aria-labelledby="catalog-heading">
             <header className="portal-catalog-heading">
-              <div className="portal-catalog-overview">
+              <div className="portal-catalog-overview blueprint-page-heading">
                 <div>
                   <h1 id="catalog-heading">Course catalog</h1>
                   <p>Explore courses and see which prerequisites you need before enrolling.</p>
@@ -452,7 +450,7 @@ export default function StudentDashboard() {
         {/* TAB 2: MY ENROLLED COURSES & LEARNING HUB */}
         {activeTab === 'my-courses' && (
           <div className="space-y-6">
-            <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex justify-between items-center">
+            <div className="blueprint-page-heading flex flex-wrap justify-between items-center gap-3">
               <div>
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">
                   My Enrolled Courses & Learning Hub
@@ -550,7 +548,7 @@ export default function StudentDashboard() {
         {/* TAB 6: PROFILE & SETTINGS */}
         {activeTab === 'profile' && <div className="campus-panel-enter"><StudentProfile /></div>}
 
-      </motion.main>
+      </main>
 
       <footer className="portal-workspace-footer">University Course Enrollment & Prerequisite Engine</footer>
 

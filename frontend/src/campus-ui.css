@@ -84,7 +84,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .campus-panel-enter,
   .campus-auth-layout,
   .campus-ui .fixed.inset-0 > :first-child {
     animation: campus-enter var(--campus-motion-enter) var(--campus-ease) both;
@@ -132,7 +131,6 @@
 .campus-primary-button:hover { background: var(--portal-accent-hover); }
 .campus-secondary-button:hover { background: var(--portal-field); }
 
-.campus-landing-main { width: min(1140px, calc(100% - 2rem)); margin: 0 auto; }
 .campus-landing-nav,
 .campus-landing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .campus-landing-nav > a:first-child { font-size: .875rem; color: var(--portal-text-muted); }

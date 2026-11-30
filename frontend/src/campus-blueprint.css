@@ -1,0 +1,227 @@
+:root {
+  --blueprint-navy: #101b36;
+  --blueprint-indigo: #3649b5;
+  --blueprint-periwinkle: #dae3fa;
+  --blueprint-paper: #f7f8fc;
+  --blueprint-teal: #44b7a8;
+  --blueprint-workspace: #eef2f9;
+  --blueprint-on-navy: #f7f8fc;
+  --blueprint-muted-on-navy: #c6d4f1;
+  --blueprint-line-on-navy: #344b72;
+  --blueprint-grid-size: 32px;
+}
+
+.campus-ui {
+  --blueprint-feature-band: var(--blueprint-periwinkle);
+  --blueprint-preview-tint: #e4ebfb;
+  --blueprint-heading-tint: #dfe8fa;
+  --blueprint-heading-line: #b9c8e6;
+  --blueprint-auth-panel: #eef2f9;
+  --blueprint-sidebar: var(--blueprint-navy);
+}
+
+.dark .campus-ui {
+  --blueprint-feature-band: #202f54;
+  --blueprint-preview-tint: #24395c;
+  --blueprint-heading-tint: #223758;
+  --blueprint-heading-line: #577098;
+  --blueprint-auth-panel: #111f37;
+  --blueprint-sidebar: #0e1930;
+}
+
+.blueprint-navy {
+  --blueprint-grid-line: rgb(177 198 245 / .13);
+  background-color: var(--blueprint-navy);
+  color: var(--blueprint-on-navy);
+}
+
+.blueprint-surface, .blueprint-page-heading::before, .blueprint-loading-panel::before {
+  --blueprint-grid: linear-gradient(var(--blueprint-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blueprint-grid-line) 1px, transparent 1px);
+}
+
+:where(.blueprint-surface) { position: relative; }
+.blueprint-surface {
+  isolation: isolate;
+  overflow: clip;
+  background-image: var(--blueprint-grid);
+  background-size: var(--blueprint-grid-size) var(--blueprint-grid-size);
+}
+
+.blueprint-pathways {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: #6c88cb;
+  opacity: .42;
+}
+.blueprint-pathways path, .blueprint-pathways circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+.blueprint-pathways .blueprint-path-accent {
+  stroke: var(--blueprint-teal);
+  stroke-dasharray: 6 8;
+}
+.blueprint-pathways circle { fill: var(--blueprint-navy); }
+
+.campus-public-inner, .campus-public-nav .campus-auth-header {
+  width: min(1140px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+.campus-public-nav { border-bottom: 1px solid var(--blueprint-line-on-navy); }
+.campus-public-nav .campus-landing-nav > a:first-child { color: var(--blueprint-muted-on-navy); }
+.campus-public-nav .campus-landing-nav > a:first-child:hover { color: var(--blueprint-on-navy); }
+
+.blueprint-navy :is(.campus-auth-theme, .campus-secondary-button) {
+  background: #233453;
+  border-color: #52678f;
+  color: var(--blueprint-on-navy);
+}
+.blueprint-navy :is(.campus-auth-theme, .campus-secondary-button):hover { background: #314872; }
+.blueprint-navy :focus-visible { outline-color: #a9d8ff; }
+
+.campus-hero-region .campus-landing-hero {
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  padding-block: clamp(2.25rem, 6.5vw, 6rem);
+  min-height: 29rem;
+}
+.campus-hero-region .campus-landing-hero h1 + p,
+.campus-closing-content p { color: var(--blueprint-muted-on-navy); }
+.campus-hero-region .campus-landing-eyebrow {
+  background: #21365a;
+  border-color: #52678f;
+  color: #e1e9fc;
+}
+.blueprint-navy .campus-primary-button {
+  background: var(--blueprint-periwinkle);
+  border-color: var(--blueprint-periwinkle);
+  color: var(--blueprint-navy);
+}
+.blueprint-navy .campus-primary-button:hover {
+  background: var(--blueprint-paper);
+  border-color: var(--blueprint-paper);
+}
+
+.campus-hero-widget, .campus-auth-preview { position: relative; isolation: isolate; }
+.campus-auth-preview { width: min(100%, 29rem); }
+.campus-ui .blueprint-glow {
+  position: absolute;
+  z-index: -1;
+  inset: -22% -12%;
+  pointer-events: none;
+  opacity: .58;
+  background: radial-gradient(ellipse at 72% 59%, rgb(68 183 168 / .36), transparent 57%),
+    radial-gradient(ellipse at 43% 46%, rgb(84 104 222 / .7), transparent 69%);
+}
+.campus-hero-region .campus-hero-widget { color: var(--portal-text-primary); --portal-surface-raised: #f7f8fc; --portal-surface: #e8eefc; }
+.dark .campus-hero-region .campus-hero-widget { --portal-surface-raised: #23385c; --portal-surface: #1a2c4b; }
+.campus-hero-region .campus-playground { box-shadow: 0 16px 40px rgb(4 12 28 / .24); }
+
+.campus-feature-region { background: var(--blueprint-feature-band); padding-block: 1rem 0; }
+.campus-feature-region .course-ticker {
+  border-top: 0;
+  border-color: color-mix(in srgb, var(--blueprint-heading-line) 80%, transparent);
+}
+.campus-feature-region .campus-landing-features { padding-block: clamp(2rem, 5vw, 4.5rem); }
+.campus-feature-region .campus-landing-features h2 { margin-bottom: 1.25rem; font-size: clamp(1.45rem, 3vw, 2rem); }
+.campus-feature-region .campus-bento-card { padding: clamp(1rem, 2.5vw, 1.5rem); }
+.campus-feature-region .feature-graphic { background: var(--blueprint-preview-tint); }
+
+.campus-closing-region { border-top: 1px solid var(--blueprint-line-on-navy); }
+.campus-closing-region .blueprint-pathways { opacity: .26; }
+.campus-closing-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: clamp(2.25rem, 6vw, 4.5rem);
+}
+.campus-closing-content h2 { font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.2; }
+.campus-closing-content p { margin-top: .5rem; font-size: .9375rem; }
+.campus-landing .portal-workspace-footer {
+  margin: 0;
+  border-color: var(--blueprint-line-on-navy);
+  color: var(--blueprint-muted-on-navy);
+}
+
+.campus-ui.campus-auth-split { background: var(--blueprint-auth-panel); }
+.campus-auth-form-column > header { background: var(--blueprint-navy); color: var(--blueprint-on-navy); }
+.campus-auth-showcase.blueprint-surface {
+  background-color: var(--blueprint-navy);
+  background-image: var(--blueprint-grid);
+  background-size: var(--blueprint-grid-size) var(--blueprint-grid-size);
+}
+.campus-auth-preview .campus-preview-demo {
+  position: relative;
+  background: #1c2c50;
+  border-color: #52678f;
+  backdrop-filter: none;
+}
+.campus-auth-form :is(input:focus-visible, button:focus-visible) { outline: 2px solid var(--portal-accent-text); outline-offset: 2px; }
+
+.portal-sidebar {
+  --portal-sidebar-surface: var(--blueprint-sidebar);
+  --portal-border: var(--blueprint-line-on-navy);
+  --portal-text-primary: var(--blueprint-on-navy);
+  --portal-text-muted: var(--blueprint-muted-on-navy);
+  --portal-accent-text: #e0e9ff;
+  --portal-tint: #293f72;
+  --portal-field: #223453;
+  color: var(--portal-text-primary);
+}
+.portal-sidebar .portal-nav-link:hover { background: #23385c; }
+.portal-sidebar .portal-nav-link[aria-current="page"] { background: transparent; color: #fff; }
+.portal-sidebar .portal-nav-indicator { background: var(--portal-tint); }
+.portal-sidebar .portal-nav-indicator::before { background: var(--blueprint-teal); }
+.portal-sidebar .portal-role-label[data-role="STUDENT"] { color: #c1f3e8; background: #1b443f; }
+.portal-sidebar .semester-load.is-compact { background: #1c2c50; }
+.portal-sidebar .campus-credit-bar { background: #314670; }
+.portal-sidebar .semester-load button:hover { color: #fff; }
+
+.portal-workspace .blueprint-page-heading,
+.campus-loading .blueprint-loading-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border: 1px solid var(--blueprint-heading-line);
+  border-radius: .75rem;
+  background: var(--blueprint-heading-tint);
+  padding: clamp(.875rem, 2vw, 1.25rem);
+}
+.blueprint-page-heading::before, .blueprint-loading-panel::before {
+  --blueprint-grid-line: color-mix(in srgb, var(--blueprint-heading-line) 52%, transparent);
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background-image: var(--blueprint-grid);
+  background-size: var(--blueprint-grid-size) var(--blueprint-grid-size);
+  mask-image: linear-gradient(to left, black, transparent 62%);
+}
+.blueprint-loading-panel { display: flex; align-items: center; gap: .75rem; }
+
+.portal-workspace .learning-empty,
+.portal-workspace .portal-catalog-empty,
+.portal-workspace .portal-skeleton-card {
+  background: color-mix(in srgb, var(--blueprint-heading-tint) 35%, var(--portal-surface-raised));
+}
+.portal-workspace .portal-feedback[role="alert"] { background: var(--portal-warning-tint); }
+.portal-workspace .portal-feedback[role="status"] { background: var(--portal-success-tint); }
+
+@media (max-width: 48rem) {
+  .campus-hero-region .campus-landing-hero { min-height: 0; }
+  .blueprint-pathways { opacity: .32; }
+}
+
+.portal-workspace .blueprint-loading-panel { min-height: 4rem; color: var(--portal-text-muted); }
+
+/* Keep chart drawing surfaces within their cards while Recharts observes a resize. */
+.portal-workspace :is(.recharts-wrapper, .recharts-surface) { max-width: 100%; }

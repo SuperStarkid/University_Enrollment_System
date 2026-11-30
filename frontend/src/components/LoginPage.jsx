@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, GraduationCap, Zap } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/client';
 import ThemeToggle from './ThemeToggle';
-import { entrance, sequence, MotionSegments } from './ui/motion';
+import { MotionSegments } from './ui/motion';
+import BlueprintSurface from './ui/BlueprintSurface';
 import PrerequisitePreview from './ui/PrerequisitePreview';
 
 const roles = [{ id: 'STUDENT', label: 'Student' }, { id: 'EDUCATOR', label: 'Educator' }];
@@ -17,7 +17,6 @@ const demos = [
 
 export default function LoginPage({ initialRegisterMode = false }) {
   const { login } = useAuth();
-  const reduced = useReducedMotion();
   const [mode, setMode] = useState(initialRegisterMode ? 'register' : 'signin');
   const [role, setRole] = useState('STUDENT');
   const [email, setEmail] = useState('');
@@ -72,7 +71,7 @@ export default function LoginPage({ initialRegisterMode = false }) {
   return (
     <main className="campus-ui campus-auth-split min-h-screen">
       <div className="campus-auth-form-column">
-        <header>
+        <header className="blueprint-navy">
           <a href="/" className="campus-auth-brand"><img src="/campus-mark.svg" width="34" height="34" alt="" /> Campus.</a>
           <ThemeToggle className="campus-auth-theme" />
         </header>
@@ -80,38 +79,37 @@ export default function LoginPage({ initialRegisterMode = false }) {
           <a href="/" className="campus-auth-back"><ArrowLeft size={15} aria-hidden="true" /> Back to Campus</a>
           <MotionSegments label="Account access" layoutId="authMode" value={mode} options={modes} disabled={loading}
             onChange={(value) => { setMode(value); setError(null); }} />
-          <motion.form key={mode} className="campus-auth-form" variants={sequence} initial={reduced ? false : 'hidden'}
-            animate="visible" onSubmit={handleSubmit}>
-            <motion.div variants={entrance}>
+          <form key={mode} className="campus-auth-form" onSubmit={handleSubmit}>
+            <div>
               <h1>{registering ? `Create your ${role === 'STUDENT' ? 'student' : 'educator'} account` : 'Welcome back to Campus'}</h1>
               <p>{registering ? 'Join your university workspace.' : `Sign in to your ${role === 'STUDENT' ? 'student' : 'educator'} workspace.`}</p>
-            </motion.div>
-            <motion.div variants={entrance}>
+            </div>
+            <div>
               <MotionSegments label="Portal role" layoutId="authRole" value={role} options={roles} disabled={loading} onChange={setRole} />
-            </motion.div>
-            {registering && <motion.label variants={entrance}>Full Name
+            </div>
+            {registering && <label>Full Name
               <input type="text" required autoComplete="name" value={regData.full_name} placeholder="e.g. Grace Hopper" onChange={(event) => setField('full_name', event.target.value)} />
-            </motion.label>}
-            <motion.label variants={entrance}>{registering ? 'Email' : 'Institutional Email'}
+            </label>}
+            <label>{registering ? 'Email' : 'Institutional Email'}
               <input type="email" required autoComplete="email" value={registering ? regData.email : email}
                 placeholder="name@university.edu"
                 onChange={(event) => registering ? setField('email', event.target.value) : setEmail(event.target.value)} />
-            </motion.label>
-            <motion.label variants={entrance}>Password
+            </label>
+            <label>Password
               <input type="password" required autoComplete={registering ? 'new-password' : 'current-password'}
                 value={registering ? regData.password : password} placeholder="Enter password"
                 onChange={(event) => registering ? setField('password', event.target.value) : setPassword(event.target.value)} />
-            </motion.label>
-            {registering && <motion.label variants={entrance}>{role === 'STUDENT' ? 'Roll Number' : 'Employee ID'}
+            </label>
+            {registering && <label>{role === 'STUDENT' ? 'Roll Number' : 'Employee ID'}
               <input className="campus-number" type="text" required value={regData.roll_or_emp}
                 placeholder={role === 'STUDENT' ? '1BM26EC130' : 'EMP-CSE-202'} onChange={(event) => setField('roll_or_emp', event.target.value)} />
-            </motion.label>}
+            </label>}
             {error && <p className="portal-feedback" role="alert">{error}</p>}
-            <motion.button variants={entrance} type="submit" disabled={loading} className="campus-primary-button">
+            <button type="submit" disabled={loading} className="campus-primary-button">
               {loading ? 'Please wait…' : registering ? 'Complete Registration' : 'Sign In to Portal'}
               <ArrowRight size={16} className="campus-cta-arrow" aria-hidden="true" />
-            </motion.button>
-          </motion.form>
+            </button>
+          </form>
           <div className="campus-auth-demos">
             <h2>Quick Demo Access</h2>
             {demos.map(({ icon: Icon, ...demo }) => (
@@ -122,9 +120,12 @@ export default function LoginPage({ initialRegisterMode = false }) {
           </div>
         </div>
       </div>
-      <aside className="campus-auth-showcase">
-        <PrerequisitePreview />
-      </aside>
+      <BlueprintSurface as="aside" className="campus-auth-showcase blueprint-navy">
+        <div className="campus-auth-preview">
+          <span className="blueprint-glow" aria-hidden="true" />
+          <PrerequisitePreview />
+        </div>
+      </BlueprintSurface>
     </main>
   );
 }

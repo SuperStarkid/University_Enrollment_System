@@ -55,13 +55,13 @@ export default function StudentPerformanceDashboard({ studentId }) {
     }
   };
 
-  if (loading || !data) {
-    return (
-      <div className="p-12 text-center space-y-3">
-        <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="text-xs font-semibold text-slate-500">Generating Comprehensive Performance Analytics...</p>
-      </div>
-    );
+  if (loading) {
+    return <div className="campus-panel blueprint-loading-panel" role="status">Loading performance analytics…</div>;
+  }
+  if (!data) {
+    return <div className="portal-feedback" role="alert">
+      Performance analytics unavailable. <button type="button" onClick={fetchAnalytics}>Retry</button>
+    </div>;
   }
 
   const { summary, enrolledSummary = [], collegeSummary = [], assessmentHistory = [], activities = [], charts } = data;
@@ -70,7 +70,7 @@ export default function StudentPerformanceDashboard({ studentId }) {
     <div className="space-y-6">
       
       {/* Top Controls Bar */}
-      <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="blueprint-page-heading p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center">
             <Activity className="w-5 h-5 mr-2 text-indigo-600 dark:text-indigo-400" />

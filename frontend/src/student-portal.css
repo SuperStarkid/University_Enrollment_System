@@ -1,22 +1,21 @@
-/* The student portal uses the illustration template's Morning palette. */
 .campus-ui {
   --portal-font-ui: "Inter", ui-sans-serif, system-ui, sans-serif;
   --portal-font-mono: "JetBrains Mono", ui-monospace, monospace;
   --portal-type-control: 500 .8125rem/1.2 var(--portal-font-ui);
-  --portal-surface: #f8fafc;
-  --portal-surface-raised: #fff;
-  --portal-sidebar-surface: #fff;
-  --portal-field: #f1f5f9;
-  --portal-border: #e2e8f0;
-  --portal-divider: #edf1f5;
-  --portal-border-hover: #cbd5e1;
-  --portal-text-primary: #0f172a;
-  --portal-text-muted: #526076;
-  --portal-accent: #3653c4;
+  --portal-surface: var(--blueprint-workspace);
+  --portal-surface-raised: var(--blueprint-paper);
+  --portal-sidebar-surface: var(--blueprint-paper);
+  --portal-field: #e5ecf8;
+  --portal-border: #cdd9ee;
+  --portal-divider: #e0e7f5;
+  --portal-border-hover: #adbfdc;
+  --portal-text-primary: var(--blueprint-navy);
+  --portal-text-muted: #435573;
+  --portal-accent: var(--blueprint-indigo);
   --portal-accent-hover: #2b41a0;
-  --portal-accent-text: #304ba7;
-  --portal-tint: #edf2ff;
-  --portal-tint-hover: #e1e9ff;
+  --portal-accent-text: #2e42a0;
+  --portal-tint: #e3eafa;
+  --portal-tint-hover: #d5e0f9;
   --portal-accent-contrast: #fff;
   --portal-success: #17634f;
   --portal-success-tint: #ecf6f1;
@@ -33,20 +32,20 @@
 }
 
 .dark .campus-ui {
-  --portal-surface: #09090b;
-  --portal-surface-raised: #18181b;
-  --portal-sidebar-surface: #18181b;
-  --portal-field: #242429;
-  --portal-border: #303036;
-  --portal-divider: #2a2a30;
-  --portal-border-hover: #52525b;
-  --portal-text-primary: #f4f4f5;
-  --portal-text-muted: #b2b2bc;
-  --portal-accent: #405bc4;
-  --portal-accent-hover: #4c63ca;
+  --portal-surface: #0d172b;
+  --portal-surface-raised: #152540;
+  --portal-sidebar-surface: #152540;
+  --portal-field: #203452;
+  --portal-border: #3a5176;
+  --portal-divider: #293f61;
+  --portal-border-hover: #6b83aa;
+  --portal-text-primary: #edf3ff;
+  --portal-text-muted: #bbcbea;
+  --portal-accent: #465ac3;
+  --portal-accent-hover: #4b60cb;
   --portal-accent-text: #b0c1ff;
-  --portal-tint: #252d4b;
-  --portal-tint-hover: #313c63;
+  --portal-tint: #253b62;
+  --portal-tint-hover: #304a78;
   --portal-success: #a7e4cc;
   --portal-success-tint: #18392f;
   --portal-warning: #ffe0a0;

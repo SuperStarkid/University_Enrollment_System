@@ -1,5 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { entrance } from './ui/motion';
+import { useReducedMotion } from 'framer-motion';
 import CourseCommand, { useCourseCommand } from './catalog/CourseCommand';
 import Navbar from './Navbar';
 import PortalSidebar from './PortalSidebar';
@@ -253,19 +252,16 @@ export default function EducatorDashboard() {
         onSearch={() => setCommandOpen(true)} shortcutLabel={shortcutLabel} />
       <PortalSidebar label="Faculty Portal" navigation={facultyNavigation} activeTab={activeTab}
         onSelect={setActiveTab} countTab="my-courses" count={myCourses.length} />
-      <motion.main className="portal-workspace campus-educator flex-1 space-y-6" variants={entrance} initial={reduced ? false : 'hidden'} animate="visible">
-        <header className="portal-module-heading">
+      <main className="portal-workspace campus-educator flex-1 space-y-6">
+        <header className="portal-module-heading blueprint-page-heading">
           <h1>{facultyNavigation.find(({ id }) => id === activeTab)?.label}</h1>
           <p>{user.fullName} · <span className="campus-number">{user.profile?.employeeId}</span> · {user.profile?.department}</p>
         </header>
 
       {statusMessage && (
         <div
-          className={`p-4 rounded-2xl border text-sm flex items-center justify-between ${
-            statusMessage.type === 'success'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-              : 'bg-rose-50 border-rose-200 text-rose-800'
-          }`}
+          className="portal-feedback"
+          role={statusMessage.type === 'success' ? 'status' : 'alert'}
         >
           <span>{statusMessage.text}</span>
           <button onClick={() => setStatusMessage(null)} className="text-xs font-bold underline">
@@ -275,6 +271,10 @@ export default function EducatorDashboard() {
       )}
 
       {/* TAB 1: DASHBOARD STATS */}
+      {activeTab === 'dashboard' && loading && <div className="campus-panel blueprint-loading-panel" role="status">Loading faculty dashboard…</div>}
+      {activeTab === 'dashboard' && !loading && !statsData && <div className="portal-feedback" role="alert">
+        Faculty dashboard unavailable. <button type="button" onClick={fetchInitialData}>Retry</button>
+      </div>}
       {activeTab === 'dashboard' && statsData && (
         <div className="space-y-6">
           {/* Key Metric Cards */}
@@ -321,10 +321,10 @@ export default function EducatorDashboard() {
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={statsData.monthlyTrends || []}>
                     <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
-                    <XAxis dataKey="month_label" tick={{ fontSize: 11 }} />
-                    <YAxis tick={{ fontSize: 11 }} />
+                    <XAxis dataKey="month_label" tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
+                    <YAxis tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
                     <Tooltip />
-                    <Line type="monotone" dataKey="count" stroke="#6366f1" strokeWidth={3} name="Enrollments" />
+                    <Line type="monotone" dataKey="count" stroke="var(--portal-accent)" strokeWidth={3} name="Enrollments" />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -338,10 +338,10 @@ export default function EducatorDashboard() {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={statsData.popularCourses || []}>
                     <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
-                    <XAxis dataKey="course_code" tick={{ fontSize: 11 }} />
-                    <YAxis tick={{ fontSize: 11 }} />
+                    <XAxis dataKey="course_code" tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
+                    <YAxis tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
                     <Tooltip />
-                    <Bar dataKey="enrollments_count" fill="#4f46e5" name="Enrolled Students" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="enrollments_count" fill="var(--portal-accent)" name="Enrolled Students" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -655,7 +655,7 @@ export default function EducatorDashboard() {
               <p className="text-xs text-slate-500">Record and review attendance logs for enrolled course cohorts.</p>
             </div>
 
-            <div className="flex items-center space-x-3">
+            <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
               <select
                 value={selectedCourseId || ''}
                 onChange={(e) => {
@@ -663,7 +663,7 @@ export default function EducatorDashboard() {
                   setSelectedCourseId(cId);
                   loadCourseSessions(cId);
                 }}
-                className="text-xs font-bold bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-slate-800 dark:text-slate-100"
+                className="min-w-0 max-w-full text-xs font-bold bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-slate-800 dark:text-slate-100"
               >
                 {myCourses.map((c) => (
                   <option key={c.course_id} value={c.course_id}>{c.course_code} - {c.title}</option>
@@ -912,7 +912,7 @@ export default function EducatorDashboard() {
         </div>
       )}
 
-      </motion.main>
+      </main>
       {commandOpen && <CourseCommand courses={myCourses} title="Search your courses" onClose={() => setCommandOpen(false)}
         onCourse={(code) => {
           const match = myCourses.find((course) => course.course_code === code);

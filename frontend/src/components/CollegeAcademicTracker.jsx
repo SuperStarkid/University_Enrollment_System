@@ -176,7 +176,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
     <div className="space-y-6">
       
       {/* Top Header Card */}
-      <div className="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="blueprint-page-heading rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <div className="flex items-center space-x-2 text-indigo-600 dark:text-indigo-400 font-bold text-xs uppercase tracking-wider mb-1">
             <Building2 className="w-4 h-4" /> Personal College Academic Records

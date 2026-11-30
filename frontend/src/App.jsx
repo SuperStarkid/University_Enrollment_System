@@ -4,6 +4,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import './student-portal.css';
 import './campus-ui.css';
 import './campus-continuity.css';
+import './campus-blueprint.css';
 
 const EnrollmentLanding = lazy(() => import('./components/EnrollmentLanding'));
 const LoginPage = lazy(() => import('./components/LoginPage'));
@@ -13,7 +14,10 @@ const EducatorDashboard = lazy(() => import('./components/EducatorDashboard'));
 function CampusLoading() {
   return (
     <div className="campus-ui campus-loading min-h-screen flex items-center justify-center">
-      <p className="text-sm text-slate-500" role="status">Loading Campus…</p>
+      <div className="blueprint-loading-panel campus-panel" role="status">
+        <img src="/campus-mark.svg" width="34" height="34" alt="" />
+        <p>Loading Campus…</p>
+      </div>
     </div>
   );
 }
