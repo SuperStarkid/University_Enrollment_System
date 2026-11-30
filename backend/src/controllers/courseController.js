@@ -1,4 +1,5 @@
 const { pool } = require('../config/db');
+const { passingFinalScores, meetsPrerequisite } = require('../services/prerequisiteEngine');
 
 // List courses with filtering, search, and interest recommendations
 async function getCourses(req, res) {
@@ -16,9 +17,9 @@ async function getCourses(req, res) {
         ep.designation AS educator_designation,
         COUNT(DISTINCT e.enrollment_id) AS total_enrolled,
         -- Check if current user is enrolled
-        ${studentId ? `(SELECT status FROM enrollments WHERE student_id = ${studentId} AND course_id = c.course_id LIMIT 1)` : 'NULL'} AS my_enrollment_status,
+        ${studentId ? '(SELECT status FROM enrollments WHERE student_id = ? AND course_id = c.course_id LIMIT 1)' : 'NULL'} AS my_enrollment_status,
         -- Check if matches student interests
-        ${studentId ? `EXISTS(SELECT 1 FROM student_interests WHERE student_id = ${studentId} AND domain_id = c.domain_id)` : 'FALSE'} AS is_interest_match
+        ${studentId ? 'EXISTS(SELECT 1 FROM student_interests WHERE student_id = ? AND domain_id = c.domain_id)' : 'FALSE'} AS is_interest_match
       FROM courses c
       JOIN domains d ON c.domain_id = d.domain_id
       JOIN users u ON c.educator_id = u.user_id
@@ -27,7 +28,7 @@ async function getCourses(req, res) {
       WHERE c.is_published = TRUE
     `;
 
-    const params = [];
+    const params = studentId ? [studentId, studentId] : [];
 
     if (search.trim()) {
       query += ` AND (c.title LIKE ? OR c.course_code LIKE ? OR c.description LIKE ?)`;
@@ -63,8 +64,12 @@ async function getCourses(req, res) {
           cp.min_score_percentage,
           req.course_code AS prereq_course_code,
           req.title AS prereq_title
+          ${studentId ? ', scores.best_score' : ''}
        FROM course_prerequisites cp
-       JOIN courses req ON cp.prerequisite_course_id = req.course_id`
+       JOIN courses req ON cp.prerequisite_course_id = req.course_id
+       ${studentId ? `LEFT JOIN (${passingFinalScores}) scores ON scores.course_id = cp.prerequisite_course_id` : ''}
+       ORDER BY req.course_code`,
+      studentId ? [studentId] : []
     );
 
     const prereqMap = {};
@@ -75,6 +80,7 @@ async function getCourses(req, res) {
         courseCode: p.prereq_course_code,
         title: p.prereq_title,
         minScorePercentage: Number(p.min_score_percentage),
+        ...(studentId && { satisfied: meetsPrerequisite(p.best_score, p.min_score_percentage) }),
       });
     }
 

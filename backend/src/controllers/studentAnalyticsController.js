@@ -91,6 +91,33 @@ async function getStudentDashboardAnalytics(req, res) {
       [studentId]
     );
 
+    const [[activityWindow]] = await pool.execute(
+      `WITH active_dates AS (
+         SELECT DISTINCT DATE(created_at) AS activity_date
+         FROM student_activity
+         WHERE student_id = ? AND created_at < CURDATE() + INTERVAL 1 DAY
+       ), numbered_dates AS (
+         SELECT activity_date,
+                ROW_NUMBER() OVER (ORDER BY activity_date DESC) AS day_rank,
+                MAX(activity_date) OVER () AS most_recent
+         FROM active_dates
+       )
+       SELECT DATE_FORMAT(CURDATE(), '%Y-%m-%d') AS today, COUNT(*) AS streak_days
+       FROM numbered_dates
+       WHERE most_recent >= CURDATE() - INTERVAL 1 DAY
+         AND DATEDIFF(most_recent, activity_date) = day_rank - 1`,
+      [studentId]
+    );
+    const [activityDays] = await pool.execute(
+      `SELECT DATE_FORMAT(created_at, '%Y-%m-%d') AS day, COUNT(*) AS count
+       FROM student_activity
+       WHERE student_id = ? AND created_at >= DATE_SUB(CAST(? AS DATE), INTERVAL 83 DAY)
+         AND created_at < DATE_ADD(CAST(? AS DATE), INTERVAL 1 DAY)
+       GROUP BY DATE_FORMAT(created_at, '%Y-%m-%d')
+       ORDER BY day`,
+      [studentId, activityWindow.today, activityWindow.today]
+    );
+
     // 5. Aggregate overall metrics
     let totalEnrolled = enrolledSummary.length;
     let completedCourses = enrolledSummary.filter((c) => c.status === 'COMPLETED').length;
@@ -136,12 +163,14 @@ async function getStudentDashboardAnalytics(req, res) {
         totalCollegeSubjects: collegeSummary.length,
         overallCollegeAttendance,
         overallCollegeMarks,
-        studyStreakDays: 5, // Active engagement streak
+        studyStreakDays: Number(activityWindow.streak_days),
       },
       enrolledSummary,
       collegeSummary,
       assessmentHistory,
       activities,
+      activityDays,
+      activityThrough: activityWindow.today,
       charts: {
         performanceChart,
         collegeMarksChart,

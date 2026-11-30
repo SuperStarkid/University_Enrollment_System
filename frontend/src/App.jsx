@@ -1,7 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
-import Navbar from './components/Navbar';
 import LoginPage from './components/LoginPage';
 import StudentDashboard from './components/StudentDashboard';
 import './student-portal.css';
@@ -33,25 +32,9 @@ function MainContent() {
     return <LoginPage initialRegisterMode={new URLSearchParams(window.location.search).get('mode') === 'register'} />;
   }
 
-  const isStudent = user.role === 'STUDENT';
+  if (user.role === 'STUDENT') return <StudentDashboard key={user.id} />;
 
-  return (
-    <div className={`campus-ui min-h-screen flex flex-col${isStudent ? ' student-shell' : ''}`}>
-      <Navbar />
-
-      <main className="flex-1 pb-12">
-        {isStudent ? (
-          <StudentDashboard />
-        ) : (
-          <EducatorDashboard />
-        )}
-      </main>
-
-      <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
-        University Course Enrollment & Prerequisite Engine • MySQL 8 Relational DBMS Project
-      </footer>
-    </div>
-  );
+  return <EducatorDashboard />;
 }
 
 export default function App() {

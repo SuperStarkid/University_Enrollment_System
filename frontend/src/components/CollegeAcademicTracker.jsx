@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api/client';
+import CollegeCreditPlan from './catalog/CollegeCreditPlan';
 import { 
   Building2, 
   Plus, 
@@ -17,7 +18,7 @@ import {
   X
 } from 'lucide-react';
 
-export default function CollegeAcademicTracker() {
+export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsChanged }) {
   const [subjects, setSubjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [statusMessage, setStatusMessage] = useState(null);
@@ -60,6 +61,7 @@ export default function CollegeAcademicTracker() {
       const res = await api.get('/college/subjects');
       if (res.data.success) {
         setSubjects(res.data.subjects);
+        onSubjectsChanged?.(res.data.subjects);
       }
     } catch (err) {
       console.error('Failed to load college subjects:', err);
@@ -228,6 +230,8 @@ export default function CollegeAcademicTracker() {
         </div>
       )}
 
+      {plan && <CollegeCreditPlan subjects={subjects} plan={plan} onChange={onPlanChange} />}
+
       {/* Subjects Grid */}
       {subjects.length === 0 ? (
         <div className="bg-white dark:bg-slate-800 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center">
@@ -260,7 +264,7 @@ export default function CollegeAcademicTracker() {
                         {sub.subject_code}
                       </span>
                       <span className="text-xs text-slate-500">
-                        Semester {sub.semester} • {sub.academic_year} • {sub.credits} Credits
+                        Semester {sub.semester} • {sub.academic_year} • <span className="campus-number">{sub.credits} credits</span>
                       </span>
                     </div>
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-1">

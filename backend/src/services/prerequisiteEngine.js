@@ -1,5 +1,17 @@
 const { pool } = require('../config/db');
 
+const passingFinalScores = `
+  SELECT a.course_id, MAX(aa.percentage) AS best_score
+  FROM assessment_attempts aa
+  JOIN assessments a ON aa.assessment_id = a.assessment_id
+  WHERE aa.student_id = ? AND a.type = 'FINAL_EXAM' AND aa.is_passed = TRUE
+  GROUP BY a.course_id
+`;
+
+function meetsPrerequisite(score, minimum) {
+  return score != null && Number(score) >= Number(minimum);
+}
+
 /**
  * Validates prerequisite eligibility for a student wanting to enroll in a course.
  * Rules:
@@ -59,16 +71,7 @@ async function validateCourseEnrollment(studentId, courseId) {
         req.title,
         req.difficulty_level,
         d.name AS domain_name,
-        -- Check if student has a passing attempt in the prerequisite's FINAL_EXAM
-        (
-            SELECT MAX(aa.percentage)
-            FROM assessment_attempts aa
-            JOIN assessments a ON aa.assessment_id = a.assessment_id
-            WHERE aa.student_id = ? 
-              AND a.course_id = cp.prerequisite_course_id 
-              AND a.type = 'FINAL_EXAM'
-              AND aa.is_passed = TRUE
-        ) AS student_best_score,
+        scores.best_score AS student_best_score,
         -- Check if student has earned a certificate for the prerequisite
         (
             SELECT certificate_code 
@@ -79,13 +82,14 @@ async function validateCourseEnrollment(studentId, courseId) {
      FROM course_prerequisites cp
      JOIN courses req ON cp.prerequisite_course_id = req.course_id
      JOIN domains d ON req.domain_id = d.domain_id
+     LEFT JOIN (${passingFinalScores}) scores ON scores.course_id = cp.prerequisite_course_id
      WHERE cp.course_id = ?
      ORDER BY req.course_code ASC`,
     [studentId, studentId, courseId]
   );
 
   const evaluatedPrereqs = prereqRows.map((p) => {
-    const hasPassed = p.student_best_score !== null && Number(p.student_best_score) >= Number(p.min_score_percentage);
+    const hasPassed = meetsPrerequisite(p.student_best_score, p.min_score_percentage);
     let statusMessage = '';
 
     if (p.student_best_score === null) {
@@ -164,6 +168,8 @@ async function enrollStudentInCourse(studentId, courseId) {
 }
 
 module.exports = {
+  passingFinalScores,
+  meetsPrerequisite,
   validateCourseEnrollment,
   enrollStudentInCourse,
 };

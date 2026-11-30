@@ -1,11 +1,10 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
-import { LogOut, Sun, Moon } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
+import { LogOut } from 'lucide-react';
 
-export default function Navbar() {
+export default function Navbar({ contextLabel, term, portalLabel = 'Student Portal' }) {
   const { user, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
 
   return (
     <header className="portal-header bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 shadow-sm transition-colors">
@@ -25,9 +24,16 @@ export default function Navbar() {
             </div>
           </div>
 
+          {contextLabel && (
+            <div className="portal-breadcrumb" aria-label="Current view">
+              <span>{portalLabel}</span><span aria-hidden="true">/</span><strong>{contextLabel}</strong>
+            </div>
+          )}
+
           {/* User profile & actions */}
           {user && (
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="portal-header-actions flex items-center gap-2 sm:gap-3">
+              {term && <span className="portal-term-pill" title={term}>{term}</span>}
               <div className="hidden md:flex flex-col text-right">
                 <span className="text-xs font-bold text-slate-900 dark:text-white">{user.fullName}</span>
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -45,14 +51,7 @@ export default function Navbar() {
                 {user.role}
               </span>
 
-              {/* Theme Toggle Button */}
-              <button
-                onClick={toggleTheme}
-                title="Toggle Theme"
-                className="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
-              >
-                {theme === 'light' ? <Moon className="w-4 h-4 text-indigo-600" /> : <Sun className="w-4 h-4 text-amber-400" />}
-              </button>
+              <ThemeToggle className="campus-auth-theme" />
 
               <button
                 onClick={logout}

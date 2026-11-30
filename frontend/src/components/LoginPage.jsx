@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/client';
 import ThemeToggle from './ThemeToggle';
-import irisCover from '../assets/iris-course-cover.svg';
 import { Lock, Mail, ArrowRight, Shield, User, Sparkles, UserPlus, Building2 } from 'lucide-react';
 
 export default function LoginPage({ initialRegisterMode = false }) {
@@ -86,7 +85,6 @@ export default function LoginPage({ initialRegisterMode = false }) {
       </header>
       <main className="campus-auth-layout">
         <div className="campus-auth-cover">
-          <img src={irisCover} width="800" height="500" alt="" />
           <div>
             <h1>University Course Enrollment</h1>
             <p>Check prerequisites, enroll in courses, and plan your semester.</p>

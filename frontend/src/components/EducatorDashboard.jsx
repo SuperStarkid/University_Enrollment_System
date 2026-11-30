@@ -1,3 +1,5 @@
+import Navbar from './Navbar';
+import PortalSidebar from './PortalSidebar';
 import React, { useState, useEffect } from 'react';
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
@@ -33,6 +35,15 @@ import {
   HelpCircle,
   Check
 } from 'lucide-react';
+
+const facultyNavigation = [
+  { id: 'dashboard', label: 'Dashboard & Stats', icon: Activity },
+  { id: 'my-courses', label: 'My Courses', icon: Layers },
+  { id: 'create-course', label: 'Create Course', icon: Plus },
+  { id: 'analytics', label: 'Student Performance', icon: Users },
+  { id: 'attendance', label: 'Sessions & Attendance', icon: Calendar },
+  { id: 'query-lab', label: 'DBMS Query & Analytics Lab', icon: Terminal },
+];
 
 export default function EducatorDashboard() {
   const { user } = useAuth();
@@ -230,83 +241,15 @@ export default function EducatorDashboard() {
   };
 
   return (
-    <div className="campus-educator max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-      
-      {/* Top Banner */}
-      <div className="campus-faculty-cover p-6 sm:p-8">
-        <div className="flex items-center space-x-2 text-indigo-400 font-bold text-xs uppercase tracking-wider mb-2">
-          <BookOpen className="w-4 h-4" /> Faculty portal
-        </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-          Educator dashboard
-        </h1>
-        <p className="campus-faculty-details text-sm mt-2">
-          Faculty Author: <span className="font-semibold">{user.fullName}</span> • Employee ID: <span className="font-semibold">{user.profile?.employeeId}</span> • Department: <span className="font-semibold">{user.profile?.department}</span>
-        </p>
-
-        {/* Navigation Tabs */}
-        <div className="campus-faculty-nav flex flex-wrap gap-2 mt-6 pt-4 text-xs font-bold" role="group" aria-label="Educator views">
-          <button
-            aria-pressed={activeTab === 'dashboard'}
-            onClick={() => setActiveTab('dashboard')}
-            className={`px-4 py-2 rounded-xl transition-all flex items-center ${
-              activeTab === 'dashboard' ? 'bg-white text-slate-900 shadow-md' : 'text-slate-300 hover:bg-slate-800'
-            }`}
-          >
-            <Activity className="w-4 h-4 mr-1.5" /> Dashboard & Stats
-          </button>
-
-          <button
-            aria-pressed={activeTab === 'my-courses'}
-            onClick={() => setActiveTab('my-courses')}
-            className={`px-4 py-2 rounded-xl transition-all flex items-center ${
-              activeTab === 'my-courses' ? 'bg-white text-slate-900 shadow-md' : 'text-slate-300 hover:bg-slate-800'
-            }`}
-          >
-            <Layers className="w-4 h-4 mr-1.5" /> My Courses ({myCourses.length})
-          </button>
-
-          <button
-            aria-pressed={activeTab === 'create-course'}
-            onClick={() => setActiveTab('create-course')}
-            className={`px-4 py-2 rounded-xl transition-all flex items-center ${
-              activeTab === 'create-course' ? 'bg-white text-slate-900 shadow-md' : 'text-slate-300 hover:bg-slate-800'
-            }`}
-          >
-            <Plus className="w-4 h-4 mr-1.5" /> Create Course Wizard
-          </button>
-
-          <button
-            aria-pressed={activeTab === 'analytics'}
-            onClick={() => setActiveTab('analytics')}
-            className={`px-4 py-2 rounded-xl transition-all flex items-center ${
-              activeTab === 'analytics' ? 'bg-white text-slate-900 shadow-md' : 'text-slate-300 hover:bg-slate-800'
-            }`}
-          >
-            <Users className="w-4 h-4 mr-1.5" /> Student Performance
-          </button>
-
-          <button
-            aria-pressed={activeTab === 'attendance'}
-            onClick={() => setActiveTab('attendance')}
-            className={`px-4 py-2 rounded-xl transition-all flex items-center ${
-              activeTab === 'attendance' ? 'bg-white text-slate-900 shadow-md' : 'text-slate-300 hover:bg-slate-800'
-            }`}
-          >
-            <Calendar className="w-4 h-4 mr-1.5" /> Sessions & Attendance
-          </button>
-
-          <button
-            aria-pressed={activeTab === 'query-lab'}
-            onClick={() => setActiveTab('query-lab')}
-            className={`px-4 py-2 rounded-xl transition-all flex items-center ${
-              activeTab === 'query-lab' ? 'bg-indigo-600 text-white shadow-md' : 'text-indigo-300 bg-indigo-950/60 hover:bg-indigo-900'
-            }`}
-          >
-            <Terminal className="w-4 h-4 mr-1.5" /> DBMS Query & Analytics Lab
-          </button>
-        </div>
-      </div>
+    <div className="campus-ui student-shell min-h-screen flex flex-col">
+      <Navbar portalLabel="Faculty Portal" contextLabel={facultyNavigation.find(({ id }) => id === activeTab)?.label} />
+      <PortalSidebar label="Faculty Portal" navigation={facultyNavigation} activeTab={activeTab}
+        onSelect={setActiveTab} countTab="my-courses" count={myCourses.length} />
+      <main className="portal-workspace campus-educator flex-1 space-y-6">
+        <header className="portal-module-heading">
+          <h1>{facultyNavigation.find(({ id }) => id === activeTab)?.label}</h1>
+          <p>{user.fullName} · <span className="campus-number">{user.profile?.employeeId}</span> · {user.profile?.department}</p>
+        </header>
 
       {statusMessage && (
         <div
@@ -959,6 +902,8 @@ export default function EducatorDashboard() {
         </div>
       )}
 
+      </main>
+      <footer className="portal-workspace-footer">University Course Enrollment &amp; Prerequisite Engine</footer>
     </div>
   );
 }

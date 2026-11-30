@@ -63,44 +63,29 @@
   background: var(--portal-surface-raised);
 }
 
-.campus-auth-cover img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-}
-
 .campus-auth-cover > div,
 .campus-auth-card { padding: clamp(1.25rem, 3.3vw, 2.5rem); }
 
-.campus-auth-cover h1,
-.campus-faculty-cover h1 {
-  font-family: var(--portal-font-display);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--portal-accent-text);
+.campus-auth-cover { background: transparent; border: 0; }
+.campus-auth-cover h1 {
+  color: var(--portal-text-primary);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -.05em;
+  line-height: 1.1;
 }
-
-.campus-auth-cover h1 { font-size: clamp(2.15rem, 4.5vw, 3.6rem); line-height: 1.05; }
 .campus-auth-cover p { margin-top: .75rem; color: var(--portal-text-muted); }
-.campus-faculty-cover { background: linear-gradient(110deg, var(--portal-surface-raised), var(--portal-field)); }
-.campus-faculty-cover h1 { font-size: clamp(2.3rem, 5vw, 3.75rem); line-height: 1.06; }
-.campus-faculty-details { color: var(--portal-text-muted); }
 .campus-segments { background: var(--portal-field); }
 .campus-segments button[aria-pressed="true"],
 .campus-faculty-nav button[aria-pressed="true"] { background: var(--portal-accent); color: var(--portal-accent-contrast); }
-.campus-faculty-nav { border-top: 1px solid var(--portal-border); }
-.campus-faculty-nav button[aria-pressed="false"] { color: var(--portal-text-primary); background: var(--portal-surface-raised); }
-.campus-faculty-nav button[aria-pressed="false"]:hover { background: var(--portal-tint); }
-
 @media (max-width: 767px) {
   .campus-auth-layout { grid-template-columns: 1fr; }
-  .campus-auth-cover img { aspect-ratio: 3 / 1; }
+  .campus-auth-cover > div { padding: .25rem 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .campus-panel-enter,
   .campus-auth-layout,
-  .campus-educator > :not(.campus-faculty-cover):not(.fixed),
   .campus-ui .fixed.inset-0 > :first-child {
     animation: campus-enter var(--campus-motion-enter) var(--campus-ease) both;
   }
@@ -113,4 +98,80 @@
 @media (prefers-reduced-motion: reduce) {
   :root { --campus-motion-fast: 0ms; --campus-motion-enter: 0ms; }
   .campus-ui *, .campus-ui *::before, .campus-ui *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
+
+.campus-panel {
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--portal-border);
+  border-radius: .75rem;
+  background: var(--portal-surface-raised);
+  box-shadow: var(--portal-card-shadow);
+}
+
+.campus-panel h3 { font-size: 1rem; font-weight: 600; letter-spacing: -.015em; }
+.campus-panel p { color: var(--portal-text-muted); font-size: .875rem; line-height: 1.55; }
+
+.campus-primary-button,
+.campus-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .375rem;
+  min-height: 2.5rem;
+  padding: .5rem .875rem;
+  border: 1px solid var(--portal-border);
+  border-radius: .5rem;
+  background: var(--portal-surface-raised);
+  color: var(--portal-text-primary);
+  font-size: .8125rem;
+  font-weight: 600;
+}
+
+.campus-primary-button { color: white; background: var(--portal-accent); border-color: var(--portal-accent); }
+.campus-primary-button:hover { background: var(--portal-accent-hover); }
+.campus-secondary-button:hover { background: var(--portal-field); }
+
+.campus-landing-main { width: min(1140px, calc(100% - 2rem)); margin: 0 auto; }
+.campus-landing-nav,
+.campus-landing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.campus-landing-nav > a:first-child { font-size: .875rem; color: var(--portal-text-muted); }
+
+.campus-landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: center;
+  min-height: 27rem;
+  padding-block: 3rem;
+  border-bottom: 1px solid var(--portal-border);
+}
+
+.campus-landing-eyebrow { font-weight: 600; color: var(--portal-accent-text); font-size: .875rem; }
+.campus-landing-hero h1 { margin-top: .75rem; font-size: clamp(2.65rem, 6.2vw, 5rem); font-weight: 650; letter-spacing: -.065em; line-height: 1.02; }
+.campus-landing-hero h1 + p { margin-top: 1rem; max-width: 42ch; color: var(--portal-text-muted); font-size: 1.0625rem; line-height: 1.65; }
+.campus-landing-actions { margin-top: 1.5rem; }
+.campus-landing-preview {
+  border: 1px solid var(--portal-border);
+  border-radius: .75rem;
+  background: var(--portal-surface-raised);
+  box-shadow: var(--portal-card-shadow);
+}
+.campus-landing-preview figcaption { display: flex; align-items: center; gap: .5rem; padding: 1rem; border-bottom: 1px solid var(--portal-border); font-size: .875rem; font-weight: 600; }
+.campus-landing-preview ol { padding: .625rem 1rem; }
+.campus-landing-preview li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-block: .625rem; font-size: .8125rem; }
+.campus-landing-preview li + li { border-top: 1px solid var(--portal-divider); }
+.campus-landing-preview li strong { flex: 1 1 9rem; font-weight: 600; }
+.campus-landing-preview > p { padding: .875rem 1rem; border-top: 1px solid var(--portal-divider); color: var(--portal-text-muted); font-size: .875rem; }
+.campus-landing-features { padding-block: 2.75rem; }
+.campus-landing-features h2 { margin-bottom: 1rem; font-size: 1.375rem; font-weight: 600; letter-spacing: -.03em; }
+.campus-landing-features > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .875rem; }
+.campus-landing-features h3 { margin-block: .625rem .25rem; }
+
+@media (max-width: 48rem) {
+  .campus-landing-hero { grid-template-columns: 1fr; min-height: 0; padding-block: 2rem; }
+}
+
+@media (max-width: 26rem) {
+  .campus-landing-nav > a:first-child { display: none; }
 }

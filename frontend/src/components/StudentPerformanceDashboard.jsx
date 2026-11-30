@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api/client';
+import StudyActivity from './catalog/StudyActivity';
 import {
   ResponsiveContainer,
   BarChart,
@@ -144,11 +145,13 @@ export default function StudentPerformanceDashboard() {
             </div>
           </div>
           <span className="text-2xl font-black text-amber-500 mt-2 block">
-            {summary.studyStreakDays} Days
+            {data.activityThrough ? `${summary.studyStreakDays} Days` : '—'}
           </span>
           <span className="text-[11px] text-slate-500">Continuous daily learning</span>
         </div>
       </div>
+
+      <StudyActivity activityDays={data.activityDays} activityThrough={data.activityThrough} />
 
       {/* Recharts Visualizations Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -166,12 +169,12 @@ export default function StudentPerformanceDashboard() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={charts?.performanceChart || []} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
-                <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
-                <Tooltip />
+                <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
+                <Tooltip contentStyle={{ background: 'var(--portal-surface-raised)', borderColor: 'var(--portal-border)', borderRadius: 8 }} itemStyle={{ color: 'var(--portal-text-primary)' }} />
                 <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
-                <Bar dataKey="score" fill="#6366f1" name="Score %" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="progress" fill="#10b981" name="Syllabus Progress %" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="score" fill="var(--portal-accent)" name="Score %" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="progress" fill="var(--portal-chart-secondary)" name="Syllabus Progress %" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -190,12 +193,12 @@ export default function StudentPerformanceDashboard() {
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={charts?.collegeMarksChart || []} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
-                <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
-                <Tooltip />
+                <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: 'var(--portal-text-muted)' }} />
+                <Tooltip contentStyle={{ background: 'var(--portal-surface-raised)', borderColor: 'var(--portal-border)', borderRadius: 8 }} itemStyle={{ color: 'var(--portal-text-primary)' }} />
                 <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
-                <Area type="monotone" dataKey="marks" stroke="#3b82f6" fill="#93c5fd" fillOpacity={0.4} name="Marks %" />
-                <Area type="monotone" dataKey="attendance" stroke="#10b981" fill="#a7f3d0" fillOpacity={0.4} name="Attendance %" />
+                <Area type="monotone" dataKey="marks" stroke="var(--portal-accent)" fill="var(--portal-accent)" fillOpacity={0.4} name="Marks %" />
+                <Area type="monotone" dataKey="attendance" stroke="var(--portal-chart-secondary)" fill="var(--portal-chart-secondary)" fillOpacity={0.4} name="Attendance %" />
               </AreaChart>
             </ResponsiveContainer>
           </div>

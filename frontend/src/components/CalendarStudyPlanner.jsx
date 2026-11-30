@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api/client';
+import StudySuggestions from './catalog/StudySuggestions';
 import { 
   Calendar as CalendarIcon, 
   Plus, 
@@ -13,14 +14,14 @@ import {
   Tag
 } from 'lucide-react';
 
-export default function CalendarStudyPlanner() {
+export default function CalendarStudyPlanner({ enrolledCourses = [] }) {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showEventModal, setShowEventModal] = useState(false);
   const [statusMessage, setStatusMessage] = useState(null);
 
   // Month navigation
-  const [currentDate, setCurrentDate] = useState(new Date(2026, 10, 1)); // November 2026
+  const [currentDate, setCurrentDate] = useState(() => new Date());
 
   const [newEvent, setNewEvent] = useState({
     title: '',
@@ -73,10 +74,25 @@ export default function CalendarStudyPlanner() {
         end_time: '12:00',
         description: '',
       });
-      fetchEvents();
+      const [year, month, day] = newEvent.event_date.split('-').map(Number);
+      if (currentDate.getMonth() === month - 1 && currentDate.getFullYear() === year) fetchEvents();
+      else setCurrentDate(new Date(year, month - 1, day));
     } catch (err) {
       alert(err.response?.data?.message || 'Failed to create event.');
     }
+  };
+
+  const scheduleBlock = (course, minutes) => {
+    const endTime = `${String(10 + Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+    setNewEvent({
+      title: `Study: ${course.course_code}`,
+      event_type: 'PERSONAL',
+      event_date: new Date().toLocaleDateString('sv-SE'),
+      start_time: '10:00',
+      end_time: endTime,
+      description: course.title,
+    });
+    setShowEventModal(true);
   };
 
   const handleDeleteEvent = async (eventId, source) => {
@@ -154,6 +170,8 @@ export default function CalendarStudyPlanner() {
           </button>
         </div>
       </div>
+
+      <StudySuggestions courses={enrolledCourses} onSchedule={scheduleBlock} />
 
       {statusMessage && (
         <div className="p-3 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 text-xs font-semibold rounded-2xl flex justify-between">

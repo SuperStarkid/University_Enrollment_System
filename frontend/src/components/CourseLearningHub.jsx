@@ -17,12 +17,15 @@ import {
   Download
 } from 'lucide-react';
 
-export default function CourseLearningHub({ isOpen, onClose, courseId, onCourseUpdated }) {
+export default function CourseLearningHub({ isOpen, courseId, ...props }) {
   if (!isOpen || !courseId) return null;
+  return <OpenCourseHub key={courseId} courseId={courseId} {...props} />;
+}
 
+function OpenCourseHub({ onClose, courseId, onCourseUpdated, initialTab = 'lessons' }) {
   const [courseData, setCourseData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('lessons'); // 'lessons' | 'resources' | 'assessments' | 'syllabus'
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [selectedLesson, setSelectedLesson] = useState(null);
   
   // MCQ Assessment taking state
@@ -144,9 +147,10 @@ export default function CourseLearningHub({ isOpen, onClose, courseId, onCourseU
   if (loading || !courseData) {
     return (
       <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div className="bg-white dark:bg-slate-900 p-8 rounded-2xl text-center space-y-3">
-          <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Loading Course Learning Hub...</p>
+        <div className="campus-panel text-center space-y-3" role="dialog" aria-label="Course details">
+          <p role={loading ? 'status' : 'alert'}>{loading ? 'Loading course details…' : 'Course details could not be loaded.'}</p>
+          {!loading && <button type="button" className="campus-primary-button mr-2" onClick={loadCourseDetails}>Retry</button>}
+          <button type="button" className="campus-secondary-button" onClick={onClose}>Close</button>
         </div>
       </div>
     );
@@ -155,17 +159,17 @@ export default function CourseLearningHub({ isOpen, onClose, courseId, onCourseU
   const { course, modules = [], resources = [], assessments = [], enrollment, certificate } = courseData;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div role="dialog" aria-modal="true" aria-label="Course learning hub" className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
       <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-5xl w-full h-[90vh] shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
         
         {/* Top Header */}
-        <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
+        <div className="campus-hub-header px-6 py-4 flex items-center justify-between border-b">
           <div className="flex items-center space-x-3">
-            <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+            <span className="portal-course-code">
               {course.course_code}
             </span>
             <div>
-              <h2 className="text-base font-bold text-white line-clamp-1">{course.title}</h2>
+              <h2 className="text-base font-semibold line-clamp-1">{course.title}</h2>
               <p className="text-xs text-slate-400">
                 Instructor: {course.educator_name} ({course.educator_designation || 'Faculty'}) • {course.domain_name}
               </p>
@@ -183,6 +187,7 @@ export default function CourseLearningHub({ isOpen, onClose, courseId, onCourseU
             )}
             <button
               onClick={onClose}
+              aria-label="Close course details"
               className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
             >
               <X className="w-5 h-5" />
