@@ -75,14 +75,14 @@ export default function LoginPage({ initialRegisterMode = false }) {
           <a href="/" className="campus-auth-brand"><img src="/campus-mark.svg" width="34" height="34" alt="" /> Campus.</a>
           <ThemeToggle className="campus-auth-theme" />
         </header>
-        <div className="campus-auth-form-content">
+        <div id="campus-main" tabIndex={-1} className="campus-auth-form-content">
           <a href="/" className="campus-auth-back"><ArrowLeft size={15} aria-hidden="true" /> Back to Campus</a>
           <MotionSegments label="Account access" layoutId="authMode" value={mode} options={modes} disabled={loading}
             onChange={(value) => { setMode(value); setError(null); }} />
           <form key={mode} className="campus-auth-form" onSubmit={handleSubmit}>
             <div>
               <h1>{registering ? `Create your ${role === 'STUDENT' ? 'student' : 'educator'} account` : 'Welcome back to Campus'}</h1>
-              <p>{registering ? 'Join your university workspace.' : `Sign in to your ${role === 'STUDENT' ? 'student' : 'educator'} workspace.`}</p>
+              <p>{registering ? 'Set up your account to start using Campus.' : `Sign in to your ${role === 'STUDENT' ? 'student' : 'educator'} workspace.`}</p>
             </div>
             <div>
               <MotionSegments label="Portal role" layoutId="authRole" value={role} options={roles} disabled={loading} onChange={setRole} />

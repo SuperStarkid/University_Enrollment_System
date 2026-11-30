@@ -1,25 +1,3 @@
-:root {
-  --blueprint-navy: #101b36;
-  --blueprint-indigo: #3649b5;
-  --blueprint-periwinkle: #dae3fa;
-  --blueprint-paper: #f7f8fc;
-  --blueprint-teal: #44b7a8;
-  --blueprint-workspace: #eef2f9;
-  --blueprint-on-navy: #f7f8fc;
-  --blueprint-muted-on-navy: #c6d4f1;
-  --blueprint-line-on-navy: #344b72;
-  --blueprint-grid-size: 32px;
-}
-
-.campus-ui {
-  --blueprint-feature-band: var(--blueprint-periwinkle);
-  --blueprint-preview-tint: #e4ebfb;
-  --blueprint-heading-tint: #dfe8fa;
-  --blueprint-heading-line: #b9c8e6;
-  --blueprint-auth-panel: #eef2f9;
-  --blueprint-sidebar: var(--blueprint-navy);
-}
-
 .blueprint-navy {
   --blueprint-grid-line: rgb(177 198 245 / .13);
   background-color: var(--blueprint-navy);
@@ -110,14 +88,10 @@
   background: radial-gradient(ellipse at 72% 59%, rgb(68 183 168 / .36), transparent 57%),
     radial-gradient(ellipse at 43% 46%, rgb(84 104 222 / .7), transparent 69%);
 }
-.campus-hero-region .campus-hero-widget { color: var(--portal-text-primary); --portal-surface-raised: #f7f8fc; --portal-surface: #e8eefc; }
+.campus-hero-region .campus-hero-widget { color: var(--portal-text-primary); }
 .campus-hero-region .campus-playground { box-shadow: 0 16px 40px rgb(4 12 28 / .24); }
 
-.campus-feature-region { background: var(--blueprint-feature-band); padding-block: 1rem 0; }
-.campus-feature-region .course-ticker {
-  border-top: 0;
-  border-color: color-mix(in srgb, var(--blueprint-heading-line) 80%, transparent);
-}
+.campus-feature-region { background: var(--blueprint-feature-band); padding-block: 0; }
 .campus-feature-region .campus-landing-features { padding-block: clamp(2rem, 5vw, 4.5rem); }
 .campus-feature-region .campus-landing-features h2 { margin-bottom: 1.25rem; font-size: clamp(1.45rem, 3vw, 2rem); }
 .campus-feature-region .campus-bento-card { padding: clamp(1rem, 2.5vw, 1.5rem); }

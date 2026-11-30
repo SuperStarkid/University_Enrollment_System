@@ -75,7 +75,7 @@ export default function StudentPerformanceDashboard({ studentId }) {
         <div>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center">
             <Activity className="w-5 h-5 mr-2 text-indigo-600 dark:text-indigo-400" />
-            Unified Academic Performance & Analytics
+            Performance and study activity
           </h2>
           <p className="text-xs text-slate-500">
             Real-time synchronization across platform skill courses and college semester examinations.

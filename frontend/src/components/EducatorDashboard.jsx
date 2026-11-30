@@ -253,7 +253,7 @@ export default function EducatorDashboard() {
         onSearch={() => setCommandOpen(true)} shortcutLabel={shortcutLabel} />
       <PortalSidebar label="Faculty Portal" navigation={facultyNavigation} activeTab={activeTab}
         onSelect={setActiveTab} countTab="my-courses" count={myCourses.length} />
-      <main className="portal-workspace campus-educator flex-1 space-y-6">
+      <main id="campus-main" tabIndex={-1} className="portal-workspace campus-educator flex-1 space-y-6">
         <header className="portal-module-heading blueprint-page-heading">
           <h1>{facultyNavigation.find(({ id }) => id === activeTab)?.label}</h1>
           <p>{user.fullName} · <span className="campus-number">{user.profile?.employeeId}</span> · {user.profile?.department}</p>

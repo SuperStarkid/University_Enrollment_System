@@ -138,7 +138,7 @@ export default function CalendarStudyPlanner({ enrolledCourses = [], draftCourse
             <CalendarIcon className="w-4 h-4" /> Academic Study Planner
           </div>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            Monthly Examination & Milestone Calendar
+            Study calendar
           </h2>
           <p className="text-xs text-slate-500">
             Automatically tracks exam dates from college subjects, enrolled course test schedules, and personal study sessions.

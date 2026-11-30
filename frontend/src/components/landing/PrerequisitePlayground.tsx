@@ -1,111 +1,103 @@
-import { useId, useState } from 'react';
-import { motion, MotionConfig } from 'framer-motion';
-import { Check, GitBranch, Lock, Plus } from 'lucide-react';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Check, GitBranch, Lock, Plus, RotateCcw } from 'lucide-react';
+import { campusTransition, CreditBar } from '../ui/motion';
+import { previewPaths, type PublishedCourse } from './publicCatalog';
 
-const spring = { type: 'spring', stiffness: 260, damping: 20 } as const;
-const pairs = [
-  [{ code: 'CS101', title: 'Programming Fundamentals' }, { code: 'CS201', title: 'Data Structures' }],
-  [{ code: 'WEB101', title: 'Web Development' }, { code: 'AI301', title: 'Applied AI' }],
-];
-const creditsPerCourse = 3;
-const creditLimit = pairs.length * 2 * creditsPerCourse;
-
-type Course = (typeof pairs)[number][number];
+type Props = { reduced: boolean; courses: PublishedCourse[]; status: 'loading' | 'ready' | 'error'; retry: () => void };
 
 function Connector({ unlocked }: { unlocked: boolean }) {
-  const gradient = useId();
-  const path = 'M1 16 H13 Q17 16 19 20 Q21 24 25 24 H39';
+  const path = 'M20 0V8Q20 14 26 14H36';
 
   return (
-    <svg className="playground-connector" viewBox="0 0 40 40" aria-hidden="true">
-      <defs>
-        <linearGradient id={gradient}>
-          <stop stopColor="#6366f1" />
-          <stop offset="100%" stopColor="#10b981" />
-        </linearGradient>
-      </defs>
-      <path d={path} pathLength="100" className="playground-track" data-unlocked={unlocked} />
-      {unlocked && <path d={path} pathLength="100" className="playground-beam" stroke={`url(#${gradient})`} />}
+    <svg className="playground-connector" viewBox="0 0 40 20" aria-hidden="true">
+      <path d={path} pathLength="1" className="playground-track" data-unlocked={unlocked} />
+      {unlocked && <path d={path} pathLength="1" className="playground-beam" />}
     </svg>
   );
 }
 
-export default function PrerequisitePlayground({ reduced }: { reduced: boolean }) {
-  const [completed, setCompleted] = useState(() => new Set(['CS101']));
-  const [hint, setHint] = useState('Select an eligible course to mark it complete.');
-  const credits = completed.size * creditsPerCourse;
+function PlaygroundPath({ path, reduced }: { path: PublishedCourse[]; reduced: boolean }) {
+  const [completed, setCompleted] = useState<number[]>([]);
+  const [hint, setHint] = useState('');
+  const total = completed.length;
 
-  const toggleCourse = (course: Course, prerequisite?: Course, dependent?: Course) => {
-    if (prerequisite && !completed.has(prerequisite.code)) {
-      setHint(`Complete ${prerequisite.code} to unlock ${course.code}.`);
+  function toggleCourse(course: PublishedCourse, index: number) {
+    if (index > total) {
+      setHint(`Complete ${path[total].course_code} to continue along this path.`);
       return;
     }
-    const next = new Set(completed);
-    if (next.delete(course.code)) {
-      if (dependent) next.delete(dependent.code);
-      setHint(dependent
-        ? `${course.code} is eligible again. ${dependent.code} is now locked.`
-        : `${course.code} is eligible again.`);
-    } else {
-      next.add(course.code);
-      setHint(dependent
-        ? `${course.code} completed. ${dependent.code} is now eligible.`
-        : `${course.code} completed.`);
-    }
-    setCompleted(next);
-  };
-
-  const renderCourse = (course: Course, prerequisite?: Course, dependent?: Course) => {
-    const isComplete = completed.has(course.code);
-    const isLocked = Boolean(prerequisite && !completed.has(prerequisite.code));
-    const status = isComplete ? 'Completed' : isLocked ? 'Locked' : 'Eligible';
-    const Icon = isComplete ? Check : isLocked ? Lock : Plus;
-
-    return (
-      <motion.button type="button" className="playground-node" aria-pressed={isComplete}
-        aria-label={`${course.code}, ${course.title}: ${status}`}
-        data-status={status.toLowerCase()}
-        whileHover={reduced ? undefined : { y: -2 }}
-        whileTap={reduced ? undefined : { scale: .97 }}
-        onClick={() => toggleCourse(course, prerequisite, dependent)}>
-        <span className="portal-course-code">{course.code}</span>
-        <strong>{course.title}</strong>
-        <motion.span layout={!reduced} className="playground-status">
-          <Icon size={12} aria-hidden="true" /> {status}
-        </motion.span>
-      </motion.button>
-    );
-  };
+    const wasComplete = completed.includes(course.course_id);
+    setCompleted(wasComplete ? completed.slice(0, index) : [...completed, course.course_id]);
+    const next = path[index + 1];
+    setHint(wasComplete ? `${course.course_code} and any later courses were reset.`
+      : next ? `${course.course_code} completed. ${next.course_code} is now available in the preview.`
+        : `${course.course_code} completed. You reached the end of this path.`);
+  }
 
   return (
-    <MotionConfig transition={spring}>
-      <section className="campus-playground" aria-labelledby="campus-playground-title">
-        <header>
-          <GitBranch size={17} aria-hidden="true" />
-          <h2 id="campus-playground-title">Prerequisite playground</h2>
-          <span>Demo</span>
-        </header>
-        <div className="playground-pairs">
-          {pairs.map(([source, target]) => (
-            <div className="playground-pair" key={source.code}>
-              {renderCourse(source, undefined, target)}
-              <Connector unlocked={completed.has(source.code)} />
-              {renderCourse(target, source)}
-            </div>
-          ))}
+    <>
+      <ol className="playground-pairs">
+        {path.map((course, index) => {
+          const isComplete = completed.includes(course.course_id);
+          const isLocked = index > total;
+          const status = isComplete ? 'Completed' : isLocked ? 'Locked' : 'Available';
+          const Icon = isComplete ? Check : isLocked ? Lock : Plus;
+          return <li key={course.course_id}>
+            {index > 0 && <Connector unlocked={!isLocked} />}
+            <motion.button type="button" className="playground-node" aria-pressed={isComplete}
+              aria-label={`${course.course_code}, ${course.title}: ${status}`}
+              data-status={isComplete ? 'completed' : isLocked ? 'locked' : 'eligible'}
+              transition={campusTransition}
+              whileHover={reduced ? undefined : { y: -2 }}
+              whileTap={reduced ? undefined : { scale: .985 }}
+              onClick={() => toggleCourse(course, index)}>
+              <span className="portal-course-code">{course.course_code}</span>
+              <strong>{course.title}</strong>
+              <span className="playground-status"><Icon size={13} aria-hidden="true" /> {status}</span>
+            </motion.button>
+          </li>;
+        })}
+      </ol>
+      <footer>
+        <div className="playground-credit">
+          <span>Courses completed in this preview</span>
+          <strong className="campus-number">{total} / {path.length}</strong>
         </div>
-        <footer>
-          <div className="playground-credit">
-            <span>Completed credits</span>
-            <strong className="campus-number" aria-live="polite">{credits} / {creditLimit}</strong>
-          </div>
-          <div className="playground-progress" role="progressbar" aria-label="Completed demo credits"
-            aria-valuenow={credits} aria-valuemin={0} aria-valuemax={creditLimit}>
-            <span style={{ width: `${credits / creditLimit * 100}%` }} />
-          </div>
-          <p role="status">{hint}</p>
-        </footer>
-      </section>
-    </MotionConfig>
+        <CreditBar value={total} max={path.length} label="Completed preview courses" />
+        <p role="status">{hint || 'Select an available course to see what it unlocks.'}</p>
+        <button type="button" className="playground-reset" onClick={() => {
+          setCompleted([]);
+          setHint('Preview reset.');
+        }}><RotateCcw size={13} aria-hidden="true" /> Reset preview</button>
+      </footer>
+    </>
+  );
+}
+
+export default function PrerequisitePlayground({ reduced, courses, status, retry }: Props) {
+  const paths = previewPaths(courses);
+  const [index, setIndex] = useState(0);
+  const path = paths[index] ?? paths[0];
+
+  return (
+    <section className="campus-playground" aria-labelledby="campus-playground-title">
+      <header>
+        <GitBranch size={18} aria-hidden="true" />
+        <div><h2 id="campus-playground-title">Prerequisite playground</h2><p>Try a path from the course catalog.</p></div>
+        {status === 'ready' && path && <span>Live catalog</span>}
+      </header>
+      {status === 'loading' ? <p className="playground-message" role="status">Loading published courses…</p>
+        : status === 'error' ? <div className="playground-message" role="alert">The catalog preview is unavailable. <button type="button" onClick={retry}>Retry</button></div>
+        : !path ? <p className="playground-message">No published linear course paths to preview.</p>
+        : <>
+          {paths.length > 1 && <label className="playground-path-picker">Path to
+            <select value={paths.indexOf(path)} onChange={(event) => setIndex(Number(event.target.value))}>
+              {paths.map((option, optionIndex) => <option key={option.at(-1)?.course_id} value={optionIndex}>{option.at(-1)?.course_code}</option>)}
+            </select>
+          </label>}
+          <PlaygroundPath key={path.at(-1)?.course_id} path={path} reduced={reduced} />
+        </>}
+    </section>
   );
 }

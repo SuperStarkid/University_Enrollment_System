@@ -37,24 +37,15 @@
   border-radius: .875rem; background: rgb(15 23 42 / .76); color: #f1f5f9;
   backdrop-filter: blur(12px); box-shadow: 0 18px 52px rgb(0 0 0 / .24);
 }
-.campus-preview-demo > strong, .campus-preview-metrics > span { display: flex; align-items: center; gap: .45rem; }
+.campus-preview-demo > strong { display: flex; align-items: center; gap: .45rem; }
 .campus-preview-demo > strong { font-size: 1rem; }
 .campus-preview-path { display: flex; margin-block: 1.25rem; }
-.campus-preview-path > div { display: flex; align-items: center; flex: 1; min-width: 0; }
-.campus-preview-path > div:first-child { flex: 0 0 auto; }
-.campus-preview-path .portal-course-code { background: rgb(99 102 241 / .24); color: #e0e7ff; font-size: .75rem; padding: .625rem; }
-.campus-preview-path svg { flex: 1; width: 100%; height: 1.125rem; min-width: .75rem; }
-.campus-preview-metrics { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.campus-preview-metrics > span { padding: .5rem .625rem; font-size: .75rem; background: rgb(148 163 184 / .11); border: 1px solid rgb(148 163 184 / .22); border-radius: .5rem; }
-.campus-preview-metrics svg { color: #6ee7b7; }
 .campus-preview-demo.is-compact { background: var(--portal-surface); color: var(--portal-text-primary); border-color: var(--portal-border); box-shadow: none; }
-.campus-preview-demo.is-compact .portal-course-code { color: var(--portal-accent-text); background: var(--portal-tint); }
 
 .campus-beam-track, .campus-beam { fill: none; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 .campus-beam-track { stroke: var(--portal-border-hover); }
 .campus-beam-track[data-locked="true"] { stroke-dasharray: 4 5; }
-.campus-beam { stroke-dasharray: 32 68; filter: drop-shadow(0 0 3px rgb(99 102 241 / .6)); }
-.campus-preview-path .campus-beam { stroke: #818cf8; }
+.campus-beam { stroke: var(--portal-accent-text); }
 
 .campus-motion-segments button { position: relative; isolation: isolate; }
 .campus-motion-segments button[aria-pressed="true"] { border-color: transparent; background: transparent; box-shadow: none; }
@@ -194,13 +185,10 @@
   .campus-auth-demos { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .campus-beam { animation: campus-beam-flow 2.6s linear 2; animation-fill-mode: both; }
-  .campus-preview-metrics > span:first-child { animation: campus-float 3s ease-in-out 1; }
   .portal-course-card:not(.portal-skeleton-card) { transition: border-color .3s, box-shadow .3s, translate .22s var(--campus-ease); }
   .portal-course-card:not(.portal-skeleton-card):hover { translate: 0 -2px; }
   .study-streak-flame { animation: campus-float 1.75s ease-in-out 2; }
   .module-celebration i { background: var(--portal-accent); animation: campus-module-spark .7s ease-out both; }
-  @keyframes campus-beam-flow { to { stroke-dashoffset: -100; } }
   @keyframes campus-float { 50% { transform: translateY(-4px); } }
   @keyframes campus-module-spark { from { transform: translateY(0); opacity: .9; } to { transform: translate(calc((var(--spark-index) - 2) * 9px), -24px); opacity: 0; } }
 }

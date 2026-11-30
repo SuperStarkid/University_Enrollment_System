@@ -4,17 +4,13 @@ const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('ue_theme') || 'light';
+    try { return localStorage.getItem('ue_theme') === 'dark' ? 'dark' : 'light'; }
+    catch { return 'light'; }
   });
 
   useEffect(() => {
-    localStorage.setItem('ue_theme', theme);
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try { localStorage.setItem('ue_theme', theme); } catch {}
   }, [theme]);
 
   const toggleTheme = () => {

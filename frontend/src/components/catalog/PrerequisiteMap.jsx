@@ -1,4 +1,5 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { useInView } from 'framer-motion';
 import { courseStatus, prerequisiteTiers } from './catalogData';
 
 const tierLabel = (index) => ['Foundation', 'Core', 'Advanced'][index] ?? `Advanced · Tier ${index + 1}`;
@@ -8,7 +9,7 @@ export default function PrerequisiteMap({ courses, visibleCourses, onCourseSelec
   const visibleIds = new Set(visibleCourses.map(({ course_id }) => course_id));
   const canvas = useRef(null);
   const [edges, setEdges] = useState([]);
-  const gradientId = useId();
+  const inView = useInView(canvas, { once: true });
 
   useLayoutEffect(() => {
     const surface = canvas.current;
@@ -53,11 +54,10 @@ export default function PrerequisiteMap({ courses, visibleCourses, onCourseSelec
       <p>Select a course to view its syllabus and enrollment options. Filters highlight matches.</p>
       <div className="portal-graph-scroll" tabIndex={0} role="region" aria-label="Scrollable prerequisite graph">
         <div ref={canvas} className="portal-graph-canvas">
-          <svg aria-hidden="true" className="portal-graph-edges">
-            <defs><linearGradient id={gradientId}><stop stopColor="#6366f1" /><stop offset="100%" stopColor="#10b981" /></linearGradient></defs>
+          <svg aria-hidden="true" className="portal-graph-edges" data-reveal={inView}>
             {edges.map(({ id, path, open }) => <g key={id}>
               <path d={path} className="campus-beam-track" data-locked={!open} />
-              {open && <path d={path} pathLength="100" className="campus-beam" stroke={`url(#${gradientId})`} />}
+              {open && <path d={path} pathLength="1" className="campus-beam campus-graph-reveal" />}
             </g>)}
           </svg>
           {tiers.map((tier, index) => <section className="portal-graph-tier" key={tier[0].course_id} aria-label={tierLabel(index)}>

@@ -1,11 +1,13 @@
 import { motion, useReducedMotion } from 'framer-motion';
 
 export const campusSpring = { type: 'spring', stiffness: 260, damping: 20 };
+/** @type {import('framer-motion').Transition} */
+export const campusTransition = { duration: .32, ease: [.22, .68, .26, 1] };
 export const entrance = {
-  hidden: { opacity: 0, y: 16, filter: 'blur(6px)' },
-  visible: { opacity: 1, y: 0, filter: 'none', transition: campusSpring },
+  hidden: { opacity: 0, y: 12 },
+  visible: { opacity: 1, y: 0, transition: campusTransition },
 };
-export const sequence = { visible: { transition: { staggerChildren: .1 } } };
+export const sequence = { visible: { transition: { staggerChildren: .075 } } };
 
 export function MotionSegments({ label, layoutId, value, options, onChange, disabled }) {
   const reduced = useReducedMotion();

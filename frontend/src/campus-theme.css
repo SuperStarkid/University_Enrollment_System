@@ -1,0 +1,127 @@
+:root {
+  --blueprint-navy: #172448;
+  --blueprint-indigo: #4e5fdb;
+  --blueprint-periwinkle: #eef1fa;
+  --blueprint-paper: #ffffff;
+  --blueprint-teal: #20a88a;
+  --blueprint-workspace: #f5f7fb;
+  --blueprint-on-navy: #f3f5f8;
+  --blueprint-muted-on-navy: #c6d4f1;
+  --blueprint-line-on-navy: #344b72;
+  --blueprint-grid-size: 32px;
+}
+
+.campus-ui {
+  --blueprint-feature-band: var(--blueprint-periwinkle);
+  --blueprint-preview-tint: #f7f8fc;
+  --blueprint-heading-tint: #eef1fa;
+  --blueprint-heading-line: #dee4ef;
+  --blueprint-auth-panel: #f5f7fb;
+  --blueprint-sidebar: var(--blueprint-navy);
+}
+
+:root {
+  --campus-carbon-rgb: 9 12 18;
+  --campus-dark-card-rgb: 21 29 43;
+  --campus-dark-canvas: #090c12;
+  --campus-dark-section: #0e1420;
+  --campus-dark-card: #151d2b;
+  --campus-dark-nested: #1d2939;
+  --campus-dark-section-line: rgb(255 255 255 / .07);
+  --campus-dark-card-line: rgb(255 255 255 / .09);
+  --campus-dark-nested-line: rgb(255 255 255 / .1);
+  --campus-dark-input-line: rgb(255 255 255 / .12);
+  --campus-dark-highlight: inset 0 1px 0 rgb(255 255 255 / .06);
+  --campus-dark-ink: #f3f5f8;
+  --campus-dark-body: #a8b2c2;
+  --campus-dark-muted: #64748b;
+  --campus-dark-accent: #8793ff;
+  --campus-dark-track: rgb(255 255 255 / .08);
+  --campus-dark-active-path: #6366f1;
+  --campus-dark-locked-path: rgb(255 255 255 / .18);
+}
+
+.campus-ui {
+  --portal-font-heading: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --portal-font-ui: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --portal-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --portal-type-control: 500 .8125rem/1.2 var(--portal-font-ui);
+  --portal-surface: var(--blueprint-workspace);
+  --portal-surface-raised: var(--blueprint-paper);
+  --portal-sidebar-surface: var(--blueprint-paper);
+  --portal-field: #f7f8fc;
+  --portal-border: #dee4ef;
+  --portal-divider: #e9edf5;
+  --portal-border-hover: #abb8d0;
+  --portal-text-primary: #151c2e;
+  --portal-text-muted: #58657b;
+  --portal-accent: var(--blueprint-indigo);
+  --portal-accent-hover: #2b41a0;
+  --portal-accent-text: #2e42a0;
+  --portal-tint: #e3eafa;
+  --portal-tint-hover: #d5e0f9;
+  --portal-accent-contrast: #fff;
+  --portal-success: #12634f;
+  --campus-teal: var(--blueprint-teal);
+  --campus-amber: #d89b3c;
+  --campus-hero-emphasis: #a5e3d1;
+  --campus-closing: #e6f3ee;
+  --portal-success-tint: #ecf6f1;
+  --portal-warning: #795015;
+  --portal-warning-tint: #fbf4e6;
+  --portal-advanced: #67418a;
+  --portal-advanced-tint: #f4eef9;
+  --portal-chart-secondary: #64748b;
+  --portal-card-shadow: 0 1px 2px rgb(15 23 42 / .04);
+  --portal-card-hover-shadow: 0 5px 14px rgb(15 23 42 / .07);
+  font-family: var(--portal-font-ui);
+  background: var(--portal-surface);
+  color: var(--portal-text-primary);
+}
+
+.dark .campus-ui {
+  --blueprint-on-navy: var(--campus-dark-ink);
+  --blueprint-muted-on-navy: var(--campus-dark-body);
+  --blueprint-line-on-navy: var(--campus-dark-section-line);
+  --blueprint-feature-band: var(--campus-dark-section);
+  --blueprint-preview-tint: var(--campus-dark-section);
+  --blueprint-heading-tint: var(--campus-dark-card);
+  --blueprint-heading-line: var(--campus-dark-card-line);
+  --blueprint-auth-panel: var(--campus-dark-canvas);
+  --blueprint-sidebar: var(--campus-dark-section);
+  --portal-surface: var(--campus-dark-canvas);
+  --portal-surface-raised: var(--campus-dark-card);
+  --portal-sidebar-surface: var(--campus-dark-section);
+  --portal-field: var(--campus-dark-nested);
+  --portal-border: var(--campus-dark-card-line);
+  --portal-border-hover: var(--campus-dark-input-line);
+  --portal-divider: var(--campus-dark-section-line);
+  --portal-text-primary: var(--campus-dark-ink);
+  --portal-text-muted: var(--campus-dark-body);
+  --portal-accent: #4e5fdb;
+  --portal-accent-hover: #4338ca;
+  --portal-accent-text: var(--campus-dark-accent);
+  --portal-tint: rgb(99 102 241 / .15);
+  --portal-tint-hover: rgb(99 102 241 / .24);
+  --portal-success: #78dfc7;
+  --campus-teal: #42c7a7;
+  --campus-amber: #e6b65b;
+  --campus-closing: var(--campus-dark-section);
+  --portal-success-tint: rgb(16 185 129 / .15);
+  --portal-warning: #e6b65b;
+  --portal-warning-tint: rgb(245 158 11 / .15);
+  --portal-advanced: #c4b5fd;
+  --portal-advanced-tint: rgb(139 92 246 / .15);
+  --portal-chart-secondary: #6ee7b7;
+  --portal-danger: #fda4af;
+  --portal-danger-tint: rgb(244 63 94 / .15);
+  --portal-card-shadow: var(--campus-dark-highlight);
+  --portal-card-hover-shadow: var(--campus-dark-highlight), 0 8px 25px rgb(var(--campus-carbon-rgb) / .58);
+  color-scheme: dark;
+}
+
+.campus-ui :is(h1, h2, h3, h4, .campus-auth-brand, .portal-sidebar-brand) {
+  font-family: var(--portal-font-heading);
+}
+.campus-ui :is(h1, h2, h3, h4) { font-weight: 650; }
+.campus-ui :is(.campus-number, .portal-roll-number, .portal-course-code) { font-variant-numeric: tabular-nums; }

@@ -261,7 +261,7 @@ export default function StudentDashboard() {
         onSelect={setActiveTab} countTab="my-courses" count={enrolledCourses.length}
         footer={<SemesterLoad {...load} compact />} />
 
-      <main className="portal-workspace flex-1">
+      <main id="campus-main" tabIndex={-1} className="portal-workspace flex-1">
         {/* TAB 1: COURSE CATALOG */}
         {activeTab === 'catalog' && (
           <section className="campus-panel-enter portal-catalog" aria-labelledby="catalog-heading">
@@ -269,7 +269,7 @@ export default function StudentDashboard() {
               <div className="portal-catalog-overview blueprint-page-heading">
                 <div>
                   <h1 id="catalog-heading">Course catalog</h1>
-                  <p>Explore courses and see which prerequisites you need before enrolling.</p>
+                  <p>Find courses you can take now and see which prerequisites you still need.</p>
                 </div>
               </div>
               <SemesterMetrics unlockedCount={loading ? null : unlockedCount} courses={courses} onCourse={openCourseDrawer} {...load} />
@@ -456,7 +456,7 @@ export default function StudentDashboard() {
                   My Enrolled Courses & Learning Hub
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Access lessons, study materials, take assessments, and download course completion certificates.
+                  Resume lessons, find study materials, and track assessments and certificates.
                 </p>
               </div>
               <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950 px-3 py-1.5 rounded-xl">

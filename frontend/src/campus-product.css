@@ -1,0 +1,71 @@
+/* Shared product treatments that sit above the blueprint backgrounds. */
+.campus-landing .campus-closing-region,
+.dark .campus-landing .campus-closing-region {
+  background: var(--campus-closing);
+  color: var(--portal-text-primary);
+  border-color: var(--portal-border);
+}
+.campus-landing .campus-closing-content p { color: var(--portal-text-muted); }
+.campus-landing .campus-closing-region .blueprint-pathways { opacity: .12; }
+.campus-landing .campus-closing-region .campus-primary-button,
+.dark .campus-landing .campus-closing-region .campus-primary-button {
+  background: var(--portal-accent);
+  color: var(--portal-accent-contrast);
+  border-color: var(--portal-accent);
+}
+.campus-landing .campus-closing-region .campus-primary-button:hover,
+.dark .campus-landing .campus-closing-region .campus-primary-button:hover { background: var(--portal-accent-hover); }
+
+.product-preview-steps { display: grid; gap: .5rem; margin-block: 1rem 0; }
+.product-preview-steps li {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .55rem .65rem;
+  border: 1px solid var(--portal-border);
+  border-radius: .45rem;
+  color: var(--portal-text-primary);
+  background: var(--portal-field);
+  font-size: .85rem;
+}
+.product-preview-steps li > svg { color: var(--portal-accent-text); }
+.campus-auth-preview .campus-preview-demo {
+  background: var(--portal-surface-raised);
+  color: var(--portal-text-primary);
+  border-color: var(--portal-border);
+  box-shadow: var(--portal-card-shadow);
+}
+
+.campus-ui .portal-graph-node { transition: border-color .2s, background-color .2s; }
+.campus-ui .portal-graph-node small { color: var(--portal-text-muted); }
+.campus-ui .portal-graph-node:active { background: var(--portal-tint); }
+
+@keyframes campus-path-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .portal-graph-edges[data-reveal="true"] .campus-graph-reveal { stroke-dasharray: 1; animation: campus-path-draw .4s var(--campus-ease) both; }
+  .campus-primary-button, .campus-secondary-button, .portal-course-actions button { transition-duration: .2s; }
+}
+
+.campus-skip-link {
+  position: fixed;
+  top: .5rem;
+  left: .75rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  border: 2px solid var(--blueprint-indigo);
+  border-radius: .45rem;
+  padding: .45rem .7rem;
+  background: var(--blueprint-paper);
+  color: var(--blueprint-navy);
+  font-weight: 600;
+}
+.campus-skip-link:focus { transform: none; }
+html.dark .campus-skip-link {
+  background: var(--campus-dark-card);
+  color: var(--campus-dark-ink);
+  border-color: var(--campus-dark-accent);
+}
+
+.campus-ui .blueprint-page-heading :is(h1, h2) { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.25; }
+.campus-ui .blueprint-page-heading p { line-height: 1.6; }
+.campus-ui .portal-course-description { line-height: 1.55; }

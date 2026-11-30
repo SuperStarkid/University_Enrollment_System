@@ -182,7 +182,7 @@ export default function CollegeAcademicTracker({ plan, onPlanChange, onSubjectsC
             <Building2 className="w-4 h-4" /> Personal College Academic Records
           </div>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            College Curriculum, Syllabus & Attendance Tracker
+            College tracker
           </h2>
           <p className="text-xs text-slate-500 max-w-xl">
             Track your semester university subjects, internal assessment marks (Mid-Terms, AATs, Assignments), syllabus unit completion, and minimum 75% attendance compliance.

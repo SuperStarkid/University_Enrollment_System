@@ -1,11 +1,13 @@
 import React, { lazy, Suspense } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
+import './campus-theme.css';
 import './student-portal.css';
 import './campus-ui.css';
 import './campus-continuity.css';
 import './campus-blueprint.css';
 import './campus-dark.css';
+import './campus-product.css';
 
 const EnrollmentLanding = lazy(() => import('./components/EnrollmentLanding'));
 const LoginPage = lazy(() => import('./components/LoginPage'));
@@ -44,7 +46,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <Suspense fallback={<CampusLoading />}><MainContent /></Suspense>
+        <Suspense fallback={<CampusLoading />}><a className="campus-skip-link" href="#campus-main">Skip to content</a><MainContent /></Suspense>
       </AuthProvider>
     </ThemeProvider>
   );

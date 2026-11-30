@@ -1,36 +1,3 @@
-.campus-ui {
-  --portal-font-ui: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --portal-font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --portal-type-control: 500 .8125rem/1.2 var(--portal-font-ui);
-  --portal-surface: var(--blueprint-workspace);
-  --portal-surface-raised: var(--blueprint-paper);
-  --portal-sidebar-surface: var(--blueprint-paper);
-  --portal-field: #e5ecf8;
-  --portal-border: #cdd9ee;
-  --portal-divider: #e0e7f5;
-  --portal-border-hover: #adbfdc;
-  --portal-text-primary: var(--blueprint-navy);
-  --portal-text-muted: #435573;
-  --portal-accent: var(--blueprint-indigo);
-  --portal-accent-hover: #2b41a0;
-  --portal-accent-text: #2e42a0;
-  --portal-tint: #e3eafa;
-  --portal-tint-hover: #d5e0f9;
-  --portal-accent-contrast: #fff;
-  --portal-success: #17634f;
-  --portal-success-tint: #ecf6f1;
-  --portal-warning: #795015;
-  --portal-warning-tint: #fbf4e6;
-  --portal-advanced: #67418a;
-  --portal-advanced-tint: #f4eef9;
-  --portal-chart-secondary: #64748b;
-  --portal-card-shadow: 0 1px 2px rgb(15 23 42 / .04);
-  --portal-card-hover-shadow: 0 5px 14px rgb(15 23 42 / .07);
-  font-family: var(--portal-font-ui);
-  background: var(--portal-surface);
-  color: var(--portal-text-primary);
-}
-
 .campus-ui .campus-surface-card {
   background-color: var(--portal-surface-raised);
 }
