@@ -126,8 +126,8 @@
 
 .portal-catalog-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  min-height: 220px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .7fr);
+  min-height: 192px;
   overflow: hidden;
   border: 1px solid var(--portal-border);
   border-radius: 16px;
@@ -136,13 +136,13 @@
 
 .portal-catalog-intro {
   align-self: center;
-  padding: clamp(1.4rem, 4vw, 3.5rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
 }
 
 .portal-catalog-heading h1 {
   font-family: var(--portal-font-display);
   color: var(--portal-accent-text);
-  font-size: clamp(2.6rem, 6vw, 5.25rem);
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
   font-style: italic;
   font-weight: 400;
   line-height: .98;
@@ -150,17 +150,22 @@
 }
 
 .portal-catalog-heading p {
-  max-width: 30ch;
-  margin-top: 1rem;
+  max-width: 38ch;
+  margin-top: .75rem;
   color: var(--portal-text-muted);
   font-size: .9rem;
   line-height: 1.6;
 }
 
+.portal-catalog-art { position: relative; }
+
 .portal-painted-cover {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 55%;
 }
 
 .portal-course-card {
@@ -182,7 +187,7 @@
 .portal-course-banner {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2.3 / 1;
   overflow: hidden;
 }
 
@@ -370,10 +375,30 @@
     grid-template-columns: 1fr;
   }
 
-  .portal-painted-cover {
-    height: 165px;
-    object-position: center 48%;
-  }
+  .portal-catalog-art { height: 120px; }
+
+  .portal-painted-cover { object-position: center 52%; }
+}
+
+.campus-ui .portal-catalog-count {
+  color: var(--portal-text-muted);
+  font: var(--portal-type-control);
+  margin-block-start: .875rem;
+}
+
+.campus-ui .portal-catalog-count + * {
+  margin-block-start: .625rem;
+}
+
+.portal-course-content {
+  display: grid;
+  gap: .65rem;
+}
+
+.portal-course-actions button { min-height: 40px; }
+
+@media (min-width: 768px) {
+  .portal-course-title { min-height: 2.8em; }
 }
 
 .portal-catalog-grid {

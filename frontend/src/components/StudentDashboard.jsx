@@ -307,7 +307,9 @@ export default function StudentDashboard() {
                   <h1 id="catalog-heading">Course catalog</h1>
                   <p>Explore courses and see which prerequisites you need before enrolling.</p>
                 </div>
-                <img src={paintedCover} alt="" width="800" height="500" className="portal-painted-cover" />
+                <div className="portal-catalog-art">
+                  <img src={paintedCover} alt="" width="800" height="500" className="portal-painted-cover" />
+                </div>
               </div>
               
               {/* Search & Filter Bar */}
@@ -366,10 +368,12 @@ export default function StudentDashboard() {
                 </div>
               </div>
 
+              <p className="portal-catalog-count" role="status">
+                {loading ? 'Loading courses…' : `${courses.length} ${courses.length === 1 ? 'course' : 'courses'}`}
+              </p>
               {/* Course Cards Grid */}
               {loading ? (
-                <div role="status">
-                  <span className="sr-only">Loading catalog courses...</span>
+                <div>
                   <div className="portal-catalog-grid" aria-hidden="true">
                     {Array.from({ length: 6 }, (_, index) => (
                       <div key={index} className="portal-course-card portal-skeleton-card">
@@ -387,6 +391,7 @@ export default function StudentDashboard() {
                 <div className="portal-catalog-grid">
                   {courses.map((c) => {
                     const isEnrolled = !!c.my_enrollment_status;
+                    const isRecommended = Number(c.is_interest_match) === 1;
                     return (
                       <article
                         key={c.course_id}
@@ -400,7 +405,7 @@ export default function StudentDashboard() {
                               <span className="portal-difficulty" data-level={c.difficulty_level}>
                                 {c.difficulty_level}
                               </span>
-                              {c.is_interest_match && (
+                              {isRecommended && (
                                 <span className="portal-course-recommended">
                                   <Sparkles size={11} aria-hidden="true" /> Recommended
                                 </span>
@@ -408,7 +413,7 @@ export default function StudentDashboard() {
                             </div>
                           </div>
 
-                          <div className="p-5 space-y-3">
+                          <div className="portal-course-content p-4 sm:p-5">
                             <h2 className="portal-course-title">
                               {c.title}
                             </h2>
@@ -448,7 +453,7 @@ export default function StudentDashboard() {
                         </div>
 
                         {/* Card Actions */}
-                        <div className="p-5 pt-0 flex items-center space-x-2">
+                        <div className="portal-course-actions px-4 pb-4 sm:px-5 sm:pb-5 flex items-center gap-2">
                           <button
                             onClick={() => handleVerifyPrerequisites(c.course_id)}
                             className="flex-1 py-2 px-3 text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 rounded-xl transition-colors flex items-center justify-center"
