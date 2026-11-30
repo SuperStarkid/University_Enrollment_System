@@ -64,7 +64,7 @@ export default function StudentProfile() {
           <div>
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">{user.fullName}</h2>
             <p className="text-xs text-slate-500">
-              Roll No: <span className="font-semibold text-slate-700 dark:text-slate-300">{user.profile?.rollNumber}</span> • {user.email}
+              Roll No: <span className="portal-roll-number font-semibold text-slate-700 dark:text-slate-300">{user.profile?.rollNumber}</span> • {user.email}
             </p>
             <div className="flex items-center space-x-2 mt-1">
               <span className="text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded">

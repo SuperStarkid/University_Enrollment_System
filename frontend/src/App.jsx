@@ -33,12 +33,14 @@ function MainContent() {
     return <LoginPage initialRegisterMode={new URLSearchParams(window.location.search).get('mode') === 'register'} />;
   }
 
+  const isStudent = user.role === 'STUDENT';
+
   return (
-    <div className="campus-ui min-h-screen flex flex-col">
+    <div className={`campus-ui min-h-screen flex flex-col${isStudent ? ' student-shell' : ''}`}>
       <Navbar />
 
       <main className="flex-1 pb-12">
-        {user.role === 'STUDENT' ? (
+        {isStudent ? (
           <StudentDashboard />
         ) : (
           <EducatorDashboard />

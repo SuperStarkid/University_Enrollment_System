@@ -9,11 +9,11 @@ export default function Navbar() {
 
   return (
     <header className="portal-header bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 shadow-sm transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="portal-header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center gap-2 h-16">
           
           {/* Logo & Project Title */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="portal-header-brand flex items-center gap-2 sm:gap-3">
             <img src="/campus-mark.svg" width="40" height="40" alt="" className="shrink-0" />
             <div>
               <div className="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">
@@ -31,7 +31,9 @@ export default function Navbar() {
               <div className="hidden md:flex flex-col text-right">
                 <span className="text-xs font-bold text-slate-900 dark:text-white">{user.fullName}</span>
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                  {user.role === 'STUDENT' ? `Roll: ${user.profile?.rollNumber || 'Student'}` : `Emp ID: ${user.profile?.employeeId || 'Faculty'}`}
+                  {user.role === 'STUDENT' ? (
+                    <>Roll: <span className="portal-roll-number">{user.profile?.rollNumber || 'Student'}</span></>
+                  ) : `Emp ID: ${user.profile?.employeeId || 'Faculty'}`}
                 </span>
               </div>
 
