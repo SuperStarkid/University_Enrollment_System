@@ -5,6 +5,7 @@ import ThemeToggle from './ThemeToggle';
 import CourseTicker from './landing/CourseTicker';
 import { ActivityGraphic, CatalogGraphic, CreditGraphic, MapGraphic } from './landing/FeatureGraphics';
 import PrerequisitePlayground from './landing/PrerequisitePlayground';
+import { entrance, sequence, campusSpring } from './ui/motion';
 import '../landing-motion.css';
 
 const features = [
@@ -14,14 +15,10 @@ const features = [
   { icon: GraduationCap, title: 'Degree audit', detail: 'Track completed and remaining credits across core requirements and electives.', Graphic: CreditGraphic },
 ];
 
-const entrance: Variants = {
-  hidden: { opacity: 0, y: 16, filter: 'blur(6px)' },
-  visible: (delay = 0) => ({
-    opacity: 1, y: 0, filter: 'blur(0px)',
-    transition: { type: 'spring', stiffness: 260, damping: 20, delay },
-  }),
+const widgetEntrance: Variants = {
+  ...entrance,
+  visible: { ...entrance.visible, transition: { ...campusSpring, delay: .4 } },
 };
-const sequence: Variants = { visible: { transition: { staggerChildren: .1 } } };
 
 export default function EnrollmentLanding() {
   const reduced = useReducedMotion() === true;
@@ -50,7 +47,7 @@ export default function EnrollmentLanding() {
               <a href="/login" className="campus-secondary-button">Sign in</a>
             </motion.div>
           </motion.div>
-          <motion.div className="campus-hero-widget" variants={entrance} custom={reduced ? 0 : .4}
+          <motion.div className="campus-hero-widget" variants={widgetEntrance}
             initial={reduced ? false : 'hidden'} animate="visible">
             <span className="campus-hero-spotlight" aria-hidden="true" />
             <PrerequisitePlayground reduced={reduced} />

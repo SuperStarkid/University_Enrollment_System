@@ -1,3 +1,6 @@
+import { motion, useReducedMotion } from 'framer-motion';
+import { entrance } from './ui/motion';
+import CourseCommand, { useCourseCommand } from './catalog/CourseCommand';
 import Navbar from './Navbar';
 import PortalSidebar from './PortalSidebar';
 import React, { useState, useEffect } from 'react';
@@ -47,6 +50,10 @@ const facultyNavigation = [
 
 export default function EducatorDashboard() {
   const { user } = useAuth();
+  const reduced = useReducedMotion();
+  const [commandOpen, setCommandOpen] = useCourseCommand();
+  const shortcutLabel = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
+
   const [activeTab, setActiveTab] = useState('dashboard'); // 'dashboard' | 'my-courses' | 'create-course' | 'analytics' | 'attendance' | 'query-lab'
 
   // Dashboard Stats State
@@ -242,10 +249,11 @@ export default function EducatorDashboard() {
 
   return (
     <div className="campus-ui student-shell min-h-screen flex flex-col">
-      <Navbar portalLabel="Faculty Portal" contextLabel={facultyNavigation.find(({ id }) => id === activeTab)?.label} />
+      <Navbar portalLabel="Faculty Portal" contextLabel={facultyNavigation.find(({ id }) => id === activeTab)?.label}
+        onSearch={() => setCommandOpen(true)} shortcutLabel={shortcutLabel} />
       <PortalSidebar label="Faculty Portal" navigation={facultyNavigation} activeTab={activeTab}
         onSelect={setActiveTab} countTab="my-courses" count={myCourses.length} />
-      <main className="portal-workspace campus-educator flex-1 space-y-6">
+      <motion.main className="portal-workspace campus-educator flex-1 space-y-6" variants={entrance} initial={reduced ? false : 'hidden'} animate="visible">
         <header className="portal-module-heading">
           <h1>{facultyNavigation.find(({ id }) => id === activeTab)?.label}</h1>
           <p>{user.fullName} · <span className="campus-number">{user.profile?.employeeId}</span> · {user.profile?.department}</p>
@@ -362,7 +370,9 @@ export default function EducatorDashboard() {
             {myCourses.map((c) => (
               <div
                 key={c.course_id}
-                className="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3"
+                id={`faculty-course-${c.course_id}`}
+                tabIndex={-1}
+                className="campus-faculty-course bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3"
               >
                 <div className="flex justify-between items-start">
                   <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
@@ -902,7 +912,18 @@ export default function EducatorDashboard() {
         </div>
       )}
 
-      </main>
+      </motion.main>
+      {commandOpen && <CourseCommand courses={myCourses} title="Search your courses" onClose={() => setCommandOpen(false)}
+        onCourse={(code) => {
+          const match = myCourses.find((course) => course.course_code === code);
+          setCommandOpen(false);
+          setActiveTab('my-courses');
+          requestAnimationFrame(() => {
+            const card = document.getElementById(`faculty-course-${match?.course_id}`);
+            card?.focus({ preventScroll: true });
+            card?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'instant' : 'smooth' });
+          });
+        }} />}
       <footer className="portal-workspace-footer">University Course Enrollment &amp; Prerequisite Engine</footer>
     </div>
   );

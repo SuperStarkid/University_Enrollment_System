@@ -1,33 +1,31 @@
 import React, { lazy, Suspense } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
-import LoginPage from './components/LoginPage';
-import StudentDashboard from './components/StudentDashboard';
 import './student-portal.css';
 import './campus-ui.css';
-import EducatorDashboard from './components/EducatorDashboard';
+import './campus-continuity.css';
 
 const EnrollmentLanding = lazy(() => import('./components/EnrollmentLanding'));
+const LoginPage = lazy(() => import('./components/LoginPage'));
+const StudentDashboard = lazy(() => import('./components/StudentDashboard'));
+const EducatorDashboard = lazy(() => import('./components/EducatorDashboard'));
+
+function CampusLoading() {
+  return (
+    <div className="campus-ui campus-loading min-h-screen flex items-center justify-center">
+      <p className="text-sm text-slate-500" role="status">Loading Campus…</p>
+    </div>
+  );
+}
 
 function MainContent() {
   const { user, loading } = useAuth();
 
-  if (loading) {
-    return (
-      <div className="campus-ui campus-loading min-h-screen flex items-center justify-center">
-        <div className="text-center space-y-3">
-          <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-            Connecting to University Enrollment & Prerequisite Engine...
-          </p>
-        </div>
-      </div>
-    );
-  }
+  if (loading) return <CampusLoading />;
 
   if (!user) {
     if (window.location.pathname === '/') {
-      return <Suspense fallback={null}><EnrollmentLanding /></Suspense>;
+      return <EnrollmentLanding />;
     }
     return <LoginPage initialRegisterMode={new URLSearchParams(window.location.search).get('mode') === 'register'} />;
   }
@@ -41,7 +39,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <MainContent />
+        <Suspense fallback={<CampusLoading />}><MainContent /></Suspense>
       </AuthProvider>
     </ThemeProvider>
   );

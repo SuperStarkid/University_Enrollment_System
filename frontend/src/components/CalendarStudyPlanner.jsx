@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api/client';
+import { localStudyDay } from './catalog/studyTime';
 import StudySuggestions from './catalog/StudySuggestions';
 import { 
   Calendar as CalendarIcon, 
@@ -14,7 +15,7 @@ import {
   Tag
 } from 'lucide-react';
 
-export default function CalendarStudyPlanner({ enrolledCourses = [] }) {
+export default function CalendarStudyPlanner({ enrolledCourses = [], draftCourses, studentId }) {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showEventModal, setShowEventModal] = useState(false);
@@ -82,12 +83,14 @@ export default function CalendarStudyPlanner({ enrolledCourses = [] }) {
     }
   };
 
-  const scheduleBlock = (course, minutes) => {
+  const scheduleBlock = (course, minutes, weekday) => {
+    const date = new Date();
+    if (weekday != null) date.setDate(date.getDate() + (weekday + 1 - date.getDay() + 7) % 7);
     const endTime = `${String(10 + Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
     setNewEvent({
       title: `Study: ${course.course_code}`,
       event_type: 'PERSONAL',
-      event_date: new Date().toLocaleDateString('sv-SE'),
+      event_date: localStudyDay(date),
       start_time: '10:00',
       end_time: endTime,
       description: course.title,
@@ -171,7 +174,7 @@ export default function CalendarStudyPlanner({ enrolledCourses = [] }) {
         </div>
       </div>
 
-      <StudySuggestions courses={enrolledCourses} onSchedule={scheduleBlock} />
+      <StudySuggestions courses={enrolledCourses} draftCourses={draftCourses} onSchedule={scheduleBlock} studentId={studentId} />
 
       {statusMessage && (
         <div className="p-3 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 text-xs font-semibold rounded-2xl flex justify-between">

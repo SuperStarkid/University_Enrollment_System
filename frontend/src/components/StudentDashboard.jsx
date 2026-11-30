@@ -1,4 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { entrance, MotionSegments, ProgressRing } from './ui/motion';
+import PrerequisitePreview from './ui/PrerequisitePreview';
+import CourseCommand, { useCourseCommand } from './catalog/CourseCommand';
+import CourseDrawer from './catalog/CourseDrawer';
+import SemesterMetrics, { SemesterLoad } from './catalog/SemesterMetrics';
 import Navbar from './Navbar';
 import PortalSidebar from './PortalSidebar';
 import LearningChecklist from './catalog/LearningChecklist';
@@ -58,6 +64,7 @@ const studentNavigation = [
 
 export default function StudentDashboard() {
   const { user } = useAuth();
+  const reduced = useReducedMotion();
   const [plan, updatePlan] = useAcademicPlan(user.id);
   const [collegeSubjects, setCollegeSubjects] = useState(null);
   const [activeTab, setActiveTab] = useState('catalog'); // 'catalog' | 'my-courses' | 'college-tracker' | 'performance' | 'calendar' | 'profile'
@@ -75,6 +82,9 @@ export default function StudentDashboard() {
   const [catalogError, setCatalogError] = useState('');
   const [enrolling, setEnrolling] = useState(null);
   const [operationMessage, setOperationMessage] = useState(null);
+  const [commandOpen, setCommandOpen] = useCourseCommand();
+  const [drawerCourseId, setDrawerCourseId] = useState(null);
+  const [draftCourses, setDraftCourses] = useState([]);
   const searchInput = useRef(null);
 
   const search = searchTerm.trim().toLowerCase();
@@ -105,6 +115,17 @@ export default function StudentDashboard() {
   // Enrolled courses count
   const [enrolledCourses, setEnrolledCourses] = useState([]);
   const [enrollmentsReady, setEnrollmentsReady] = useState(false);
+  const enrollmentHours = enrolledCourses.reduce((sum, course) =>
+    ['ENROLLED', 'IN_PROGRESS'].includes(course.status) ? sum + (Number(course.duration_hours) || 0) : sum, 0);
+  const rate = Number(plan.hoursPerCredit);
+  const load = {
+    credits: enrollmentsReady && rate > 0 ? Math.ceil(enrollmentHours / rate) : null,
+    limit: creditLimit,
+    weeklyHours: enrollmentsReady ? (enrollmentHours / 12).toFixed(1) : null,
+    trackedCredits: termCredits,
+    onPlan: () => setActiveTab('college-tracker'),
+  };
+  const drawerCourse = courses.find((course) => course.course_id === drawerCourseId);
 
   const fetchCourses = useCallback(async (signal) => {
     setLoading(true);
@@ -165,16 +186,7 @@ export default function StudentDashboard() {
     return () => controller.abort();
   }, [fetchCourses, fetchEnrolledCourses]);
 
-  useEffect(() => {
-    const focusSearch = (event) => {
-      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k' || activeTab !== 'catalog') return;
-      if (document.querySelector('dialog[open], [role="dialog"], .student-shell .fixed.inset-0')) return;
-      event.preventDefault();
-      searchInput.current?.focus();
-    };
-    window.addEventListener('keydown', focusSearch);
-    return () => window.removeEventListener('keydown', focusSearch);
-  }, [activeTab]);
+
 
   const showCourse = (courseCode) => {
     setSearchTerm(courseCode);
@@ -191,6 +203,15 @@ export default function StudentDashboard() {
     setEligibleOnly(true);
     setActiveTab('catalog');
   };
+
+  const generateSchedule = () => {
+    const candidates = courses.filter((course) => courseStatus(course) === 'eligible' && Number(course.duration_hours) > 0);
+    const firstChoices = candidates.filter((course) => Number(course.is_interest_match) === 1);
+    setDraftCourses([...firstChoices, ...candidates.filter((course) => Number(course.is_interest_match) !== 1)].slice(0, 3));
+    setActiveTab('calendar');
+  };
+
+  const refreshStudentCourses = () => Promise.all([fetchCourses(), fetchEnrolledCourses()]);
 
   const handleVerifyPrerequisites = async (courseId) => {
     try {
@@ -212,6 +233,7 @@ export default function StudentDashboard() {
       const { data } = await api.post('/enrollments/enroll', { course_id: courseId });
       if (data.success) {
         setOperationMessage({ text: data.message });
+        setDrawerCourseId(null);
         await Promise.all([fetchCourses(), fetchEnrolledCourses()]);
       }
     } catch (error) {
@@ -222,6 +244,11 @@ export default function StudentDashboard() {
     }
   };
 
+  const openCourseDrawer = (courseId) => {
+    setOperationMessage(null);
+    setDrawerCourseId(courseId);
+  };
+
   const openLearningHub = (courseId, tab = 'lessons') => {
     setHubTab(tab);
     setActiveCourseId(courseId);
@@ -230,11 +257,13 @@ export default function StudentDashboard() {
 
   return (
     <div className="campus-ui student-shell min-h-screen flex flex-col">
-      <Navbar contextLabel={currentView} term={plan.term || 'All tracked terms'} />
+      <Navbar contextLabel={currentView} term={plan.term || 'All tracked terms'}
+        onSearch={() => setCommandOpen(true)} shortcutLabel={shortcutLabel} />
       <PortalSidebar label="Student Portal" navigation={studentNavigation} activeTab={activeTab}
-        onSelect={setActiveTab} countTab="my-courses" count={enrolledCourses.length} />
+        onSelect={setActiveTab} countTab="my-courses" count={enrolledCourses.length}
+        footer={<SemesterLoad {...load} compact />} />
 
-      <main className="portal-workspace flex-1">
+      <motion.main className="portal-workspace flex-1" variants={entrance} initial={reduced ? false : 'hidden'} animate="visible">
         {/* TAB 1: COURSE CATALOG */}
         {activeTab === 'catalog' && (
           <section className="campus-panel-enter portal-catalog" aria-labelledby="catalog-heading">
@@ -244,23 +273,8 @@ export default function StudentDashboard() {
                   <h1 id="catalog-heading">Course catalog</h1>
                   <p>Explore courses and see which prerequisites you need before enrolling.</p>
                 </div>
-                <section className="portal-credit-widget" aria-label="Enrollment and credit load">
-                  <div className="portal-credit-details">
-                    <div>
-                      <span>Tracked college credits</span>
-                      <strong className="campus-number">
-                        {termCredits ?? '—'}{creditLimit > 0 && ` / ${creditLimit}`} credits
-                      </strong>
-                    </div>
-                    <button type="button" onClick={() => setActiveTab('college-tracker')}>Plan credits</button>
-                  </div>
-                  {creditLimit > 0 && termCredits != null && (
-                    <progress aria-label="Tracked credits against planned limit"
-                      value={Math.min(termCredits, creditLimit)} max={creditLimit} />
-                  )}
-                  <span role="status">{loading ? 'Checking eligibility…' : `${unlockedCount} courses unlocked`}</span>
-                </section>
               </div>
+              <SemesterMetrics unlockedCount={loading ? null : unlockedCount} courses={courses} onCourse={openCourseDrawer} {...load} />
 
               <div className="portal-filter-grid">
                 <div className="portal-filter-field portal-filter-search">
@@ -312,14 +326,11 @@ export default function StudentDashboard() {
                 </button>
               </div>
               <div className="portal-catalog-toolbar">
-                <div className="portal-view-switch" role="group" aria-label="Catalog view">
-                  <button type="button" aria-pressed={catalogView === 'grid'} onClick={() => setCatalogView('grid')}>
-                    <LayoutGrid size={15} aria-hidden="true" /> Grid View
-                  </button>
-                  <button type="button" aria-pressed={catalogView === 'map'} onClick={() => setCatalogView('map')}>
-                    <ListTree size={16} aria-hidden="true" /> Prerequisite Map
-                  </button>
-                </div>
+                <MotionSegments label="Catalog view" layoutId="catalogView" value={catalogView}
+                  onChange={setCatalogView} options={[
+                    { id: 'grid', label: 'Grid View', icon: LayoutGrid },
+                    { id: 'map', label: 'Prerequisite Graph View', icon: ListTree },
+                  ]} />
                 <button type="button" aria-pressed={recommendedOnly}
                   onClick={() => setRecommendedOnly((value) => !value)}
                   className="portal-filter-control portal-filter-toggle">
@@ -350,7 +361,7 @@ export default function StudentDashboard() {
                 ))}
               </div>
             ) : catalogView === 'map' && courses.length > 0 ? (
-              <PrerequisiteMap courses={courses} visibleCourses={visibleCourses} onCourseSelected={showCourse} />
+              <PrerequisiteMap courses={courses} visibleCourses={visibleCourses} onCourseSelected={openCourseDrawer} />
             ) : visibleCourses.length === 0 ? (
               <p className="portal-catalog-empty">No courses match your search criteria.</p>
             ) : (
@@ -424,7 +435,7 @@ export default function StudentDashboard() {
                             <Lock size={14} aria-hidden="true" /> Locked (Missing Prereqs)
                           </button>
                         )}
-                        <button type="button" onClick={() => openLearningHub(c.course_id, 'syllabus')}>View Syllabus</button>
+                        <button type="button" onClick={() => openCourseDrawer(c.course_id)}>View Syllabus</button>
                         {(status === 'locked' || status === 'unknown') && (
                           <button type="button" onClick={() => handleVerifyPrerequisites(c.course_id)}>Check Prereqs</button>
                         )}
@@ -458,15 +469,20 @@ export default function StudentDashboard() {
             {!enrollmentsReady ? (
               <div className="campus-panel" role="status">Enrollments are loading or temporarily unavailable. <button type="button" onClick={() => fetchEnrolledCourses()}>Refresh</button></div>
             ) : enrolledCourses.length === 0 ? (
-              <div className="bg-white dark:bg-slate-800 p-12 text-center rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
-                <BookOpen className="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto mb-3" />
-                <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300">You are not enrolled in any courses yet</h3>
-                <button
-                  type="button" onClick={exploreEligible}
-                  className="campus-primary-button mx-auto mt-4"
-                >
-                  Explore Eligible Courses <ArrowRight className="campus-cta-arrow" size={14} aria-hidden="true" />
-                </button>
+              <div className="campus-panel learning-empty">
+                <div>
+                  <h3>Build your learning plan</h3>
+                  <p>Start with a course you’re eligible to take. Generate a draft study schedule to see how it could fit your week.</p>
+                  <div>
+                    <button type="button" className="campus-primary-button" disabled={!unlockedCount} onClick={generateSchedule}>
+                      <Sparkles size={16} aria-hidden="true" /> Auto-Generate Recommended Schedule
+                    </button>
+                    <button type="button" onClick={exploreEligible} className="campus-secondary-button">
+                      Browse Eligible Courses <ArrowRight size={14} aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+                <PrerequisitePreview compact />
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -493,24 +509,11 @@ export default function StudentDashboard() {
                       <p className="text-xs text-slate-500 mt-1">Instructor: {enr.educator_name}</p>
                     </div>
 
-                    {/* Progress bar */}
-                    <div>
-                      <div className="flex justify-between text-xs font-medium mb-1">
-                        <span className="text-slate-500">Curriculum Progress</span>
-                        <span className="font-bold text-indigo-600">{enr.progress_percentage}%</span>
-                      </div>
-                      <div className="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
-                        <div
-                          className="bg-indigo-600 h-full rounded-full transition-all"
-                          style={{ width: `${enr.progress_percentage}%` }}
-                        />
-                      </div>
-                      <span className="text-[11px] text-slate-400 mt-1 block">
-                        {enr.completed_lessons} of {enr.total_lessons} lessons completed
-                      </span>
+                    <div className="learning-progress">
+                      <ProgressRing value={Math.round(Number(enr.progress_percentage) || 0)} label="Curriculum progress" />
+                      <span className="campus-number">{enr.completed_lessons} / {enr.total_lessons} lessons completed</span>
                     </div>
-
-                    <LearningChecklist key={enr.completed_lessons} courseId={enr.course_id} progress={enr.progress_percentage} />
+                    <LearningChecklist courseId={enr.course_id} progress={enr.progress_percentage} onComplete={refreshStudentCourses} />
                     <div className="pt-2 border-t border-slate-100 dark:border-slate-700 flex justify-between items-center">
                       {enr.certificate_code ? (
                         <span className="text-xs font-bold text-emerald-600 flex items-center">
@@ -524,7 +527,7 @@ export default function StudentDashboard() {
                         onClick={() => openLearningHub(enr.course_id)}
                         className="campus-primary-button"
                       >
-                        <PlayCircle size={16} aria-hidden="true" /> Resume Learning
+                        <PlayCircle size={16} aria-hidden="true" /> Resume Module
                         <ArrowRight className="campus-cta-arrow" size={14} aria-hidden="true" />
                       </button>
                     </div>
@@ -539,17 +542,30 @@ export default function StudentDashboard() {
         {activeTab === 'college-tracker' && <div className="campus-panel-enter"><CollegeAcademicTracker plan={plan} onPlanChange={updatePlan} onSubjectsChanged={setCollegeSubjects} /></div>}
 
         {/* TAB 4: PERFORMANCE & STREAK DASHBOARD */}
-        {activeTab === 'performance' && <div className="campus-panel-enter"><StudentPerformanceDashboard /></div>}
+        {activeTab === 'performance' && <div className="campus-panel-enter"><StudentPerformanceDashboard studentId={user.id} /></div>}
 
         {/* TAB 5: CALENDAR STUDY PLANNER */}
-        {activeTab === 'calendar' && <div className="campus-panel-enter"><CalendarStudyPlanner enrolledCourses={enrolledCourses} /></div>}
+        {activeTab === 'calendar' && <div className="campus-panel-enter"><CalendarStudyPlanner enrolledCourses={enrolledCourses} draftCourses={draftCourses} studentId={user.id} /></div>}
 
         {/* TAB 6: PROFILE & SETTINGS */}
         {activeTab === 'profile' && <div className="campus-panel-enter"><StudentProfile /></div>}
 
-      </main>
+      </motion.main>
 
       <footer className="portal-workspace-footer">University Course Enrollment & Prerequisite Engine</footer>
+
+      {commandOpen && <CourseCommand courses={courses} onClose={() => setCommandOpen(false)} onCourse={(code) => {
+        setCommandOpen(false);
+        setActiveTab('catalog');
+        showCourse(code);
+      }} />}
+      {drawerCourse && <CourseDrawer key={drawerCourse.course_id} course={drawerCourse} enrolling={enrolling}
+        error={operationMessage?.error ? operationMessage.text : null}
+        enrolled={enrolledCourses.some((course) => course.course_id === drawerCourse.course_id && course.status !== 'DROPPED')}
+        onClose={() => setDrawerCourseId(null)}
+        onEnroll={() => handleEnrollCourse(drawerCourse.course_id)}
+        onPrerequisite={(code) => { setDrawerCourseId(null); showCourse(code); }}
+        onResume={() => { setDrawerCourseId(null); openLearningHub(drawerCourse.course_id); }} />}
 
       {/* Prerequisite Verification Modal */}
       <PrerequisiteModal

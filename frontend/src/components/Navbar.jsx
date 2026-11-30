@@ -1,68 +1,34 @@
-import React from 'react';
+import { LogOut, Search } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import ThemeToggle from './ThemeToggle';
-import { LogOut } from 'lucide-react';
 
-export default function Navbar({ contextLabel, term, portalLabel = 'Student Portal' }) {
+export default function Navbar({ contextLabel, term, onSearch, shortcutLabel, portalLabel = 'Student Portal' }) {
   const { user, logout } = useAuth();
 
   return (
-    <header className="portal-header bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 shadow-sm transition-colors">
-      <div className="portal-header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center gap-2 h-16">
-          
-          {/* Logo & Project Title */}
-          <div className="portal-header-brand flex items-center gap-2 sm:gap-3">
-            <img src="/campus-mark.svg" width="40" height="40" alt="" className="shrink-0" />
-            <div>
-              <div className="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">
-                Campus.
-              </div>
-              <div className="hidden sm:block text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
-                University Course Enrollment & Prerequisite Engine
-              </div>
-            </div>
+    <header className="portal-header bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+      <div className="portal-header-inner">
+        <div className="flex items-center gap-2">
+          <div className="portal-header-brand flex items-center gap-2">
+            <img src="/campus-mark.svg" width="34" height="34" alt="" /><strong>Campus.</strong>
           </div>
-
-          {contextLabel && (
-            <div className="portal-breadcrumb" aria-label="Current view">
-              <span>{portalLabel}</span><span aria-hidden="true">/</span><strong>{contextLabel}</strong>
-            </div>
-          )}
-
-          {/* User profile & actions */}
-          {user && (
-            <div className="portal-header-actions flex items-center gap-2 sm:gap-3">
-              {term && <span className="portal-term-pill" title={term}>{term}</span>}
-              <div className="hidden md:flex flex-col text-right">
-                <span className="text-xs font-bold text-slate-900 dark:text-white">{user.fullName}</span>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                  {user.role === 'STUDENT' ? (
-                    <>Roll: <span className="portal-roll-number">{user.profile?.rollNumber || 'Student'}</span></>
-                  ) : `Emp ID: ${user.profile?.employeeId || 'Faculty'}`}
-                </span>
-              </div>
-
-              <span className={`inline-flex items-center px-1.5 sm:px-2.5 py-0.5 rounded-full text-xs font-bold ${
-                user.role === 'EDUCATOR' 
-                  ? 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300' 
-                  : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-              }`}>
-                {user.role}
-              </span>
-
-              <ThemeToggle className="campus-auth-theme" />
-
-              <button
-                onClick={logout}
-                title="Log out"
-                className="inline-flex items-center px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/60 dark:hover:text-rose-400 rounded-xl transition-colors"
-              >
-                <LogOut className="w-3.5 h-3.5 mr-1" />
-                Logout
-              </button>
-            </div>
-          )}
+          {contextLabel && <div className="portal-breadcrumb" aria-label="Current view">
+            <span>{portalLabel}</span><span aria-hidden="true">/</span><strong>{contextLabel}</strong>
+            {term && <span className="portal-term-pill" title={term}>{term}</span>}
+          </div>}
+          <div className="portal-header-actions flex items-center gap-2">
+            {onSearch && <button type="button" className="portal-command-trigger" aria-label="Search courses & prerequisites"
+              aria-keyshortcuts="Meta+K Control+K" onClick={onSearch}>
+              <Search size={16} aria-hidden="true" /><span>Search courses &amp; prereqs…</span><kbd>{shortcutLabel}</kbd>
+            </button>}
+            <span className="portal-id-pill campus-number" title={user.fullName}>
+              {user.profile?.rollNumber || user.profile?.employeeId || user.role}
+            </span>
+            <ThemeToggle className="campus-auth-theme" />
+            <button type="button" onClick={logout} className="portal-logout" aria-label="Logout" title="Log out">
+              <LogOut size={15} aria-hidden="true" /><span>Logout</span>
+            </button>
+          </div>
         </div>
       </div>
     </header>

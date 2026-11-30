@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const initialPlan = { term: '', creditLimit: '', subjects: {} };
+const initialPlan = { term: '', creditLimit: '', hoursPerCredit: 15, graduationTarget: '', subjects: {} };
 
 export default function useAcademicPlan(studentId) {
   const storageKey = `campus-academic-plan:${studentId}`;

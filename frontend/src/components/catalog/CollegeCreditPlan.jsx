@@ -1,8 +1,11 @@
+import { CreditBar } from '../ui/motion';
 import { subjectTerm } from './catalogData';
 
 const categories = [
-  ['core', 'Core requirements'],
-  ['elective', 'Electives'],
+  ['core', 'Core CS credits'],
+  ['web', 'Web/Cloud electives'],
+  ['ai', 'AI/Data science track'],
+  ['elective', 'General electives'],
   ['unassigned', 'Unclassified'],
 ];
 
@@ -15,6 +18,10 @@ export default function CollegeCreditPlan({ subjects, plan, onChange }) {
     completed: false,
     ...plan.subjects[subject.college_course_id],
   }));
+
+  const completedAcrossTerms = subjects.reduce((sum, subject) =>
+    sum + (plan.subjects[subject.college_course_id]?.completed ? Number(subject.credits) : 0), 0);
+  const target = Number(plan.graduationTarget);
 
   const updateSubject = (id, changes) => onChange({
     subjects: { ...plan.subjects, [id]: { ...plan.subjects[id], ...changes } },
@@ -39,9 +46,22 @@ export default function CollegeCreditPlan({ subjects, plan, onChange }) {
             <input className="portal-filter-control campus-number" type="number" min="1" max="999"
               placeholder="Set limit" value={plan.creditLimit} onChange={(event) => onChange({ creditLimit: event.target.value })} />
           </label>
+          <label>Hours per estimated credit
+            <input className="portal-filter-control campus-number" type="number" min="1" max="999"
+              value={plan.hoursPerCredit} onChange={(event) => onChange({ hoursPerCredit: event.target.value })} />
+          </label>
+          <label>Graduation credit target
+            <input className="portal-filter-control campus-number" type="number" min="1" max="999"
+              placeholder="Set target" value={plan.graduationTarget} onChange={(event) => onChange({ graduationTarget: event.target.value })} />
+          </label>
         </div>
       </div>
       <div className="portal-credit-breakdown">
+        <div>
+          <h4>Total graduation progress</h4>
+          {target > 0 && <CreditBar value={completedAcrossTerms} max={target} label="Graduation credit progress" />}
+          <p className="campus-number">{completedAcrossTerms}{target > 0 ? ` / ${target}` : ''} credits complete across all terms</p>
+        </div>
         {categories.map(([category, label]) => {
           const rows = subjectsWithPlan.filter((subject) => subject.category === category);
           const total = rows.reduce((sum, subject) => sum + Number(subject.credits), 0);
@@ -49,7 +69,7 @@ export default function CollegeCreditPlan({ subjects, plan, onChange }) {
           return (
             <div key={category}>
               <h4>{label}</h4>
-              <progress value={completed} max={total || 1} aria-label={`${label} completed credits`} />
+              <CreditBar value={completed} max={total || 1} label={`${label} completed credits`} />
               <p className="campus-number">{completed} completed · {total - completed} remaining</p>
             </div>
           );
