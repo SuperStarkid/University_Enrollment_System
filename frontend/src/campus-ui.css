@@ -196,13 +196,11 @@
   }
 }
 
-.portal-course-card:not(.portal-skeleton-card),
-.campus-bento-card {
+.portal-course-card:not(.portal-skeleton-card) {
   transition: border-color .3s, box-shadow .3s;
 }
 
-.portal-course-card:not(.portal-skeleton-card):is(:hover, :focus-within),
-.campus-bento-card:is(:hover, :focus-visible) {
+.portal-course-card:not(.portal-skeleton-card):is(:hover, :focus-within) {
   border-color: color-mix(in srgb, var(--portal-accent) 40%, var(--portal-border));
   box-shadow: 0 8px 24px color-mix(in srgb, var(--portal-accent) 8%, transparent);
 }

@@ -41,6 +41,7 @@ export default function LoginPage({ initialRegisterMode = false }) {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (loading) return;
     if (!registering) return signIn(email, password);
     setError(null);
     setLoading(true);
@@ -81,7 +82,7 @@ export default function LoginPage({ initialRegisterMode = false }) {
             onChange={(value) => { setMode(value); setError(null); }} />
           <form key={mode} className="campus-auth-form" onSubmit={handleSubmit}>
             <div>
-              <h1>{registering ? `Create your ${role === 'STUDENT' ? 'student' : 'educator'} account` : 'Welcome back to Campus'}</h1>
+              <h1>{registering ? `Create your ${role === 'STUDENT' ? 'student' : 'educator'} account` : 'Sign in to Campus'}</h1>
               <p>{registering ? 'Set up your account to start using Campus.' : `Sign in to your ${role === 'STUDENT' ? 'student' : 'educator'} workspace.`}</p>
             </div>
             <div>
@@ -105,7 +106,7 @@ export default function LoginPage({ initialRegisterMode = false }) {
                 placeholder={role === 'STUDENT' ? '1BM26EC130' : 'EMP-CSE-202'} onChange={(event) => setField('roll_or_emp', event.target.value)} />
             </label>}
             {error && <p className="portal-feedback" role="alert">{error}</p>}
-            <button type="submit" disabled={loading} className="campus-primary-button">
+            <button type="submit" aria-disabled={loading} aria-busy={loading} className="campus-primary-button">
               {loading ? 'Please wait…' : registering ? 'Complete Registration' : 'Sign In to Portal'}
               <ArrowRight size={16} className="campus-cta-arrow" aria-hidden="true" />
             </button>
@@ -122,7 +123,8 @@ export default function LoginPage({ initialRegisterMode = false }) {
       </div>
       <BlueprintSurface as="aside" className="campus-auth-showcase blueprint-navy">
         <div className="campus-auth-preview">
-          <span className="blueprint-glow" aria-hidden="true" />
+          <p className="campus-landing-eyebrow">Course enrollment &amp; prerequisites</p>
+          <h2>Every course opens a path.</h2>
           <PrerequisitePreview />
         </div>
       </BlueprintSurface>

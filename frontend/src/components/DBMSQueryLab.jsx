@@ -6,7 +6,6 @@ import {
   Code, 
   Play, 
   Filter, 
-  CheckCircle, 
   Info, 
   ChevronRight,
   TrendingUp,
@@ -64,24 +63,7 @@ export default function DBMSQueryLab() {
   return (
     <div className="space-y-6">
       
-      {/* Top Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
-        <div className="flex items-center space-x-2 text-indigo-400 font-bold text-xs uppercase tracking-wider mb-2">
-          <Terminal className="w-4 h-4" /> Academic Relational Analytics Engine
-        </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-          DBMS Query & Analytics Lab
-        </h1>
-        <p className="text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
-          Interactive SQL reporting laboratory executing complex joins, window functions (DENSE_RANK), aggregate groupings, subqueries, and views on MySQL 8.
-        </p>
-
-        <div className="mt-4 flex items-center space-x-3 text-xs text-indigo-200">
-          <span className="flex items-center"><CheckCircle className="w-3.5 h-3.5 mr-1 text-emerald-400" /> Parameterized Safe Execution</span>
-          <span>•</span>
-          <span className="flex items-center"><Code className="w-3.5 h-3.5 mr-1 text-amber-400" /> Transparent SQL Inspection</span>
-        </div>
-      </div>
+      <p className="faculty-lab-intro">Run predefined SQL reports on enrollment, course progress, and attendance. Inspect the query alongside its results.</p>
 
       {/* Main Layout: Reports Selector & Query Output */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">

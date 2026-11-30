@@ -1,3 +1,4 @@
+import { useListFocus } from '@astryxdesign/core/hooks';
 import { motion, useReducedMotion } from 'framer-motion';
 
 export const campusSpring = { type: 'spring', stiffness: 260, damping: 20 };
@@ -11,8 +12,10 @@ export const sequence = { visible: { transition: { staggerChildren: .075 } } };
 
 export function MotionSegments({ label, layoutId, value, options, onChange, disabled }) {
   const reduced = useReducedMotion();
+  const { listRef, handleKeyDown } = useListFocus({ itemSelector: 'button', orientation: 'horizontal' });
   return (
-    <div className="portal-view-switch campus-motion-segments" role="group" aria-label={label}>
+    <div ref={listRef} onKeyDown={handleKeyDown} className="portal-view-switch campus-motion-segments"
+      role="group" aria-label={label}>
       {options.map(({ id, label: title, icon: Icon }) => (
         <button type="button" key={id} aria-pressed={value === id} disabled={disabled} onClick={() => onChange(id)}>
           {value === id && <motion.span className="campus-segment-indicator" layoutId={reduced ? undefined : layoutId} transition={campusSpring} />}

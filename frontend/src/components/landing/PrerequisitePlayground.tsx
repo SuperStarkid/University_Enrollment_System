@@ -1,21 +1,10 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { motion } from 'framer-motion';
 import { Check, GitBranch, Lock, Plus, RotateCcw } from 'lucide-react';
 import { campusTransition, CreditBar } from '../ui/motion';
 import { previewPaths, type PublishedCourse } from './publicCatalog';
 
 type Props = { reduced: boolean; courses: PublishedCourse[]; status: 'loading' | 'ready' | 'error'; retry: () => void };
-
-function Connector({ unlocked }: { unlocked: boolean }) {
-  const path = 'M20 0V8Q20 14 26 14H36';
-
-  return (
-    <svg className="playground-connector" viewBox="0 0 40 20" aria-hidden="true">
-      <path d={path} pathLength="1" className="playground-track" data-unlocked={unlocked} />
-      {unlocked && <path d={path} pathLength="1" className="playground-beam" />}
-    </svg>
-  );
-}
 
 function PlaygroundPath({ path, reduced }: { path: PublishedCourse[]; reduced: boolean }) {
   const [completed, setCompleted] = useState<number[]>([]);
@@ -37,14 +26,14 @@ function PlaygroundPath({ path, reduced }: { path: PublishedCourse[]; reduced: b
 
   return (
     <>
-      <ol className="playground-pairs">
+      <ol className="playground-pairs" style={{ '--playground-length': path.length } as CSSProperties}>
         {path.map((course, index) => {
           const isComplete = completed.includes(course.course_id);
           const isLocked = index > total;
           const status = isComplete ? 'Completed' : isLocked ? 'Locked' : 'Available';
           const Icon = isComplete ? Check : isLocked ? Lock : Plus;
-          return <li key={course.course_id}>
-            {index > 0 && <Connector unlocked={!isLocked} />}
+          return <li key={course.course_id} data-connected={index > 0 && !isLocked}>
+            <span className="playground-stop" aria-hidden="true" />
             <motion.button type="button" className="playground-node" aria-pressed={isComplete}
               aria-label={`${course.course_code}, ${course.title}: ${status}`}
               data-status={isComplete ? 'completed' : isLocked ? 'locked' : 'eligible'}
@@ -84,7 +73,7 @@ export default function PrerequisitePlayground({ reduced, courses, status, retry
     <section className="campus-playground" aria-labelledby="campus-playground-title">
       <header>
         <GitBranch size={18} aria-hidden="true" />
-        <div><h2 id="campus-playground-title">Prerequisite playground</h2><p>Try a path from the course catalog.</p></div>
+        <div><h2 id="campus-playground-title" tabIndex={-1}>Prerequisite playground</h2><p>Try a path from the course catalog.</p></div>
         {status === 'ready' && path && <span>Live catalog</span>}
       </header>
       {status === 'loading' ? <p className="playground-message" role="status">Loading published courses…</p>

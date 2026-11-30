@@ -69,3 +69,101 @@ html.dark .campus-skip-link {
 .campus-ui .blueprint-page-heading :is(h1, h2) { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.25; }
 .campus-ui .blueprint-page-heading p { line-height: 1.6; }
 .campus-ui .portal-course-description { line-height: 1.55; }
+
+/* The route line links public previews, account access, and workspace sections. */
+.campus-auth-preview > h2 {
+  max-width: 11ch;
+  margin-block: .65rem 1.5rem;
+  font-size: clamp(2.75rem, 5.8vw, 5.35rem);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+}
+.campus-ui .campus-auth-preview > .campus-landing-eyebrow,
+.dark .campus-ui .campus-auth-preview > .campus-landing-eyebrow {
+  background: transparent;
+  color: var(--blueprint-muted-on-navy);
+}
+.campus-ui .campus-auth-preview .campus-preview-demo {
+  border-radius: .45rem;
+  box-shadow: none;
+}
+.campus-ui .product-preview-steps {
+  border-inline-start: 1px solid var(--portal-border-hover);
+  margin-inline-start: .5rem;
+  padding-inline-start: .85rem;
+}
+.campus-ui .product-preview-steps li {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: .35rem 0;
+}
+.product-preview-steps li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1.08rem;
+  width: .4rem;
+  height: .4rem;
+  border: 1px solid var(--portal-accent-text);
+  border-radius: 50%;
+  background: var(--portal-surface-raised);
+}
+.campus-ui .campus-auth-form-content > .campus-auth-demos {
+  grid-template-columns: 1fr;
+  margin-top: .5rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--portal-border);
+}
+.campus-auth-demos h2::before,
+.campus-auth-demos h2::after { content: none; }
+.campus-auth-demos button { justify-content: flex-start; }
+.campus-auth-demos button .portal-course-code { margin-inline-start: auto; }
+
+.student-shell .portal-workspace .blueprint-page-heading {
+  border-radius: 0 .4rem .4rem 0;
+  border-inline-start: 3px solid var(--portal-accent-text);
+}
+.student-shell .portal-workspace .blueprint-page-heading :is(h1, h2) {
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  letter-spacing: -.04em;
+}
+.student-shell .portal-navigation { gap: .25rem; }
+.student-shell .portal-nav-link { border-radius: .2rem; }
+.student-shell .portal-nav-link[aria-current="page"] > svg { color: var(--campus-hero-emphasis); }
+.student-shell .portal-sidebar .portal-nav-indicator::before { inset-block: .3rem; }
+.student-shell .portal-course-icon { border-radius: .25rem; }
+.student-shell .portal-course-card .portal-eligibility { border-radius: .25rem; }
+.student-shell .portal-course-card-header { padding-bottom: .625rem; border-bottom: 1px solid var(--portal-divider); }
+
+.portal-workspace :is(.semester-metrics, .faculty-metrics) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0;
+  border: 1px solid var(--portal-border);
+  border-radius: .4rem;
+  overflow: hidden;
+  background: var(--portal-surface-raised);
+}
+.portal-workspace .semester-metrics > section,
+.portal-workspace .faculty-metrics > div {
+  min-width: 0;
+  padding: .9rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: -1px 0 var(--portal-border), 0 -1px var(--portal-border);
+}
+.portal-workspace .semester-metrics section > strong,
+.faculty-metrics dd { font-size: clamp(1.1rem, 2.2vw, 1.6rem); font-weight: 650; letter-spacing: -.035em; }
+.faculty-metrics dt { font-size: .78rem; color: var(--portal-text-muted); }
+.faculty-metrics dd { margin-top: .25rem; }
+.semester-metrics section p, .faculty-metrics dt { overflow-wrap: anywhere; }
+.semester-metrics .semester-status-dot { box-shadow: none; background: var(--portal-success); }
+
+.faculty-lab-intro {
+  max-width: 65ch;
+  color: var(--portal-text-muted);
+  font-size: .875rem;
+  line-height: 1.6;
+}

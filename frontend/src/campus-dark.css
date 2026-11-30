@@ -72,7 +72,7 @@ html.dark {
   border-color: var(--campus-dark-card-line);
   box-shadow: var(--campus-dark-highlight);
 }
-.dark .campus-ui :is(.portal-course-card:not(.portal-skeleton-card), .campus-bento-card):is(:hover, :focus-within) {
+.dark .campus-ui .portal-course-card:not(.portal-skeleton-card):is(:hover, :focus-within) {
   border-color: rgb(129 140 248 / .5);
   box-shadow: var(--portal-card-hover-shadow);
 }
@@ -100,9 +100,7 @@ html.dark {
 }
 .dark .campus-ui .playground-node { border-color: var(--campus-dark-track); }
 .dark .campus-ui .playground-node:hover { border-color: rgb(129 140 248 / .5); }
-.dark .campus-ui .playground-track, .dark .campus-ui .campus-beam-track[data-locked="true"] { stroke: var(--campus-dark-locked-path); }
-.dark .campus-ui .playground-track[data-unlocked="true"] { stroke: var(--campus-dark-active-path); opacity: 1; }
-.dark .campus-ui .playground-beam { stroke: var(--campus-dark-accent); }
+.dark .campus-ui .campus-beam-track[data-locked="true"] { stroke: var(--campus-dark-locked-path); }
 
 .dark .campus-ui :is(.mini-search, .feature-catalog-row, .feature-week > span:not(:last-child), .portal-graph-node, .study-week section) {
   background: var(--campus-dark-nested);

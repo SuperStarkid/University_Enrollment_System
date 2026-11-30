@@ -114,6 +114,7 @@
 .portal-command-results { overflow: auto; margin: 0 1rem .75rem; }
 .portal-command-results button { display: flex; width: 100%; align-items: center; gap: .5rem; padding: .5rem; border-radius: .375rem; text-align: left; font-size: .875rem; }
 .portal-command-results button:hover, .portal-command-results button:focus-visible { background: var(--portal-tint); }
+.portal-command-results button:focus-visible { outline-offset: -2px; }
 .campus-slide-over { position: fixed; inset: 0 0 0 auto; width: min(100%, 34rem); height: 100%; max-height: none; max-width: none; margin: 0; }
 .campus-slide-over .campus-dialog-surface { height: 100%; max-height: none; border-radius: .75rem 0 0 .75rem; }
 .portal-drawer-content { display: grid; gap: .75rem; align-content: start; padding: 1rem; overflow: auto; flex: 1; }
@@ -194,4 +195,4 @@
 }
 
 .campus-faculty-course { scroll-margin-top: 4rem; }
-.campus-primary-button:disabled, .campus-secondary-button:disabled { opacity: .65; cursor: not-allowed; }
+.campus-primary-button:is(:disabled, [aria-disabled="true"]), .campus-secondary-button:disabled { opacity: .65; cursor: not-allowed; }

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useListFocus } from '@astryxdesign/core/hooks';
+import { useEffect, useRef, useState } from 'react';
 import { Search } from 'lucide-react';
 import CampusDialog from '../ui/CampusDialog';
 
@@ -19,6 +20,11 @@ export function useCourseCommand() {
 
 export default function CourseCommand({ courses, onClose, onCourse, title = 'Search courses & prerequisites' }) {
   const [query, setQuery] = useState('');
+  const searchRef = useRef(null);
+  const { listRef, handleKeyDown, focusFirst, focusLast, getItems } = useListFocus({
+    itemSelector: 'button',
+    wrap: false,
+  });
   const term = query.trim().toLowerCase();
   const matches = courses.filter((course) =>
     [course.course_code, course.title, ...(course.prerequisites ?? []).map(({ courseCode }) => courseCode)]
@@ -32,10 +38,21 @@ export default function CourseCommand({ courses, onClose, onCourse, title = 'Sea
         if (matches.length) onCourse(matches[0].course_code);
       }}>
         <Search size={16} aria-hidden="true" />
-        <input type="search" value={query} aria-label="Search courses or prerequisite codes" placeholder="Try CS101 or data structures"
-          onChange={(event) => setQuery(event.target.value)} />
+        <input ref={searchRef} type="search" value={query} aria-label="Search courses or prerequisite codes"
+          placeholder="Try CS101 or data structures" onChange={(event) => setQuery(event.target.value)}
+          onKeyDown={(event) => {
+            const moveFocus = event.key === 'ArrowDown' ? focusFirst : event.key === 'ArrowUp' ? focusLast : null;
+            if (moveFocus?.()) event.preventDefault();
+          }} />
       </form>
-      <ul className="portal-command-results">
+      <ul ref={listRef} className="portal-command-results" onKeyDown={(event) => {
+        if (event.key === 'ArrowUp' && event.target === getItems()[0]) {
+          event.preventDefault();
+          searchRef.current?.focus();
+          return;
+        }
+        handleKeyDown(event);
+      }}>
         {matches.map((course) => <li key={course.course_id}>
           <button type="button" onClick={() => onCourse(course.course_code)}>
             <span className="portal-course-code">{course.course_code}</span>{course.title}

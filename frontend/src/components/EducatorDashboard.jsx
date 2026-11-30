@@ -48,6 +48,14 @@ const facultyNavigation = [
   { id: 'query-lab', label: 'DBMS Query & Analytics Lab', icon: Terminal },
 ];
 
+const facultyMetrics = [
+  { label: 'Courses Uploaded', field: 'totalCourses' },
+  { label: 'Total Students', field: 'totalEnrollments' },
+  { label: 'Average Score', field: 'avgAssessmentScore', suffix: '%' },
+  { label: 'Completion Rate', field: 'completionRate', suffix: '%' },
+  { label: 'Avg Attendance', field: 'avgAttendancePercentage', suffix: '%' },
+];
+
 export default function EducatorDashboard() {
   const { user } = useAuth();
   const reduced = useReducedMotion();
@@ -278,39 +286,14 @@ export default function EducatorDashboard() {
       </div>}
       {activeTab === 'dashboard' && statsData && (
         <div className="space-y-6">
-          {/* Key Metric Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
-            <div className="campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Courses Uploaded</span>
-              <span className="text-2xl font-black text-slate-900 dark:text-white mt-1 block">
-                {statsData.stats.totalCourses}
-              </span>
-            </div>
-            <div className="campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Total Students</span>
-              <span className="text-2xl font-black text-indigo-600 mt-1 block">
-                {statsData.stats.totalEnrollments}
-              </span>
-            </div>
-            <div className="campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Average Score</span>
-              <span className="text-2xl font-black text-slate-900 dark:text-white mt-1 block">
-                {statsData.stats.avgAssessmentScore}%
-              </span>
-            </div>
-            <div className="campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Completion Rate</span>
-              <span className="text-2xl font-black text-emerald-600 mt-1 block">
-                {statsData.stats.completionRate}%
-              </span>
-            </div>
-            <div className="campus-surface-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Avg Attendance</span>
-              <span className="text-2xl font-black text-blue-600 mt-1 block">
-                {statsData.stats.avgAttendancePercentage}%
-              </span>
-            </div>
-          </div>
+          <dl className="faculty-metrics" aria-label="Faculty statistics">
+            {facultyMetrics.map(({ label, field, suffix = '' }) => (
+              <div key={field}>
+                <dt>{label}</dt>
+                <dd className="campus-number">{statsData.stats[field] == null ? '—' : `${statsData.stats[field]}${suffix}`}</dd>
+              </div>
+            ))}
+          </dl>
 
           {/* Recharts Visual Trends */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -579,13 +562,14 @@ export default function EducatorDashboard() {
             </div>
 
             <select
+              aria-label="Course roster"
               value={selectedCourseId || ''}
               onChange={(e) => {
                 const cId = parseInt(e.target.value, 10);
                 setSelectedCourseId(cId);
                 loadCourseStudentAnalytics(cId);
               }}
-              className="text-xs font-bold campus-surface-field border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-slate-800 dark:text-slate-100"
+              className="min-w-0 max-w-full text-xs font-bold campus-surface-field border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-slate-800 dark:text-slate-100"
             >
               {myCourses.map((c) => (
                 <option key={c.course_id} value={c.course_id}>{c.course_code} - {c.title}</option>

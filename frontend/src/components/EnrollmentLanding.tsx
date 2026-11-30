@@ -36,14 +36,14 @@ export default function EnrollmentLanding() {
           <motion.div className="campus-landing-hero campus-public-inner" variants={sequence}
             initial={reduced ? false : 'hidden'} animate="visible">
             <motion.div className="campus-hero-copy" variants={sequence}>
-              <motion.p variants={entrance} className="campus-landing-eyebrow">University course planning</motion.p>
-              <motion.h1 variants={entrance} id="campus-hero-title">Plan your semester <em>with a clear path.</em></motion.h1>
-              <motion.p variants={entrance} className="campus-hero-description">See what you can take, what each course unlocks, and how it fits your degree plan.</motion.p>
+              <motion.p variants={entrance} className="campus-landing-eyebrow">Course enrollment &amp; prerequisites</motion.p>
+              <motion.h1 variants={entrance} id="campus-hero-title">What can you <em>take next?</em></motion.h1>
+              <motion.p variants={entrance} className="campus-hero-description">Check which courses are open to you, what you need to complete first, and how each course fits your semester.</motion.p>
               <motion.div variants={entrance} className="campus-landing-actions">
                 <a href="/login?mode=register" className="campus-primary-button">
                   Create an account <ArrowRight className="campus-cta-arrow" size={16} aria-hidden="true" />
                 </a>
-                <a href="/login" className="campus-secondary-button">Sign in</a>
+                <a href="#campus-playground-title" className="campus-secondary-button">Try a course path</a>
               </motion.div>
             </motion.div>
             <motion.div className="campus-hero-widget" variants={entrance} transition={campusTransition}>
@@ -54,11 +54,11 @@ export default function EnrollmentLanding() {
         <section className="campus-feature-region" id="features" aria-labelledby="campus-feature-title">
           <div className="campus-public-inner">
             <div className="campus-landing-features">
-              <h2 id="campus-feature-title">From choosing courses to tracking progress.</h2>
-              <div className="campus-bento-grid">
+              <h2 id="campus-feature-title">From catalog to graduation</h2>
+              <div className="campus-feature-index">
                 {features.map(({ icon: Icon, title, detail, Graphic }) => (
-                  <article key={title} aria-label={title} className="campus-panel campus-bento-card">
-                    <div className="bento-copy">
+                  <article key={title} aria-label={title} className="campus-feature-row">
+                    <div className="campus-feature-copy">
                       <span className="portal-course-icon"><Icon size={17} aria-hidden="true" /></span>
                       <h3>{title}</h3>
                       <p>{detail}</p>
